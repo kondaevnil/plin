@@ -1,0 +1,43 @@
+{
+  "attempts_per_request": 1,
+  "cost_per_task_repeat": 0.4239454166666667,
+  "endpoints": {
+    "detection": {
+      "baseline_sd": 0.1,
+      "contrast_sd": 0.2,
+      "effect": -0.1,
+      "near_rate": 0.55
+    },
+    "false_positive": {
+      "baseline_sd": 0.1,
+      "contrast_sd": 0.14,
+      "effect": 0.1,
+      "near_rate": 0.25
+    }
+  },
+  "models": 2,
+  "repeats": [
+    1,
+    2,
+    3,
+    5,
+    8,
+    12
+  ],
+  "seed": 42,
+  "simulations": 4000,
+  "tasks": [
+    3,
+    12,
+    24,
+    48,
+    72,
+    96,
+    128,
+    160,
+    192,
+    256,
+    320,
+    400
+  ]
+}

@@ -1,4 +1,6 @@
 import argparse
+import csv
+from pathlib import Path
 from collections import defaultdict
 
 from experiment.src.common import read_jsonl, write_jsonl
@@ -70,6 +72,7 @@ def score_requests(requests, adjudications, expected=()):
         row["review_status"] = "disagreement" if disagreement else "pending" if pending else "reviewed"
         row["reviewers"] = sorted({item["reviewer"] for item in candidates})
         row["review_count"] = len(row["reviewers"])
+        row["independent_review_count"] = len({item["reviewer"] for item in candidates if not item.get("adjudicator")})
         row["review_disagreement"] = len({tuple(item.get(field) for field in REVIEW_FIELDS) for item in candidates}) > 1
         row["adjudicated"] = bool(resolved)
         row["outcome_usable"] = row["transport_status"] == "ok" and row["parse_status"] == "ok" and not disagreement
@@ -94,9 +97,20 @@ def main():
     parser.add_argument("--expected")
     parser.add_argument("--output", required=True)
     parser.add_argument("--review-queue")
+    parser.add_argument("--review-csv", help="Blind labeling sheet for usable responses")
     args = parser.parse_args()
     rows = score_requests(read_jsonl(args.requests), read_jsonl(args.adjudications), read_jsonl(args.expected) if args.expected else ())
     write_jsonl(args.output, rows)
+    if args.review_csv:
+        target = Path(args.review_csv)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        fields = ["request_id", "raw_response", "reviewer", *REVIEW_FIELDS, "notes"]
+        with target.open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=fields)
+            writer.writeheader()
+            for row in rows:
+                if row["transport_status"] == "ok" and row["parse_status"] == "ok":
+                    writer.writerow({"request_id": row["request_id"], "raw_response": row["raw_response"]})
     if args.review_queue:
         write_jsonl(args.review_queue, [dict(request_id=row["request_id"], raw_response=row.get("raw_response"), reviewer="", notes="", **dict.fromkeys(REVIEW_FIELDS)) for row in rows])
 

@@ -1,0 +1,54 @@
+{
+  "seed": 42,
+  "concurrency": 2,
+  "requests_per_minute": 60,
+  "max_retries": 0,
+  "retry_backoff_seconds": 1,
+  "timeout_seconds": 60,
+  "max_cost_usd": 7.25,
+  "repetitions": 5,
+  "models": [
+    {
+      "model_id": "gpt-5.5",
+      "endpoint": "https://api.openai.com/v1/chat/completions",
+      "api_key_env": "OPENAI_API_KEY",
+      "verified": false,
+      "verified_at": null,
+      "access_checked_at": "2026-11-20",
+      "pricing_checked_at": "2026-11-20",
+      "pricing_source": "https://developers.openai.com/api/docs/models/gpt-5.5",
+      "snapshot_status": "provider alias; immutable revision not verified",
+      "input_usd_per_million": 5.0,
+      "output_usd_per_million": 30.0,
+      "reserve_input_usd_per_million": 5.0,
+      "settings": {
+        "max_completion_tokens": 2048
+      },
+      "tokenizer": {
+        "encoding": "o200k_base",
+        "revision": "tiktoken==0.12.0"
+      }
+    },
+    {
+      "model_id": "gpt-6-luna",
+      "endpoint": "https://api.openai.com/v1/chat/completions",
+      "api_key_env": "OPENAI_API_KEY",
+      "verified": false,
+      "verified_at": null,
+      "access_checked_at": "2026-11-20",
+      "pricing_checked_at": "2026-11-20",
+      "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "snapshot_status": "provider alias; immutable revision not verified",
+      "input_usd_per_million": 0.1,
+      "output_usd_per_million": 0.5,
+      "reserve_input_usd_per_million": 0.125,
+      "settings": {
+        "max_completion_tokens": 2048
+      },
+      "tokenizer": {
+        "encoding": "o200k_base",
+        "revision": "tiktoken==0.12.0"
+      }
+    }
+  ]
+}

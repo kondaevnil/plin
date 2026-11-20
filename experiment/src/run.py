@@ -73,7 +73,7 @@ def send_request(model, payload, timeout):
         envelope = json.loads(text)
         choice = envelope["choices"][0]
         return {"raw_response": choice["message"]["content"], "finish_reason": choice.get("finish_reason"),
-                "usage": envelope.get("usage", {}), "provider_request_id": request_id or envelope.get("id")}
+                "usage": envelope.get("usage", {}), "provider_request_id": request_id or envelope.get("id"), "resolved_model_id": envelope.get("model")}
     except (json.JSONDecodeError, KeyError, IndexError, TypeError):
         return {"raw_response": text, "finish_reason": None, "usage": {}, "provider_request_id": request_id,
                 "envelope_error": True}
@@ -128,6 +128,10 @@ def prepare_jobs(rendered, validation, config, prompt, mode):
                 value = model.get(key)
                 if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
                     raise ValueError("Live token prices must be positive and finite")
+            reserve_rate = model.get("reserve_input_usd_per_million", model["input_usd_per_million"])
+            if (type(reserve_rate) not in (int, float) or not math.isfinite(reserve_rate)
+                    or reserve_rate < model["input_usd_per_million"]):
+                raise ValueError("Input reserve rate must cover the standard input price")
             if not os.environ.get(model["api_key_env"]):
                 raise ValueError("Missing configured API key environment variable")
             import tiktoken
@@ -141,7 +145,7 @@ def prepare_jobs(rendered, validation, config, prompt, mode):
             native_tokens = len(encoding.encode(prompt)) + len(encoding.encode(row["context"])) if encoding else None
             # Provider message framing differs; reserve a conservative allowance rather than call this exact usage.
             input_bound = native_tokens + 256 if native_tokens is not None else None
-            reserved = (input_bound * model["input_usd_per_million"] + output_tokens * model["output_usd_per_million"]) / 1_000_000 if mode == "live" else 0
+            reserved = (input_bound * model.get("reserve_input_usd_per_million", model["input_usd_per_million"]) + output_tokens * model["output_usd_per_million"]) / 1_000_000 if mode == "live" else 0
             for repetition in range(config["repetitions"]):
                 request_id = stable_hash([run_hash, row["variant_id"], model["model_id"], repetition])
                 jobs.append({"request_id": request_id, "row": row, "model": model, "payload": payload,
@@ -178,6 +182,9 @@ def run_experiment(rendered_path, validation_path, models_path, prompt_path, out
     max_attempts = config["max_retries"] + 1
     prior_reserved = sum(row.get("reserved_cost_usd", 0) for row in previous)
     future_reserved = sum(job["reserved_cost"] * max(0, max_attempts - attempts.get(job["request_id"], 0)) for job in pending)
+    if mode == "live":
+        print(f"Cost reserve including retries: ${prior_reserved + future_reserved:.4f} "
+              f"(cap ${config['max_cost_usd']:.2f})", flush=True)
     if prior_reserved + future_reserved > config["max_cost_usd"]:
         raise ValueError("Preflight worst-case cost including retries exceeds max_cost_usd")
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -236,6 +243,7 @@ def run_experiment(rendered_path, validation_path, models_path, prompt_path, out
                            "settings": model["settings"], "endpoint": model.get("endpoint"), "timestamp": timestamp,
                            "latency_seconds": time.monotonic() - started, "usage": usage, "raw_response": raw,
                            "finish_reason": result.get("finish_reason"), "provider_request_id": result.get("provider_request_id"),
+                           "resolved_model_id": result.get("resolved_model_id"),
                            "transport_status": "error" if failed else "ok", "parse_status": "not_attempted" if failed else (
                                "ok" if not result.get("envelope_error") and parse_response(raw) is not None else "invalid"),
                            "error": result.get("error"), "cost_estimate": actual_cost,

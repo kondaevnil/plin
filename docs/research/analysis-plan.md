@@ -18,7 +18,7 @@ Use a two-sided task-level Student t interval on the observed task contrasts for
 
 ## Sampling and scoring
 
-Use five independent requests per task, label, condition and model for the variance pilot. Temperature 0.4, top-p 1, max 2,048 output tokens, without an API seed. The scheduler uses seed 42. Preserve model snapshots, full raw responses, resolved settings and attempts. Responses are one shot. Only retry transport errors with the same payload and retain all attempts. Freeze the final N and K before the confirmatory run and use new requests. Budget accounts for pilot, subsequent runs and retries together.
+Use five independent requests per task, label, condition and model for the variance pilot. Provider-default sampling settings and max 2,048 completion tokens (including reasoning where billed), without an API seed. The scheduler uses seed 42. Preserve model snapshots, full raw responses, resolved settings and attempts. Responses are one shot. Only retry transport errors with the same payload and retain all attempts. Record the provider-default setting and returned model ID. Freeze the final N and K before the confirmatory run and use new requests. Budget accounts for pilot, subsequent runs and retries together.
 
 Use the frozen JSON schema. Blind human reviewers to model, distance and label where possible with opaque IDs and source evidence stripped of order and expected answers. Require an exact supported location, explanation and relation for strict detection. On clean cases mark allegations of the target separately from unrelated findings. Use two human reviews and a separate conflict adjudication. The author cannot provide independent dataset approval.
 

@@ -1,0 +1,7 @@
+# Research loop status report
+
+Three structural Python tasks produced twelve contexts, 7,698–8,258 reference tokens each. Within each label, near/far lengths matched exactly for all three cases. Normalized distances were 8.6–10.7% near and 72.8–73.1% far. Pylint 4.0.4 reproduced the target finding only on the buggy snapshot for every task. Independent admission reviews are pending. [Review packet](review-packet.md)
+
+The repeated pipeline rehearsal produced 120 mock responses and a blinded sheet. Live cost to date is $0. There are 0 live requests, so per-bug detection rates, false positives, near/far contrasts, confidence intervals, variance components, and parse failure rates are unavailable for live models. The simulated power grid describes assumptions. The measured-token reserves for the planned repeat pilot and exploratory smoke are $6.3592 and $1.2718 respectively. [Planning grid](sample-size.md)
+
+Documented changes from the overview include the 65–80% far band, two co-primary paired estimands, task-cluster intervals in place of pooled testing, and a variance pilot before the exploratory smoke. The candidate set has one adapted upstream bug and two authored structural controls. It does not represent security or resource defects. The two proposed API aliases remain unverified as immutable versions. Model version, small N, shared distractor corpus, and the joint change in B's position and distance limit interpretation. [Analysis plan](analysis-plan.md) · [Tracker](../agents/progress.md)
