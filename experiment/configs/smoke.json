@@ -14,5 +14,6 @@
     0.8
   ],
   "a_anchor": 0.875,
-  "length_tolerance": 0.005
+  "length_tolerance": 0.005,
+  "anchor_tolerance": 0.015
 }

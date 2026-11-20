@@ -1,0 +1,11 @@
+# Does moving evidence change bug detection?
+
+A model can miss a code defect even when its prompt contains every relevant file. We hold the files and prompt fixed within each near/far pair and move evidence block B while anchoring block A. This estimates the effect of a particular relocation. B's distance and absolute position change together.
+
+Liu et al. found that the position of relevant information changed retrieval and question-answering performance in long prompts. Tian et al. studied reasoning across separated evidence directly. Neither result supplies an effect estimate for code review. Public bug or benchmark names in input could also give the model a shortcut, so prompts omit labels, oracle text and provenance. [Liu et al.](https://aclanthology.org/2024.tacl-1.9/) · [Tian et al.](https://aclanthology.org/2025.findings-acl.28/)
+
+BugsInPy supplies real Python revision pairs and regression tests. SWE-bench measures issue resolution with repository access, which puts more demands on a model than our single-shot detection task. A valid revision pair alone cannot tell us whether anchoring A, moving B, or annotating the intended defect is feasible. Each case needs its own verification. [BugsInPy](https://arxiv.org/abs/2401.15481) · [SWE-bench](https://arxiv.org/abs/2310.06770)
+
+The primary effect is the equal-task, equal-model mean of far minus near detection probabilities on buggy contexts. A detection requires a correct location, mechanism, and link between the needed facts. The co-primary safety outcome is far minus near false-positive probability on repaired contexts. Pooled accuracy, precision, recall, and F1 depend on the mix of buggy and clean examples, and pooling masks differences by task or model. We report them descriptively.
+
+Use a **10 percentage point** smallest effect of interest for each endpoint. One additional miss or false alarm per ten otherwise identical reviews would change whether we recommend putting the evidence together in a review prompt. This is a design choice made before observing responses. Repeats estimate variability within a case. Independent cases determine how well the result generalizes. Simulations should vary both sources of uncertainty and document their assumptions. [Morris, White and Crowther](https://doi.org/10.1002/sim.8086)
