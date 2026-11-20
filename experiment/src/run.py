@@ -1,0 +1,270 @@
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+import importlib.metadata
+import json
+import math
+import os
+from pathlib import Path
+import random
+import threading
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+from experiment.src.common import read_json, read_jsonl, stable_hash, write_jsonl
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, request, response, code, message, headers, new_url):
+        return None
+
+
+def append_durable(path, record):
+    with path.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(record, sort_keys=True, ensure_ascii=False) + "\n")
+        stream.flush()
+        os.fsync(stream.fileno())
+
+
+def parse_response(raw):
+    try:
+        response = json.loads(raw)
+    except (json.JSONDecodeError, TypeError):
+        return None
+    if not isinstance(response, dict) or set(response) != {"bugs"} or not isinstance(response["bugs"], list):
+        return None
+    for bug in response["bugs"]:
+        if not isinstance(bug, dict) or set(bug) != {"file", "symbol", "lines", "category", "explanation", "evidence"}:
+            return None
+        if not isinstance(bug["category"], str) or bug["category"] not in {"security", "structural_logic", "resource_management"}:
+            return None
+        if not isinstance(bug["explanation"], str) or not bug["explanation"].strip():
+            return None
+        if not isinstance(bug["evidence"], list):
+            return None
+        for site in [bug, *bug["evidence"]]:
+            if not isinstance(site, dict) or not all(isinstance(site.get(key), str) and site[key] for key in ("file", "symbol")):
+                return None
+            lines = site.get("lines")
+            if not isinstance(lines, list) or len(lines) != 2 or not all(type(line) is int and line > 0 for line in lines) or lines[0] > lines[1]:
+                return None
+        if any(set(site) != {"file", "symbol", "lines"} for site in bug["evidence"]):
+            return None
+    return response
+
+
+def send_request(model, payload, timeout):
+    body = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
+    request = urllib.request.Request(
+        model["endpoint"], data=body,
+        headers={"Authorization": "Bearer " + os.environ[model["api_key_env"]], "Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.build_opener(NoRedirect).open(request, timeout=timeout) as response:
+            text = response.read().decode("utf-8")
+            request_id = response.headers.get("x-request-id")
+    except urllib.error.HTTPError as error:
+        return {"error": "HTTP " + str(error.code), "retryable": error.code in {408, 429, 500, 502, 503, 504}}
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
+        return {"error": type(error).__name__, "retryable": True}
+    try:
+        envelope = json.loads(text)
+        choice = envelope["choices"][0]
+        return {"raw_response": choice["message"]["content"], "finish_reason": choice.get("finish_reason"),
+                "usage": envelope.get("usage", {}), "provider_request_id": request_id or envelope.get("id")}
+    except (json.JSONDecodeError, KeyError, IndexError, TypeError):
+        return {"raw_response": text, "finish_reason": None, "usage": {}, "provider_request_id": request_id,
+                "envelope_error": True}
+
+
+def prepare_jobs(rendered, validation, config, prompt, mode):
+    if not rendered or len({row["variant_id"] for row in rendered}) != len(rendered):
+        raise ValueError("Rendered variants must be nonempty with unique IDs")
+    for row in rendered:
+        if row["context_hash"] != stable_hash(row["context"]):
+            raise ValueError("Rendered context hash mismatch")
+        if row["condition"] not in {"near", "far"} or row["label"] not in {"buggy", "clean"}:
+            raise ValueError("Unknown variant condition or label")
+    models = config["models"]
+    if not models or len({model["model_id"] for model in models}) != len(models):
+        raise ValueError("Models must have unique IDs")
+    for key in ("concurrency", "requests_per_minute", "repetitions"):
+        if type(config.get(key)) is not int or config[key] < 1:
+            raise ValueError(key + " must be a positive integer")
+    if type(config.get("max_retries")) is not int or config["max_retries"] < 0:
+        raise ValueError("max_retries must be a nonnegative integer")
+    for key in ("retry_backoff_seconds", "timeout_seconds", "max_cost_usd"):
+        value = config.get(key)
+        if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+            raise ValueError(key + " must be positive and finite")
+    if mode == "live":
+        accepted = {row["task_id"]: row for row in validation}
+        for row in rendered:
+            check = accepted.get(row["task_id"], {})
+            if check.get("accepted") is not True or check.get("rendered_hashes", {}).get(row["variant_id"]) != row["context_hash"]:
+                raise ValueError("Live inference requires accepted validation bound to every rendered context")
+    dataset_hash = stable_hash(rendered)
+    prompt_hash = stable_hash(prompt)
+    run_hash = stable_hash({"dataset": dataset_hash, "prompt": prompt_hash, "config": config, "mode": mode})
+    jobs = []
+    for model in models:
+        settings = model["settings"]
+        allowed = {"max_tokens", "max_completion_tokens", "temperature", "top_p", "seed", "reasoning_effort"}
+        if set(settings) - allowed or ("max_tokens" in settings) == ("max_completion_tokens" in settings):
+            raise ValueError("Settings require one output cap and only supported decoding fields")
+        output_tokens = settings.get("max_tokens", settings.get("max_completion_tokens"))
+        if type(output_tokens) is not int or output_tokens < 1:
+            raise ValueError("Output token cap must be a positive integer")
+        encoding = None
+        if mode == "live":
+            endpoint = urllib.parse.urlsplit(model["endpoint"])
+            if endpoint.scheme != "https" or not endpoint.hostname or endpoint.username or endpoint.password or endpoint.query:
+                raise ValueError("Live endpoint must be HTTPS without credentials or query parameters")
+            if model.get("verified") is not True or not model.get("verified_at"):
+                raise ValueError("Verify access, exact model, settings and prices before live inference")
+            for key in ("input_usd_per_million", "output_usd_per_million"):
+                value = model.get(key)
+                if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
+                    raise ValueError("Live token prices must be positive and finite")
+            if not os.environ.get(model["api_key_env"]):
+                raise ValueError("Missing configured API key environment variable")
+            import tiktoken
+            revision = "tiktoken==" + importlib.metadata.version("tiktoken")
+            if model["tokenizer"]["revision"] != revision:
+                raise ValueError("Native tokenizer revision does not match installed version")
+            encoding = tiktoken.get_encoding(model["tokenizer"]["encoding"])
+        for row in rendered:
+            payload = {"model": model["model_id"], "messages": [{"role": "system", "content": prompt},
+                       {"role": "user", "content": row["context"]}], **settings}
+            native_tokens = len(encoding.encode(prompt)) + len(encoding.encode(row["context"])) if encoding else None
+            # Provider message framing differs; reserve a conservative allowance rather than call this exact usage.
+            input_bound = native_tokens + 256 if native_tokens is not None else None
+            reserved = (input_bound * model["input_usd_per_million"] + output_tokens * model["output_usd_per_million"]) / 1_000_000 if mode == "live" else 0
+            for repetition in range(config["repetitions"]):
+                request_id = stable_hash([run_hash, row["variant_id"], model["model_id"], repetition])
+                jobs.append({"request_id": request_id, "row": row, "model": model, "payload": payload,
+                             "repetition": repetition, "reserved_cost": reserved, "native_tokens": native_tokens,
+                             "dataset_hash": dataset_hash, "prompt_hash": prompt_hash, "run_hash": run_hash})
+    random.Random(config.get("seed", 0)).shuffle(jobs)
+    return jobs
+
+
+def run_experiment(rendered_path, validation_path, models_path, prompt_path, output_path, mode="mock"):
+    if mode not in {"mock", "live"}:
+        raise ValueError("mode must be mock or live")
+    rendered = read_jsonl(rendered_path)
+    validation = read_jsonl(validation_path) if validation_path else []
+    config = read_json(models_path)
+    prompt = Path(prompt_path).read_text(encoding="utf-8")
+    jobs = prepare_jobs(rendered, validation, config, prompt, mode)
+    target = Path(output_path)
+    previous = read_jsonl(target) if target.exists() else []
+    journal_path = target.with_name(target.name + ".intents.jsonl")
+    intents = read_jsonl(journal_path) if journal_path.exists() else []
+    recorded = {(row["request_id"], row["attempt"]) for row in previous}
+    if any((intent["request_id"], intent["attempt"]) not in recorded for intent in intents):
+        raise ValueError("Unresolved in-flight attempt: reconcile provider billing/outcome before resuming; do not delete the intent blindly")
+    if any(row.get("run_hash") != jobs[0]["run_hash"] for row in previous):
+        raise ValueError("Output belongs to a different dataset, prompt, model configuration or mode")
+    attempts = {}
+    complete = set()
+    for row in previous:
+        attempts[row["request_id"]] = max(attempts.get(row["request_id"], 0), row["attempt"])
+        if row["transport_status"] == "ok" or row.get("terminal"):
+            complete.add(row["request_id"])
+    pending = [job for job in jobs if job["request_id"] not in complete]
+    max_attempts = config["max_retries"] + 1
+    prior_reserved = sum(row.get("reserved_cost_usd", 0) for row in previous)
+    future_reserved = sum(job["reserved_cost"] * max(0, max_attempts - attempts.get(job["request_id"], 0)) for job in pending)
+    if prior_reserved + future_reserved > config["max_cost_usd"]:
+        raise ValueError("Preflight worst-case cost including retries exceeds max_cost_usd")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    expected = []
+    for job in jobs:
+        row = job["row"]
+        record = {key: row[key] for key in ("task_id", "variant_id", "condition", "label", "template_id", "family", "category", "context_hash")}
+        record.update({"request_id": job["request_id"], "model_id": job["model"]["model_id"],
+                       "repetition": job["repetition"], "dataset_hash": job["dataset_hash"],
+                       "prompt_hash": job["prompt_hash"], "run_hash": job["run_hash"],
+                       "payload_hash": stable_hash(job["payload"]), "mode": mode})
+        expected.append(record)
+    expected_path = target.with_name(target.name + ".expected.jsonl")
+    if expected_path.exists():
+        if read_jsonl(expected_path) != expected:
+            raise ValueError("Expected-request manifest belongs to a different plan")
+    else:
+        write_jsonl(expected_path, expected)
+        with expected_path.open("rb") as stream:
+            os.fsync(stream.fileno())
+    lock = threading.Lock()
+    next_start = [0.0]
+
+    def execute(job):
+        row, model = job["row"], job["model"]
+        for attempt in range(attempts.get(job["request_id"], 0) + 1, max_attempts + 1):
+            if mode == "live":
+                with lock:
+                    delay = max(0, next_start[0] - time.monotonic())
+                    next_start[0] = max(time.monotonic(), next_start[0]) + 60 / config["requests_per_minute"]
+                if delay:
+                    time.sleep(delay)
+            started = time.monotonic()
+            timestamp = datetime.now(timezone.utc).isoformat()
+            with lock:
+                append_durable(journal_path, {"request_id": job["request_id"], "attempt": attempt,
+                                            "run_hash": job["run_hash"], "reserved_cost_usd": job["reserved_cost"],
+                                            "payload_hash": stable_hash(job["payload"]), "timestamp": timestamp})
+            result = send_request(model, job["payload"], config["timeout_seconds"]) if mode == "live" else {
+                "raw_response": '{"bugs": []}', "finish_reason": "mock", "usage": {}, "provider_request_id": None}
+            raw = result.get("raw_response", "")
+            if not isinstance(raw, str):
+                raw = json.dumps(raw)
+            failed = "error" in result
+            retry = failed and result.get("retryable", False) and attempt < max_attempts
+            usage = result.get("usage", {})
+            actual_cost = None
+            if mode == "mock":
+                actual_cost = 0
+            elif isinstance(usage, dict) and all(type(usage.get(key)) is int and usage[key] >= 0 for key in ("prompt_tokens", "completion_tokens")):
+                actual_cost = (usage["prompt_tokens"] * model["input_usd_per_million"] + usage["completion_tokens"] * model["output_usd_per_million"]) / 1_000_000
+            record = {key: row[key] for key in ("task_id", "variant_id", "condition", "label", "template_id", "family", "category", "context_hash")}
+            record.update({"request_id": job["request_id"], "attempt": attempt, "model_id": model["model_id"],
+                           "repetition": job["repetition"], "payload_hash": stable_hash(job["payload"]),
+                           "dataset_hash": job["dataset_hash"], "prompt_hash": job["prompt_hash"], "run_hash": job["run_hash"],
+                           "settings": model["settings"], "endpoint": model.get("endpoint"), "timestamp": timestamp,
+                           "latency_seconds": time.monotonic() - started, "usage": usage, "raw_response": raw,
+                           "finish_reason": result.get("finish_reason"), "provider_request_id": result.get("provider_request_id"),
+                           "transport_status": "error" if failed else "ok", "parse_status": "not_attempted" if failed else (
+                               "ok" if not result.get("envelope_error") and parse_response(raw) is not None else "invalid"),
+                           "error": result.get("error"), "cost_estimate": actual_cost,
+                           "reserved_cost_usd": job["reserved_cost"], "native_input_tokens": job["native_tokens"],
+                           "native_tokenizer": model.get("tokenizer"), "input_token_overhead_allowance": 256 if mode == "live" else None,
+                           "terminal": not retry, "mode": mode})
+            with lock:
+                append_durable(target, record)
+            if not retry:
+                return
+            time.sleep(config["retry_backoff_seconds"] * 2 ** (attempt - 1))
+
+    with ThreadPoolExecutor(max_workers=config["concurrency"]) as pool:
+        list(pool.map(execute, pending))
+    return read_jsonl(target) if target.exists() else []
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Single-shot inference with offline mock mode and gated live execution")
+    parser.add_argument("--rendered", required=True)
+    parser.add_argument("--validation")
+    parser.add_argument("--models", required=True)
+    parser.add_argument("--prompt", required=True)
+    parser.add_argument("--output", required=True)
+    parser.add_argument("--mode", choices=("mock", "live"), default="mock")
+    args = parser.parse_args()
+    rows = run_experiment(args.rendered, args.validation, args.models, args.prompt, args.output, args.mode)
+    print(json.dumps({"attempts": len(rows), "logical_requests": len({row["request_id"] for row in rows}), "mode": args.mode}))
+
+
+if __name__ == "__main__":
+    main()

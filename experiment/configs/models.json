@@ -1,0 +1,46 @@
+{
+  "seed": 42,
+  "concurrency": 2,
+  "requests_per_minute": 60,
+  "max_retries": 2,
+  "retry_backoff_seconds": 1,
+  "timeout_seconds": 60,
+  "max_cost_usd": 1,
+  "repetitions": 1,
+  "models": [
+    {
+      "model_id": "mock-a",
+      "endpoint": "https://example.invalid/v1/chat/completions",
+      "api_key_env": "EXPERIMENT_API_KEY",
+      "verified": false,
+      "verified_at": null,
+      "input_usd_per_million": null,
+      "output_usd_per_million": null,
+      "settings": {
+        "max_tokens": 2048,
+        "temperature": 0
+      },
+      "tokenizer": {
+        "encoding": "cl100k_base",
+        "revision": "tiktoken==0.12.0"
+      }
+    },
+    {
+      "model_id": "mock-b",
+      "endpoint": "https://example.invalid/v1/chat/completions",
+      "api_key_env": "EXPERIMENT_API_KEY",
+      "verified": false,
+      "verified_at": null,
+      "input_usd_per_million": null,
+      "output_usd_per_million": null,
+      "settings": {
+        "max_tokens": 2048,
+        "temperature": 0
+      },
+      "tokenizer": {
+        "encoding": "cl100k_base",
+        "revision": "tiktoken==0.12.0"
+      }
+    }
+  ]
+}

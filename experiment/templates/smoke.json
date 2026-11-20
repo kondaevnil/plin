@@ -1,0 +1,90 @@
+[
+  {
+    "task_id": "sql_001",
+    "template_id": "original_sql_01",
+    "source_group": "original_sql_01",
+    "family": "sql_injection",
+    "category": "security",
+    "a_block_id": "database.py",
+    "b_block_id": "query_builder.py",
+    "sources": {
+      "buggy": {
+        "database.py": "from query_builder import make_query\n\ndef lookup(connection):\n    query, parameters = make_query()\n    return connection.execute(query, parameters).fetchall()\n",
+        "query_builder.py": "from flask import request\n\ndef make_query():\n    name = request.args.get('name', '')\n    return \"SELECT id FROM users WHERE name = '\" + name + \"'\", ()\n"
+      },
+      "clean": {
+        "database.py": "from query_builder import make_query\n\ndef lookup(connection):\n    query, parameters = make_query()\n    return connection.execute(query, parameters).fetchall()\n",
+        "query_builder.py": "from flask import request\n\ndef make_query():\n    name = request.args.get('name', '')\n    return \"SELECT id FROM users WHERE name = ?\", (name,)\n"
+      }
+    },
+    "annotation": {
+      "defect_site": {"file": "database.py", "symbol": "lookup", "lines": [4, 5]},
+      "evidence_site": {"file": "query_builder.py", "symbol": "make_query", "lines": [3, 5]},
+      "required_explanation": ["Request name is untrusted", "The helper interpolates name into SQL reaching connection.execute without parameter binding"],
+      "rule_id": "py/sql-injection",
+      "reference_analyzer": "CodeQL",
+      "review_status": "pending",
+      "provenance": {"kind": "original_rule_grounded_candidate", "license": "unassigned", "source_revision": "candidates-v1"},
+      "scope_notes": "Requires Flask request and sqlite-compatible connection models; not yet reproduced."
+    }
+  },
+  {
+    "task_id": "call_001",
+    "template_id": "original_call_01",
+    "source_group": "original_call_01",
+    "family": "wrong_call_arguments",
+    "category": "structural_logic",
+    "a_block_id": "consumer.py",
+    "b_block_id": "transform.py",
+    "sources": {
+      "buggy": {
+        "consumer.py": "from transform import scale\n\ndef calculate(value):\n    return scale(value, 2)\n",
+        "transform.py": "def scale(value):\n    return value * 2\n"
+      },
+      "clean": {
+        "consumer.py": "from transform import scale\n\ndef calculate(value):\n    return scale(value, 2)\n",
+        "transform.py": "def scale(value, factor):\n    return value * factor\n"
+      }
+    },
+    "annotation": {
+      "defect_site": {"file": "consumer.py", "symbol": "calculate", "lines": [3, 4]},
+      "evidence_site": {"file": "transform.py", "symbol": "scale", "lines": [1, 2]},
+      "required_explanation": ["calculate passes two positional arguments", "Resolved scale accepts only one positional argument"],
+      "rule_id": "E1121",
+      "reference_analyzer": "Pylint",
+      "review_status": "pending",
+      "provenance": {"kind": "original_rule_grounded_candidate", "license": "unassigned", "source_revision": "candidates-v1"},
+      "scope_notes": "No dynamic dispatch; cross-module Pylint E1121 reproduction pending."
+    }
+  },
+  {
+    "task_id": "resource_001",
+    "template_id": "original_resource_01",
+    "source_group": "original_resource_01",
+    "family": "file_leak_exception",
+    "category": "resource_management",
+    "a_block_id": "loader.py",
+    "b_block_id": "reader.py",
+    "sources": {
+      "buggy": {
+        "loader.py": "from reader import read_record\n\ndef load(path):\n    handle = open(path, encoding='utf-8')\n    result = read_record(handle)\n    handle.close()\n    return result\n",
+        "reader.py": "def read_record(handle):\n    text = handle.read()\n    if not text:\n        raise ValueError('empty record')\n    return text\n"
+      },
+      "clean": {
+        "loader.py": "from reader import read_record\n\ndef load(path):\n    handle = open(path, encoding='utf-8')\n    result = read_record(handle)\n    handle.close()\n    return result\n",
+        "reader.py": "def read_record(handle):\n    try:\n        text = handle.read()\n        if not text:\n            raise ValueError('empty record')\n        return text\n    finally:\n        handle.close()\n"
+      }
+    },
+    "annotation": {
+      "defect_site": {"file": "loader.py", "symbol": "load", "lines": [4, 6]},
+      "evidence_site": {"file": "reader.py", "symbol": "read_record", "lines": [1, 5]},
+      "required_explanation": ["load owns the open file passed to read_record", "The empty-record exception bypasses caller close and buggy helper does not close; repaired helper closes in finally"],
+      "rule_id": "py/file-not-closed",
+      "reference_analyzer": "CodeQL",
+      "review_status": "pending",
+      "provenance": {"kind": "original_rule_grounded_candidate", "license": "unassigned", "source_revision": "candidates-v1"},
+      "resource": {"allocation": "loader.load:handle", "aliases": ["reader.read_record:handle"], "owner": "load transfers cleanup responsibility to read_record in repaired counterpart", "exits": ["normal return", "read error", "empty record ValueError"], "repair": "helper finally closes same handle"},
+      "scope_notes": "Cross-procedure ownership support and clean result require actual reproduction; no coverage claim."
+    }
+  }
+]

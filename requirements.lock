@@ -1,0 +1,14 @@
+astroid==4.0.4
+certifi==2026.10.23
+charset-normalizer==3.5.2
+dill==0.4.1
+idna==3.20
+isort==7.0.0
+mccabe==0.7.0
+platformdirs==4.14.5
+pylint==4.0.4
+regex==2026.11.9
+requests==2.34.2
+tiktoken==0.12.0
+tomlkit==0.15.2
+urllib3==2.8.0
