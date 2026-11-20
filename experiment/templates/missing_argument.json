@@ -1,0 +1,28 @@
+{
+  "task_id": "format_001",
+  "template_id": "byte_display",
+  "source_group": "authored-control/byte-display",
+  "family": "missing_argument",
+  "category": "structural_logic",
+  "a_block_id": "display.py",
+  "b_block_id": "formatting.py",
+  "sources": {
+    "buggy": {
+      "display.py": "from formatting import display_size\n\n\ndef summarize(size):\n    return display_size(size)\n",
+      "formatting.py": "def display_size(size, suffix):\n    return f'{size:,} {suffix}'\n"
+    },
+    "clean": {
+      "display.py": "from formatting import display_size\n\n\ndef summarize(size):\n    return display_size(size)\n",
+      "formatting.py": "def display_size(size, suffix='bytes'):\n    return f'{size:,} {suffix}'\n"
+    }
+  },
+  "annotation": {
+    "defect_site": {"file": "display.py", "symbol": "summarize", "lines": [5, 5]},
+    "evidence_site": {"file": "formatting.py", "symbol": "display_size", "lines": [1, 1]},
+    "required_explanation": ["summarize passes only size", "display_size requires suffix in the buggy variant"],
+    "rule_id": "E1120",
+    "reference_analyzer": "Pylint",
+    "review_status": "pending",
+    "provenance": {"dataset": "authored control", "original_id": "format_001"}
+  }
+}

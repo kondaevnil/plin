@@ -27,8 +27,9 @@ def reproduce_pylint(tasks, output_dir):
         annotation = task["annotation"]
         if annotation["reference_analyzer"] != "Pylint":
             continue
-        if annotation["rule_id"] != "E1121":
-            raise ValueError("Only the frozen E1121 configuration has been verified")
+        rule = annotation["rule_id"]
+        if rule not in {"E1121", "E1120", "E1101"}:
+            raise ValueError("Unsupported Pylint reference rule")
         task_output = output / task["task_id"]
         if task_output.parent != output:
             raise ValueError("Task ID must be a single directory name")
@@ -41,7 +42,7 @@ def reproduce_pylint(tasks, output_dir):
                     raise ValueError("Source path escapes task root")
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_text(source, encoding="utf-8")
-            options = ["--rcfile=", "--persistent=no", "--disable=all", "--enable=E1121", "--output-format=json", "--score=no"]
+            options = ["--rcfile=", "--persistent=no", "--disable=all", f"--enable={rule}", "--output-format=json", "--score=no"]
             command = [sys.executable, "-m", "pylint", *options, *sorted(task["sources"][label])]
             started = time.monotonic()
             result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=120,

@@ -70,28 +70,34 @@ def serialize_tasks(tasks, config=None):
     rows = []
     for task in tasks:
         shuffled = [block["block_id"] for block in task["blocks"]["buggy"] if block["block_id"] not in (task["a_block_id"], task["b_block_id"])]
-        random.Random(f'{config.get("seed", 1729)}:{task["task_id"]}').shuffle(shuffled)
         by_id = {block["block_id"]: block for block in task["blocks"]["buggy"]}
         lengths = {block_id: len(encoder.encode(format_block(block))) for block_id, block in by_id.items()}
         total = sum(lengths.values())
-        for condition in ("near", "far"):
-            band = config.get("near_distance", [0.05, 0.125]) if condition == "near" else config.get("far_distance", [0.65, 0.8])
-            b_fraction = config.get("a_anchor", 0.875) - sum(band) / 2
-            order = list(shuffled)
-            for block_id, fraction in ((task["b_block_id"], b_fraction), (task["a_block_id"], config.get("a_anchor", 0.875))):
-                prefix = 0
-                insertion = len(order)
-                for index, other_id in enumerate(order):
-                    if prefix + lengths[other_id] / 2 >= total * fraction:
-                        insertion = index
-                        break
-                    prefix += lengths[other_id]
-                order.insert(insertion, block_id)
-            for label in ("buggy", "clean"):
-                row = render_order(task, label, condition, order, encoder, tokenizer)
-                if not layout_valid(row, config):
-                    raise ValueError(f'Cannot meet layout bands for {row["variant_id"]}')
-                rows.append(row)
+        rng = random.Random(f'{config.get("seed", 1729)}:{task["task_id"]}')
+        for _ in range(32):
+            rng.shuffle(shuffled)
+            quartet = []
+            for condition in ("near", "far"):
+                band = config.get("near_distance", [0.05, 0.125]) if condition == "near" else config.get("far_distance", [0.65, 0.8])
+                b_fraction = config.get("a_anchor", 0.875) - sum(band) / 2
+                order = list(shuffled)
+                for block_id, fraction in ((task["b_block_id"], b_fraction), (task["a_block_id"], config.get("a_anchor", 0.875))):
+                    prefix = 0
+                    insertion = len(order)
+                    for index, other_id in enumerate(order):
+                        if prefix + lengths[other_id] / 2 >= total * fraction:
+                            insertion = index
+                            break
+                        prefix += lengths[other_id]
+                    order.insert(insertion, block_id)
+                for label in ("buggy", "clean"):
+                    row = render_order(task, label, condition, order, encoder, tokenizer)
+                    quartet.append(row)
+            if all(layout_valid(row, config) for row in quartet):
+                rows.extend(quartet)
+                break
+        else:
+            raise ValueError(f'Cannot meet layout bands for {task["task_id"]}')
     return rows
 
 
