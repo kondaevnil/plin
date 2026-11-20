@@ -6,6 +6,16 @@ from experiment.src.common import read_json, stable_hash, write_jsonl
 from experiment.src.serialize import format_block, reference_tokenizer
 
 
+def source_blocks(sources):
+    return {
+        label: [
+            {"block_id": path, "file": path, "symbol": "", "start_line": 1, "text": source}
+            for path, source in sorted(files.items())
+        ]
+        for label, files in sources.items()
+    }
+
+
 def generate_tasks(config=None):
     config = config or {}
     if config.get("stage", "smoke") != "smoke" or config.get("task_count", 3) != 3:
@@ -15,12 +25,7 @@ def generate_tasks(config=None):
     tasks = []
     for template in templates:
         sources = template.pop("sources")
-        blocks = {}
-        for label, files in sources.items():
-            blocks[label] = [
-                {"block_id": path, "file": path, "symbol": "", "start_line": 1, "text": source}
-                for path, source in files.items()
-            ]
+        blocks = source_blocks(sources)
         index = 0
         while len(encoder.encode("".join(format_block(block) for block in blocks["buggy"]))) < config.get("target_tokens", 8000):
             path = f"utilities/series_{index:03d}.py"
