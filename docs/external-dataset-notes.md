@@ -1,0 +1,7 @@
+# External dataset screening
+
+[BugsInPy](https://github.com/soarsmu/BugsInPy) is the primary candidate, pinned for screening at `11c5f1eea954a42132cfd06bf257766a7963e0fd`. The [paper](https://arxiv.org/abs/2401.15481) describes 493 Python bugs across 17 projects, with faulty and fixed revisions and regression tests. The benchmark does not establish coverage for this experiment's three families. A structural case is a fit only if resolving the defect requires a second complete block and both revisions can be rendered without weakening the validation gates. The inspected checkout has no root LICENSE file. Check the relevant upstream revision's license and retain only identifiers until redistribution terms are verified.
+
+[PySStuBs](https://zenodo.org/records/4466930) provides 73,013 Python single-statement changes classified into 23 patterns. Before/after changes make it a possible source for structural call cases. The taxonomy does not establish security or resource coverage, and the original callee or other necessary evidence would need to be retrieved separately. Use upstream revision identifiers until per-source licensing is verified.
+
+No case was accepted or copied. Import and live inference are pending a case with a verified minimal repair, source provenance, analyzer switch, and independent review. The total live-test spend must stay below USD 10, including preliminary calls and retries.
