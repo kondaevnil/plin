@@ -28,6 +28,13 @@ def append_durable(path, record):
         os.fsync(stream.fileno())
 
 
+def _normalize_lines(lines):
+    """Models emit spans like [7, 8, 9, 10]; the schema wants [start, end]."""
+    if isinstance(lines, list) and len(lines) >= 2 and all(type(x) is int for x in lines):
+        return [min(lines), max(lines)]
+    return lines
+
+
 def parse_response(raw):
     text = raw.strip()
     if text.startswith("```"):
@@ -55,7 +62,8 @@ def parse_response(raw):
         for site in [bug, *bug["evidence"]]:
             if not isinstance(site, dict) or not all(isinstance(site.get(key), str) and site[key] for key in ("file", "symbol")):
                 return None
-            lines = site.get("lines")
+            site["lines"] = _normalize_lines(site.get("lines"))
+            lines = site["lines"]
             if not isinstance(lines, list) or len(lines) != 2 or not all(type(line) is int and line > 0 for line in lines) or lines[0] > lines[1]:
                 return None
         if any(set(site) != {"file", "symbol", "lines"} for site in bug["evidence"]):
