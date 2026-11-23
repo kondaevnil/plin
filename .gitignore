@@ -6,3 +6,5 @@ experiment/data/
 experiment/runs/
 experiment/reports/
 .env
+.tools/
+tools/

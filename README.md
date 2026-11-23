@@ -25,7 +25,7 @@ Candidate validation records rejection reasons instead of claiming dataset accep
 
 Human reviewers determine ordinary finding detection, strict cross-fragment reasoning, citations, target false alarms, and unrelated findings. Fill the blinded queue, preserve reviewer identity, and resolve disagreements explicitly. Regenerate `score → analyze → report`; [evaluation notes](docs/agents/evaluation.md) describe commands and limitations. Unreviewed outcomes remain missing rather than incorrect. Main-study hierarchical modeling, power simulation, and preregistration remain gates before confirmatory inference.
 
-Preferred CodeQL execution is not configured. Check [official setup and usage terms](https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/scan-from-the-command-line/set-up-codeql-cli) for the actual research/source distribution before installing. Do not substitute a local suspicious-call checker for cross-fragment SQL/resource coverage.
+CodeQL is verified available and usable for this project (checked 2026-11-23): the free CLI explicitly permits academic research under the [GitHub CodeQL Terms](https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md); release our template corpus under an OSI license as well, never generate databases for CI/CD, and never redistribute the CLI binary. Verified reproduction and template constraints are recorded in [dataset notes](docs/agents/dataset.md). Do not substitute a local suspicious-call checker for cross-fragment SQL/resource coverage.
 
 Pinned Pylint reproduction for the call-argument candidate:
 
