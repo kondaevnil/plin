@@ -14,3 +14,9 @@ The pilot retains source invariance, layout bands, quartet integrity, no-answer-
 The upstream GLM half switched from GLM-5.3 to GLM-4.6 and GLM-4.5 Air after the probes found that reasoning exhausted the 4,096-token output limit. The runner also accepts one optional Markdown fence around the frozen JSON schema.
 
 Scoring uses the upstream line-span normalization and task-level category lookup from e598d42. Saved raw model text and original parser statuses are retained. A derived scoring input records the newer parse dispositions. The current parser also normalizes single-line arrays (`[5]` to `[5, 5]`); after all accommodations the GLM parse rate is 418/480 (87%), with the remaining 62 mostly `finish: length` truncations at the 4096 cap.
+
+## OpenAI long-context study
+
+The 32K and 64K arms reuse one verified pair in each of three defect families and place the evidence near 15%, 50% or 85% of the ordered source. Pinned analyzers and witnesses establish the target switch. GPT-6.1 Sol reviews each checksum-pinned background with the targets and the safe distractors. The long-context outcomes use mechanical target recall and target false alarms, with matched comparisons by donor project. The 8K results supply historical context only.
+
+The four held-out pilot rounds increased safe lookalikes while keeping the defect mechanisms fixed. The final pilot still showed saturation in some cells. Admission reserves a balanced block for each background under the $100 ceiling. Outcomes use the current single-line span normalizer on saved completions and retain the run-time parse dispositions. The report records usable counts, source exclusions, spend, and the difference between the planned and funded allocations.

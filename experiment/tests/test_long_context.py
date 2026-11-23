@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -7,7 +8,7 @@ import tiktoken
 from experiment.src.common import write_json, write_jsonl
 from experiment.src.long_context import assemble, block
 from experiment.src.long_context_analysis import binomial_limits, paired_change
-from experiment.src.long_context_run import Ledger, approved_projects
+from experiment.src.long_context_run import Ledger, approved_projects, parse_benchmark_response
 
 
 class LongContextTests(unittest.TestCase):
@@ -49,6 +50,16 @@ class LongContextTests(unittest.TestCase):
         self.assertEqual(equally_paired["complete_pairs"], 10)
         self.assertEqual(equally_paired["effect"], 1)
         self.assertAlmostEqual(equally_paired["p"], 2 / 2**10)
+
+    def test_saved_single_line_response_still_requires_verified_usage(self):
+        bug = {"file": "main.py", "symbol": "consume", "lines": [5], "category": "structural_logic",
+               "explanation": "The call has an extra argument.", "evidence": []}
+        response = {"finish_reason": "stop", "raw_response": json.dumps({"bugs": [bug]}),
+                    "usage": {"prompt_tokens": 32768, "completion_tokens_details": {"reasoning_tokens": 0}}}
+        self.assertEqual(parse_benchmark_response(response, 32768, 0.03)["bugs"][0]["lines"], [5, 5])
+        self.assertIsNone(parse_benchmark_response(response, 65536, 0.03))
+        response["usage"]["completion_tokens_details"]["reasoning_tokens"] = 1
+        self.assertIsNone(parse_benchmark_response(response, 32768, 0.03))
 
     def test_admission_rejects_an_entire_unfunded_block(self):
         with TemporaryDirectory() as directory:

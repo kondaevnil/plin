@@ -47,6 +47,17 @@ def reserve(model, input_tokens, output_tokens):
             + output_tokens * model["output_usd_per_million"]) / 1e6
 
 
+def parse_benchmark_response(result, length, tolerance):
+    if result.get("finish_reason") != "stop" or not isinstance(result.get("raw_response"), str):
+        return None
+    usage = result.get("usage") or {}
+    actual = usage.get("prompt_tokens")
+    reasoning = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
+    if reasoning != 0 or type(actual) is not int or abs(actual - length) > tolerance * length:
+        return None
+    return parse_response(result["raw_response"])
+
+
 class Ledger:
     def __init__(self, root, config):
         self.config = config
@@ -128,16 +139,10 @@ class Ledger:
                 cost *= 0.5
             if cost is None and result.get("error") in {"HTTP 400", "HTTP 401", "HTTP 403", "HTTP 404", "HTTP 429"}:
                 cost = 0.0
-            reported = result.get("usage", {})
             if meta["phase"] == "audit":
                 valid = result.get("finish_reason") == "stop" and approved(result.get("raw_response")) is not None
             else:
-                actual = reported.get("prompt_tokens")
-                reasoning = reported.get("completion_tokens_details", {}).get("reasoning_tokens")
-                valid_length = isinstance(actual, int) and abs(actual - meta["length"]) <= self.config["length_tolerance"] * meta["length"]
-                valid = (result.get("finish_reason") == "stop" and reasoning == 0 and valid_length
-                         and isinstance(result.get("raw_response"), str)
-                         and parse_response(result["raw_response"]) is not None)
+                valid = parse_benchmark_response(result, meta["length"], self.config["length_tolerance"]) is not None
             with self.lock:
                 self.reserved -= bound
                 self.charged += bound if cost is None else cost

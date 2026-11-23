@@ -8,8 +8,8 @@ from pathlib import Path
 from .analyze import condition_metrics, holm_adjust
 from .common import read_json, read_jsonl, stable_hash, write_json, write_jsonl
 from .long_context import core_evidence
+from .long_context_run import parse_benchmark_response
 from .mechanical_review import adjudicate
-from .run import parse_response
 
 ENDPOINTS = (("ordinary_recall", "buggy", "target_detected"),
              ("target_fpr", "clean", "target_false_positive"))
@@ -70,11 +70,12 @@ def score_and_analyze(root, output, config):
     for row in planned:
         record = dict(row)
         outcome = completed.get(row["request_id"], {})
-        record["parse_status"] = outcome.get("parse_status", "unavailable")
-        record["outcome_usable"] = record["parse_status"] == "ok"
-        if record["outcome_usable"]:
+        response = parse_benchmark_response(outcome, row["length"], config["length_tolerance"])
+        record["runtime_parse_status"] = outcome.get("parse_status", "unavailable")
+        record["parse_status"] = "ok" if response is not None else "unavailable"
+        record["outcome_usable"] = response is not None
+        if response is not None:
             task = cores[row["family"]]
-            response = parse_response(outcome["raw_response"])
             record.update(adjudicate(response["bugs"], row["label"], task["category"], task["annotation"], 3))
             record["provider_input_tokens"] = outcome["usage"]["prompt_tokens"]
         scored.append(record)
@@ -146,6 +147,7 @@ def score_and_analyze(root, output, config):
         "projects": read_json(root / "main-projects.json"),
         "planned_logical_requests": len(planned), "terminal_logical_requests": len(completed),
         "usable_requests": sum(row["outcome_usable"] for row in scored),
+        "rescored_recovered": sum(row["outcome_usable"] and row["runtime_parse_status"] != "ok" for row in scored),
         "terminal_status": dict(Counter(row.get("finish_reason") or row.get("error") or "unavailable"
                                         for row in completed.values())),
         "provider_input_token_ranges": token_counts,
