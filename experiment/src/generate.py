@@ -84,6 +84,7 @@ def instantiate(template, family_prefix, index, encoder, config, rng):
         entries = [dict(module) for module in filler]
         entries += [{"block_id": name, "file": name, "symbol": "", "start_line": 1, "text": text} for name, text in sources[label].items()]
         blocks[label] = entries
+    sources = {label: {entry["file"]: entry["text"] for entry in blocks[label]} for label in blocks}
     a_file = substitute(template["a_file"], mapping)
     b_file = substitute(template["b_file"], mapping)
     annotation = substitute_value(template["annotation"], mapping)

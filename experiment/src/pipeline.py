@@ -38,7 +38,7 @@ def main():
          "--analyzers", output / "reference/analyzers.jsonl", "--output", validation),
         ("run", "--mode", "mock", "--rendered", rendered, "--validation", validation,
          "--models", args.models, "--prompt", args.prompt, "--output", requests),
-        ("mechanical", "--requests", requests, "--tasks", tasks,
+        ("mechanical_review", "--requests", requests, "--tasks", tasks,
          "--output", adjudications),
         ("score", "--requests", requests, "--adjudications", adjudications,
          "--expected", str(requests) + ".expected.jsonl",
