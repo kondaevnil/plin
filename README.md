@@ -1,6 +1,6 @@
 # Evidence relocation experiment
 
-Implementation of [the proposed protocol](experiment-plan.md). Three parallel workstreams share [artifact contracts](docs/agents/contracts.md); the reusable [orchestration plan](docs/agents/orchestration.md) defines ownership and acceptance gates. Start future agent work at [AGENTS.md](AGENTS.md).
+Implementation of [the proposed protocol](experiment-plan.md) with recorded deviations in [DEVIATIONS.md](DEVIATIONS.md). Three parallel workstreams share [artifact contracts](docs/agents/contracts.md); the reusable [orchestration plan](docs/agents/orchestration.md) defines ownership and acceptance gates. Start future agent work at [AGENTS.md](AGENTS.md).
 
 ## Local setup and offline smoke
 
@@ -13,7 +13,11 @@ python3 -m venv .venv
 .venv/bin/python -m experiment.src.pipeline --output-dir experiment/runs/offline-smoke
 ```
 
-The first tokenizer use downloads the `cl100k_base` vocabulary to the standard tiktoken cache. Artifacts record its fingerprint. The pipeline produces three candidate tasks, 12 serialized contexts, pinned analyzer reproductions (Pylint E1121, and CodeQL `py/sql-injection` / `py/file-not-closed` through `configs/codeql.json`, which requires a local CodeQL CLI install — see [dataset notes](docs/agents/dataset.md)), 24 mock requests, a blinded review queue, scored pending outcomes, analysis, report, and a reproduction manifest. Mock responses contain no findings and are not scientific measurements. Rerunning against the same output directory resumes requests; use a new directory after changing configuration or source inputs.
+The first tokenizer use downloads the `cl100k_base` vocabulary to the standard tiktoken cache. Artifacts record its fingerprint. The pipeline produces three candidate tasks, 12 serialized contexts, pinned analyzer reproductions (Pylint E1121, and CodeQL `py/sql-injection` / `py/file-not-closed` through `configs/codeql.json`, which requires a local CodeQL CLI install — see [dataset notes](docs/agents/dataset.md)), 24 mock requests, mechanical adjudications, scored outcomes, analysis, report, and a reproduction manifest. Mock responses contain no findings and are not scientific measurements. Rerunning against the same output directory resumes requests; use a new directory after changing configuration or source inputs.
+
+## Pilot stage
+
+`python -m experiment.src.pipeline --output-dir experiment/runs/<run> --config experiment/configs/pilot.json` builds the offline pilot: 60 tasks (5 analyzer-verified families x 12 instantiations), witness-tested quartets, distractors drawn from a 76-module bank that the full security-extended suite scans clean, mechanical acceptance and scoring, and mock inference. Acceptance gates and scoring endpoints are mechanical replacements recorded in [DEVIATIONS.md](DEVIATIONS.md); live inference still requires accepted validation bound to context hashes plus verified model configuration.
 
 `experiment/configs/pilot.json` and `main.json` record planned allocations; generation rejects these stages until independently designed, analyzer-verified templates exist. JSON replaces the protocol's proposed YAML configuration format to avoid a configuration dependency.
 
