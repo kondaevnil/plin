@@ -1,4 +1,4 @@
-{
+﻿{
   "seed": 42,
   "concurrency": 2,
   "requests_per_minute": 60,
@@ -9,16 +9,16 @@
   "repetitions": 1,
   "models": [
     {
-      "model_id": "glm-5.3",
+      "model_id": "glm-4.6",
       "endpoint": "https://api.z.ai/api/paas/v4/chat/completions",
       "api_key_env": "ZAI_API_KEY",
       "verified": true,
       "verified_at": "2026-11-23",
-      "input_usd_per_million": 1.4,
-      "output_usd_per_million": 4.4,
-      "pricing_note": "z.ai list prices Nov 2026: $1.40 in / $4.40 out per 1M; user-attested 2026-11-23 (delegated edit at owner request)",
+      "input_usd_per_million": 0.6,
+      "output_usd_per_million": 2.2,
+      "pricing_note": "z.ai list prices Nov 2026: $0.60 in / $2.20 out per 1M; user-attested 2026-11-23 (delegated edit at owner request); thinking disabled verified empirically (finish stop, zero reasoning, JSON answers)",
       "settings": {
-        "max_tokens": 2048,
+        "max_tokens": 4096,
         "temperature": 0,
         "thinking": {"type": "disabled"}
       },
@@ -28,16 +28,16 @@
       }
     },
     {
-      "model_id": "glm-5.3-flash",
+      "model_id": "glm-4.5-air",
       "endpoint": "https://api.z.ai/api/paas/v4/chat/completions",
       "api_key_env": "ZAI_API_KEY",
       "verified": true,
       "verified_at": "2026-11-23",
-      "input_usd_per_million": 0.15,
-      "output_usd_per_million": 0.5,
-      "pricing_note": "z.ai list prices Nov 2026: $0.15 in / $0.50 out per 1M; user-attested 2026-11-23 (delegated edit at owner request)",
+      "input_usd_per_million": 0.2,
+      "output_usd_per_million": 1.1,
+      "pricing_note": "z.ai list prices Nov 2026: $0.20 in / $1.10 out per 1M; user-attested 2026-11-23 (delegated edit at owner request); thinking disabled verified empirically",
       "settings": {
-        "max_tokens": 2048,
+        "max_tokens": 4096,
         "temperature": 0,
         "thinking": {"type": "disabled"}
       },
