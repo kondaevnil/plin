@@ -1,0 +1,8 @@
+{
+  "cli_path": ".tools/codeql/codeql/codeql.exe",
+  "query_paths": {
+    "py/sql-injection": ".tools/codeql/codeql-src/python/ql/src/Security/CWE-089/SqlInjection.ql",
+    "py/file-not-closed": ".tools/codeql/codeql-src/python/ql/src/Resources/FileNotAlwaysClosed.ql"
+  },
+  "note": "Operator-adjusted machine-local paths pinned by tag codeql-cli/v2.27.5 (commit ceeaafa). Validation binds the exact query text and CLI version through analyzer record hashes; see docs/agents/dataset.md."
+}

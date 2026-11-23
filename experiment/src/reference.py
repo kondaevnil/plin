@@ -4,17 +4,27 @@ import json
 import os
 from pathlib import Path
 import platform
+import re
 import subprocess
 import sys
 import tempfile
 import time
 
-from .common import read_jsonl, stable_hash, write_json, write_jsonl
+from .common import read_json, read_jsonl, stable_hash, write_json, write_jsonl
 
 
-def reproduce_pylint(tasks, output_dir):
-    output = Path(output_dir).resolve()
-    output.mkdir(parents=True, exist_ok=True)
+def _write_task_sources(task, label, root):
+    for filename, source in task["sources"][label].items():
+        target = (root / filename).resolve()
+        if not target.is_relative_to(root):
+            raise ValueError("Source path escapes task root")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(source, encoding="utf-8")
+
+
+def _pylint_records(tasks, output):
+    if not tasks:
+        return []
     version = importlib.metadata.version("pylint")
     if version != "4.0.4":
         raise ValueError("Reference reproduction requires pylint==4.0.4")
@@ -35,12 +45,7 @@ def reproduce_pylint(tasks, output_dir):
         task_output.mkdir(exist_ok=True)
         for label in ("buggy", "clean"):
             root = Path(tempfile.mkdtemp(prefix=f"{label}-", dir=task_output))
-            for filename, source in task["sources"][label].items():
-                target = (root / filename).resolve()
-                if not target.is_relative_to(root):
-                    raise ValueError("Source path escapes task root")
-                target.parent.mkdir(parents=True, exist_ok=True)
-                target.write_text(source, encoding="utf-8")
+            _write_task_sources(task, label, root)
             options = ["--rcfile=", "--persistent=no", "--disable=all", "--enable=E1121", "--output-format=json", "--score=no"]
             command = [sys.executable, "-m", "pylint", *options, *sorted(task["sources"][label])]
             started = time.monotonic()
@@ -62,6 +67,95 @@ def reproduce_pylint(tasks, output_dir):
                 "environment_hash": environment_hash, "command": command, "exit_code": result.returncode,
                 "artifact": artifact.relative_to(output).as_posix(), "artifact_hash": stable_hash(findings),
             })
+    return records
+
+
+def codeql_cli_version(cli):
+    result = subprocess.run([str(cli), "version"], capture_output=True, text=True, timeout=120)
+    match = re.search(r"release (\d+\.\d+(?:\.\d+)?)", result.stdout + result.stderr)
+    if result.returncode != 0 or not match:
+        raise RuntimeError(f"Cannot determine CodeQL CLI version at {cli}: {result.stdout} {result.stderr}")
+    return match.group(1)
+
+
+def _codeql_records(tasks, output, config):
+    if not tasks:
+        return []
+    if not config or not config.get("cli_path") or not config.get("query_paths"):
+        raise ValueError("CodeQL tasks require a configuration with cli_path and query_paths")
+    cli = Path(config["cli_path"]).resolve()
+    if not cli.exists():
+        raise ValueError(f"Configured CodeQL CLI is missing: {cli}")
+    queries = {}
+    for task in tasks:
+        rule = task["annotation"]["rule_id"]
+        if rule in queries:
+            continue
+        path = Path(config["query_paths"][rule]).resolve() if rule in config["query_paths"] else None
+        if path is None or not path.exists():
+            raise ValueError(f"No pinned query file for rule {rule}; update configs/codeql.json")
+        queries[rule] = {"path": path, "hash": stable_hash(path.read_text(encoding="utf-8"))}
+    cli_version = codeql_cli_version(cli)
+    environment_hash = stable_hash({"cli_version": cli_version, "python": platform.python_version(),
+                                    "queries": {rule: {"path": str(item["path"]), "hash": item["hash"]} for rule, item in queries.items()}})
+    create_options = ["database", "create", "--language=python", "--overwrite"]
+    configuration_hash = stable_hash({"create": create_options, "analyze": ["database", "analyze", "--format=sarif-latest"]})
+    records = []
+    for task in tasks:
+        rule = task["annotation"]["rule_id"]
+        query = queries[rule]["path"]
+        task_output = output / task["task_id"]
+        if task_output.parent != output:
+            raise ValueError("Task ID must be a single directory name")
+        task_output.mkdir(exist_ok=True)
+        for label in ("buggy", "clean"):
+            root = Path(tempfile.mkdtemp(prefix=f"{label}-", dir=task_output))
+            _write_task_sources(task, label, root)
+            database = root / "database"
+            artifact = root / "findings.sarif"
+            commands = {
+                "create": [str(cli), "database", "create", str(database), "--language=python", "--overwrite"],
+                "analyze": [str(cli), "database", "analyze", str(database), str(query), "--format=sarif-latest",
+                            "--output", str(artifact)],
+            }
+            timings = {}
+            for step, command in commands.items():
+                started = time.monotonic()
+                result = subprocess.run(command, cwd=root, capture_output=True, text=True, timeout=600)
+                timings[step] = time.monotonic() - started
+                if result.returncode != 0:
+                    raise RuntimeError(f"CodeQL {step} failed for {task['task_id']}/{label}: {result.returncode}: {result.stderr[-2000:]}")
+            findings = read_json(artifact)
+            write_json(root / "invocation.json", {"commands": commands, "exit_code": 0, "seconds": timings,
+                       "cli_version": cli_version, "rule": rule, "stderr_tail": result.stderr[-2000:]})
+            records.append({
+                "task_id": task["task_id"], "label": label, "analyzer": "CodeQL", "version": cli_version,
+                "source_hash": stable_hash(task["sources"][label]), "configuration_hash": configuration_hash,
+                "environment_hash": environment_hash, "command": commands["analyze"], "exit_code": 0,
+                "artifact": artifact.relative_to(output).as_posix(), "artifact_hash": stable_hash(findings),
+            })
+    return records
+
+
+def reproduce_analyzers(tasks, output_dir, codeql_config=None):
+    output = Path(output_dir).resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    analyzers = {task["annotation"]["reference_analyzer"] for task in tasks}
+    unsupported = analyzers - {"Pylint", "CodeQL"}
+    if unsupported:
+        raise ValueError(f"No reproduction support for analyzers: {sorted(unsupported)}")
+    records = _pylint_records([task for task in tasks if task["annotation"]["reference_analyzer"] == "Pylint"], output)
+    records += _codeql_records([task for task in tasks if task["annotation"]["reference_analyzer"] == "CodeQL"], output, codeql_config)
+    if not records:
+        raise ValueError("No analyzer tasks supplied")
+    write_jsonl(output / "analyzers.jsonl", records)
+    return records
+
+
+def reproduce_pylint(tasks, output_dir):
+    output = Path(output_dir).resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    records = _pylint_records(tasks, output)
     if not records:
         raise ValueError("No supported Pylint tasks supplied")
     write_jsonl(output / "analyzers.jsonl", records)
@@ -69,11 +163,13 @@ def reproduce_pylint(tasks, output_dir):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Reproduce the pinned cross-module Pylint smoke baseline.")
+    parser = argparse.ArgumentParser(description="Reproduce pinned analyzer findings for candidate tasks.")
     parser.add_argument("--tasks", required=True)
     parser.add_argument("--output-dir", required=True)
+    parser.add_argument("--config", help="CodeQL configuration JSON with cli_path and query_paths")
     args = parser.parse_args()
-    records = reproduce_pylint(read_jsonl(args.tasks), args.output_dir)
+    records = reproduce_analyzers(read_jsonl(args.tasks), args.output_dir,
+                                  read_json(args.config) if args.config else None)
     print(json.dumps({"analyzer_records": len(records), "output_dir": args.output_dir}))
 
 

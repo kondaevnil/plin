@@ -14,6 +14,7 @@ def main():
     parser.add_argument("--config", type=Path, default=Path("experiment/configs/smoke.json"))
     parser.add_argument("--models", type=Path, default=Path("experiment/configs/models.json"))
     parser.add_argument("--prompt", type=Path, default=Path("experiment/prompts/review_v1.txt"))
+    parser.add_argument("--codeql-config", type=Path, default=Path("experiment/configs/codeql.json"))
     args = parser.parse_args()
     if read_json(args.config)["stage"] != "smoke":
         parser.error("Only smoke candidates are implemented; pilot/main require verified independent templates.")
@@ -28,7 +29,8 @@ def main():
     commands = [
         ("generate", "--config", args.config, "--output", tasks),
         ("serialize", "--config", args.config, "--tasks", tasks, "--output", rendered),
-        ("reference", "--tasks", tasks, "--output-dir", output / "reference"),
+        ("reference", "--tasks", tasks, "--output-dir", output / "reference",
+         "--config", args.codeql_config),
         ("validate", "--config", args.config, "--tasks", tasks, "--rendered", rendered,
          "--analyzers", output / "reference/analyzers.jsonl", "--output", validation),
         ("run", "--mode", "mock", "--rendered", rendered, "--validation", validation,
@@ -54,6 +56,7 @@ def main():
         "dependencies": {name: importlib.metadata.version(name) for name in ("tiktoken", "regex", "requests", "pylint", "astroid")},
         "lock_hash": stable_hash(Path("requirements.lock").read_text()),
         "config": read_json(args.config), "models_hash": stable_hash(read_json(args.models)),
+        "codeql_config_hash": stable_hash(read_json(args.codeql_config)),
         "prompt_hash": stable_hash(args.prompt.read_text()),
         "artifact_hashes": {path.name: stable_hash(path.read_text()) for path in (
             tasks, rendered, validation, requests, adjudications, scored, analysis, report,

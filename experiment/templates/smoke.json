@@ -9,23 +9,23 @@
     "b_block_id": "query_builder.py",
     "sources": {
       "buggy": {
-        "database.py": "from query_builder import make_query\n\ndef lookup(connection):\n    query, parameters = make_query()\n    return connection.execute(query, parameters).fetchall()\n",
+        "database.py": "import sqlite3\n\nfrom query_builder import make_query\n\ndef lookup():\n    connection = sqlite3.connect(\"app.db\")\n    query, parameters = make_query()\n    return connection.execute(query, parameters).fetchall()\n",
         "query_builder.py": "from flask import request\n\ndef make_query():\n    name = request.args.get('name', '')\n    return \"SELECT id FROM users WHERE name = '\" + name + \"'\", ()\n"
       },
       "clean": {
-        "database.py": "from query_builder import make_query\n\ndef lookup(connection):\n    query, parameters = make_query()\n    return connection.execute(query, parameters).fetchall()\n",
+        "database.py": "import sqlite3\n\nfrom query_builder import make_query\n\ndef lookup():\n    connection = sqlite3.connect(\"app.db\")\n    query, parameters = make_query()\n    return connection.execute(query, parameters).fetchall()\n",
         "query_builder.py": "from flask import request\n\ndef make_query():\n    name = request.args.get('name', '')\n    return \"SELECT id FROM users WHERE name = ?\", (name,)\n"
       }
     },
     "annotation": {
-      "defect_site": {"file": "database.py", "symbol": "lookup", "lines": [4, 5]},
+      "defect_site": {"file": "database.py", "symbol": "lookup", "lines": [7, 8]},
       "evidence_site": {"file": "query_builder.py", "symbol": "make_query", "lines": [3, 5]},
-      "required_explanation": ["Request name is untrusted", "The helper interpolates name into SQL reaching connection.execute without parameter binding"],
+      "required_explanation": ["Request name is untrusted", "The helper interpolates name into SQL reaching the sqlite3 connection execute without parameter binding"],
       "rule_id": "py/sql-injection",
       "reference_analyzer": "CodeQL",
       "review_status": "pending",
       "provenance": {"kind": "original_rule_grounded_candidate", "license": "unassigned", "source_revision": "candidates-v1"},
-      "scope_notes": "Requires Flask request and sqlite-compatible connection models; not yet reproduced."
+      "scope_notes": "Reproduced with pinned CodeQL 2.27.5: py/sql-injection at database.py:8 on buggy, no finding on clean; the sink requires a modeled receiver such as sqlite3.connect (docs/agents/dataset.md)."
     }
   },
   {
