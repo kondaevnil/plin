@@ -1,125 +1,132 @@
 {
   "bootstrap_iterations": 10000,
+  "by_family": false,
   "dataset_hash": "1ac1bc6de9b26583ee862031077e88d5bc8ea04c3325f117e17780de2398e158",
   "groups": [
     {
       "comparisons": {
         "fpr": {
-          "both_correct": 26,
-          "complete_pairs": 38,
-          "delta_far_minus_near": -0.02631578947368421,
-          "excluded_pairs": 22,
+          "both_correct": 33,
+          "complete_pairs": 46,
+          "delta_far_minus_near": -0.021739130434782608,
+          "excluded_pairs": 14,
           "expected_pairs": 60,
           "far_only": 0,
           "hierarchical_bootstrap_95_ci": [
-            -0.08108108108108109,
+            -0.06666666666666667,
             0.0
           ],
+          "holm_adjusted_p": 1.0,
           "mcnemar_exact_p_exploratory": 1.0,
           "missing_outcome_delta_bounds": [
-            -0.26666666666666666,
-            0.26666666666666666
+            -0.18333333333333332,
+            0.13333333333333333
           ],
           "near_only": 1,
-          "neither": 11
+          "neither": 12,
+          "significant_at_0_05": false
         },
         "ordinary": {
-          "both_correct": 27,
-          "complete_pairs": 27,
+          "both_correct": 38,
+          "complete_pairs": 38,
           "delta_far_minus_near": 0.0,
-          "excluded_pairs": 33,
+          "excluded_pairs": 22,
           "expected_pairs": 60,
           "far_only": 0,
           "hierarchical_bootstrap_95_ci": [
             0.0,
             0.0
           ],
+          "holm_adjusted_p": 1.0,
           "mcnemar_exact_p_exploratory": 1.0,
           "missing_outcome_delta_bounds": [
-            -0.38333333333333336,
-            0.4
+            -0.23333333333333334,
+            0.2
           ],
           "near_only": 0,
-          "neither": 0
+          "neither": 0,
+          "significant_at_0_05": false
         },
         "strict": {
-          "both_correct": 25,
-          "complete_pairs": 27,
-          "delta_far_minus_near": -0.07407407407407407,
-          "excluded_pairs": 33,
+          "both_correct": 29,
+          "complete_pairs": 38,
+          "delta_far_minus_near": -0.05263157894736842,
+          "excluded_pairs": 22,
           "expected_pairs": 60,
           "far_only": 0,
           "hierarchical_bootstrap_95_ci": [
-            -0.17857142857142858,
+            -0.125,
             0.0
           ],
+          "holm_adjusted_p": 1.0,
           "mcnemar_exact_p_exploratory": 0.5,
           "missing_outcome_delta_bounds": [
-            -0.43333333333333335,
-            0.35
+            -0.25,
+            0.18333333333333332
           ],
           "near_only": 2,
-          "neither": 0
+          "neither": 7,
+          "significant_at_0_05": false
         }
       },
       "conditions": {
         "far": {
           "buggy_expected": 60,
           "clean_expected": 60,
-          "clean_n": 48,
-          "evidence_citation_rate": 0.5357142857142857,
+          "clean_n": 53,
+          "evidence_citation_rate": 0.5204081632653061,
           "issue_f1": null,
-          "issue_precision": 0.042007001166861145,
+          "issue_precision": 0.044466403162055336,
           "issue_recall": null,
-          "issue_rows": 84,
-          "ordinary_n": 36,
+          "issue_rows": 98,
+          "ordinary_n": 45,
           "ordinary_recall": 1.0,
           "requests": 120,
-          "strict_n": 36,
-          "strict_recall": 0.8611111111111112,
-          "strict_review_n": 84,
-          "strict_review_success": 0.03571428571428571,
+          "strict_n": 45,
+          "strict_recall": 0.7333333333333333,
+          "strict_review_n": 98,
+          "strict_review_success": 0.030612244897959183,
           "target_confusion": {
             "fn": 0,
-            "fp": 31,
-            "tn": 17,
-            "tp": 36
+            "fp": 35,
+            "tn": 18,
+            "tp": 45
           },
-          "target_fpr": 0.6458333333333334,
-          "target_presence_accuracy": 0.6309523809523809,
-          "target_presence_balanced_accuracy": 0.6770833333333334,
-          "target_presence_f1": 0.6990291262135923,
-          "target_presence_precision": 0.5373134328358209,
+          "target_fpr": 0.660377358490566,
+          "target_presence_accuracy": 0.6428571428571429,
+          "target_presence_balanced_accuracy": 0.6698113207547169,
+          "target_presence_f1": 0.72,
+          "target_presence_precision": 0.5625,
           "target_presence_recall": 1.0
         },
         "near": {
           "buggy_expected": 60,
           "clean_expected": 60,
-          "clean_n": 40,
-          "evidence_citation_rate": 0.7402597402597403,
+          "clean_n": 48,
+          "evidence_citation_rate": 0.6804123711340206,
           "issue_f1": null,
-          "issue_precision": 0.04225352112676056,
+          "issue_precision": 0.04524033930254477,
           "issue_recall": null,
-          "issue_rows": 77,
-          "ordinary_n": 37,
-          "ordinary_recall": 0.972972972972973,
+          "issue_rows": 97,
+          "ordinary_n": 49,
+          "ordinary_recall": 0.9795918367346939,
           "requests": 120,
-          "strict_n": 37,
-          "strict_recall": 0.918918918918919,
-          "strict_review_n": 77,
-          "strict_review_success": 0.025974025974025976,
+          "strict_n": 49,
+          "strict_recall": 0.7551020408163265,
+          "strict_review_n": 97,
+          "strict_review_success": 0.020618556701030927,
           "target_confusion": {
             "fn": 1,
-            "fp": 27,
-            "tn": 13,
-            "tp": 36
+            "fp": 34,
+            "tn": 14,
+            "tp": 48
           },
-          "target_fpr": 0.675,
-          "target_presence_accuracy": 0.6363636363636364,
-          "target_presence_balanced_accuracy": 0.6489864864864865,
-          "target_presence_f1": 0.72,
-          "target_presence_precision": 0.5714285714285714,
-          "target_presence_recall": 0.972972972972973
+          "target_fpr": 0.7083333333333334,
+          "target_presence_accuracy": 0.6391752577319587,
+          "target_presence_balanced_accuracy": 0.6356292517006803,
+          "target_presence_f1": 0.732824427480916,
+          "target_presence_precision": 0.5853658536585366,
+          "target_presence_recall": 0.9795918367346939
         }
       },
       "double_reviewed": 0,
@@ -133,14 +140,14 @@
         "sql_injection": 48,
         "wrong_call_arguments": 48
       },
-      "invalid_output_rate": 0.32916666666666666,
-      "invalid_outputs": 79,
+      "invalid_output_rate": 0.1875,
+      "invalid_outputs": 45,
       "known_estimated_cost": 0.8876394000000001,
       "mean_request_transport_seconds": 41.0679102370835,
       "missing_requests": 0,
       "mode": "live",
       "model_id": "glm-4.5-air",
-      "pending_reviews": 79,
+      "pending_reviews": 45,
       "repetition": 0,
       "review_agreement": null,
       "tasks": 60,
@@ -151,120 +158,126 @@
     {
       "comparisons": {
         "fpr": {
-          "both_correct": 6,
-          "complete_pairs": 28,
-          "delta_far_minus_near": 0.0,
-          "excluded_pairs": 32,
+          "both_correct": 9,
+          "complete_pairs": 47,
+          "delta_far_minus_near": 0.02127659574468085,
+          "excluded_pairs": 13,
           "expected_pairs": 60,
-          "far_only": 0,
+          "far_only": 1,
           "hierarchical_bootstrap_95_ci": [
             0.0,
-            0.0
+            0.06666666666666667
           ],
+          "holm_adjusted_p": 1.0,
           "mcnemar_exact_p_exploratory": 1.0,
           "missing_outcome_delta_bounds": [
-            -0.43333333333333335,
-            0.36666666666666664
+            -0.15,
+            0.1
           ],
           "near_only": 0,
-          "neither": 22
+          "neither": 37,
+          "significant_at_0_05": false
         },
         "ordinary": {
-          "both_correct": 32,
-          "complete_pairs": 32,
+          "both_correct": 58,
+          "complete_pairs": 58,
           "delta_far_minus_near": 0.0,
-          "excluded_pairs": 28,
+          "excluded_pairs": 2,
           "expected_pairs": 60,
           "far_only": 0,
           "hierarchical_bootstrap_95_ci": [
             0.0,
             0.0
           ],
+          "holm_adjusted_p": 1.0,
           "mcnemar_exact_p_exploratory": 1.0,
           "missing_outcome_delta_bounds": [
-            -0.31666666666666665,
-            0.26666666666666666
+            -0.016666666666666666,
+            0.016666666666666666
           ],
           "near_only": 0,
-          "neither": 0
+          "neither": 0,
+          "significant_at_0_05": false
         },
         "strict": {
-          "both_correct": 32,
-          "complete_pairs": 32,
+          "both_correct": 58,
+          "complete_pairs": 58,
           "delta_far_minus_near": 0.0,
-          "excluded_pairs": 28,
+          "excluded_pairs": 2,
           "expected_pairs": 60,
           "far_only": 0,
           "hierarchical_bootstrap_95_ci": [
             0.0,
             0.0
           ],
+          "holm_adjusted_p": 1.0,
           "mcnemar_exact_p_exploratory": 1.0,
           "missing_outcome_delta_bounds": [
-            -0.31666666666666665,
-            0.26666666666666666
+            -0.016666666666666666,
+            0.016666666666666666
           ],
           "near_only": 0,
-          "neither": 0
+          "neither": 0,
+          "significant_at_0_05": false
         }
       },
       "conditions": {
         "far": {
           "buggy_expected": 60,
           "clean_expected": 60,
-          "clean_n": 38,
-          "evidence_citation_rate": 0.6075949367088608,
+          "clean_n": 52,
+          "evidence_citation_rate": 0.6216216216216216,
           "issue_f1": null,
-          "issue_precision": 0.2303370786516854,
+          "issue_precision": 0.21532846715328466,
           "issue_recall": null,
-          "issue_rows": 79,
-          "ordinary_n": 41,
+          "issue_rows": 111,
+          "ordinary_n": 59,
           "ordinary_recall": 1.0,
           "requests": 120,
-          "strict_n": 41,
+          "strict_n": 59,
           "strict_recall": 1.0,
-          "strict_review_n": 79,
-          "strict_review_success": 0.24050632911392406,
+          "strict_review_n": 111,
+          "strict_review_success": 0.2702702702702703,
           "target_confusion": {
             "fn": 0,
-            "fp": 7,
-            "tn": 31,
-            "tp": 41
+            "fp": 10,
+            "tn": 42,
+            "tp": 59
           },
-          "target_fpr": 0.18421052631578946,
-          "target_presence_accuracy": 0.9113924050632911,
-          "target_presence_balanced_accuracy": 0.9078947368421053,
-          "target_presence_f1": 0.9213483146067416,
-          "target_presence_precision": 0.8541666666666666,
+          "target_fpr": 0.19230769230769232,
+          "target_presence_accuracy": 0.9099099099099099,
+          "target_presence_balanced_accuracy": 0.9038461538461539,
+          "target_presence_f1": 0.921875,
+          "target_presence_precision": 0.855072463768116,
           "target_presence_recall": 1.0
         },
         "near": {
           "buggy_expected": 60,
           "clean_expected": 60,
-          "clean_n": 34,
-          "evidence_citation_rate": 0.6538461538461539,
+          "clean_n": 53,
+          "evidence_citation_rate": 0.6339285714285714,
           "issue_f1": null,
-          "issue_precision": 0.26506024096385544,
+          "issue_precision": 0.17933130699088146,
           "issue_recall": null,
-          "issue_rows": 78,
-          "ordinary_n": 44,
+          "issue_rows": 112,
+          "ordinary_n": 59,
           "ordinary_recall": 1.0,
           "requests": 120,
-          "strict_n": 44,
+          "strict_n": 59,
           "strict_recall": 1.0,
-          "strict_review_n": 78,
-          "strict_review_success": 0.28205128205128205,
+          "strict_review_n": 112,
+          "strict_review_success": 0.21428571428571427,
           "target_confusion": {
             "fn": 0,
-            "fp": 7,
-            "tn": 27,
-            "tp": 44
+            "fp": 12,
+            "tn": 41,
+            "tp": 59
           },
-          "target_fpr": 0.20588235294117646,
-          "target_presence_accuracy": 0.9102564102564102,
-          "target_presence_balanced_accuracy": 0.8970588235294117,
-          "target_presence_f1": 0.9263157894736842,
-          "target_presence_precision": 0.8627450980392157,
+          "target_fpr": 0.22641509433962265,
+          "target_presence_accuracy": 0.8928571428571429,
+          "target_presence_balanced_accuracy": 0.8867924528301887,
+          "target_presence_f1": 0.9076923076923077,
+          "target_presence_precision": 0.8309859154929577,
           "target_presence_recall": 1.0
         }
       },
@@ -279,14 +292,14 @@
         "sql_injection": 48,
         "wrong_call_arguments": 48
       },
-      "invalid_output_rate": 0.3458333333333333,
-      "invalid_outputs": 83,
+      "invalid_output_rate": 0.07083333333333333,
+      "invalid_outputs": 17,
       "known_estimated_cost": 1.5141731999999999,
       "mean_request_transport_seconds": 28.202730127500338,
       "missing_requests": 0,
       "mode": "live",
       "model_id": "glm-4.6",
-      "pending_reviews": 83,
+      "pending_reviews": 17,
       "repetition": 0,
       "review_agreement": null,
       "tasks": 60,
@@ -299,13 +312,14 @@
     "Mock output is a plumbing test and provides no evidence about model performance.",
     "Exact McNemar is exploratory; template clustering violates its independent-pair assumption.",
     "Percentile intervals resample templates within family, then tasks, preserving all models and conditions together; few templates can produce degenerate intervals.",
-    "Main mixed-effects inference, model contrasts, Holm correction and pilot-informed power simulation are not implemented; main-study confirmation is blocked.",
+    "Main mixed-effects inference, cross-model contrasts and pilot-informed power simulation remain unimplemented.",
     "Issue recall/F1 require a complete issue-level oracle and remain unavailable; target-presence F1 is a sample classification metric.",
     "Entirely unattempted requests require the expected-request manifest at scoring; observed rows alone cannot reveal absent tasks/models.",
     "Report composition/validation/provenance and examples require review of dataset and inference artifacts alongside this outcome report."
   ],
+  "multiplicity": "Holm over all planned near/far endpoint comparisons within each run mode",
   "schema_version": 1,
-  "scored_hash": "17465a273d3269d1f24512be15965267aae3eb91fb19be008bedc35ea09d084c",
+  "scored_hash": "fe979c3cc819516430e58c68e24fe4d84d56ab52e1eabffe5934d93cb3863a45",
   "seed": 20261111,
   "status": "exploratory_pipeline_output"
 }

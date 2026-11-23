@@ -29,8 +29,8 @@ def append_durable(path, record):
 
 
 def _normalize_lines(lines):
-    """Models emit spans like [7, 8, 9, 10]; the schema wants [start, end]."""
-    if isinstance(lines, list) and len(lines) >= 2 and all(type(x) is int for x in lines):
+    """Models emit spans like [7, 8, 9, 10] and single lines like [5]; the schema wants [start, end]."""
+    if isinstance(lines, list) and lines and all(type(x) is int for x in lines):
         return [min(lines), max(lines)]
     return lines
 
