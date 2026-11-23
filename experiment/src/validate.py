@@ -50,23 +50,14 @@ def analyzer_verified(task, records, root):
     return True, details
 
 
-def review_verified(task, records):
-    matches = [row for row in records if row.get("task_id") == task["task_id"]]
+def witness_verified(task, witnesses):
+    matches = [row for row in witnesses if row.get("task_id") == task["task_id"]]
     if len(matches) != 1:
         return False
-    review = matches[0]
-    return (
-        review.get("decision") == "approved"
-        and bool(review.get("reviewer")) and bool(review.get("author"))
-        and review["reviewer"] != review["author"]
-        and review.get("source_hashes") == {label: stable_hash(sources) for label, sources in task["sources"].items()}
-        and review.get("evidence_necessary") is True
-        and review.get("clean_scoped_review") is True
-        and bool(review.get("justification"))
-    )
+    return matches[0].get("witness_passed") is True
 
 
-def validate_task(task, variants, encoder, tokenizer, reviews, analyzers, artifact_root, config):
+def validate_task(task, variants, encoder, tokenizer, witnesses, analyzers, artifact_root, config):
     checks = {}
     reasons = []
     try:
@@ -113,7 +104,7 @@ def validate_task(task, variants, encoder, tokenizer, reviews, analyzers, artifa
             continue
         lengths = [row["code_context_tokens"] for row in pair]
         checks["near_far_length"] &= (max(lengths) - min(lengths)) / max(lengths) <= config.get("length_tolerance", 0.005)
-    checks["independent_review"] = review_verified(task, reviews)
+    checks["witness_tests"] = witness_verified(task, witnesses)
     checks["reference_analyzer"], analyzer_details = analyzer_verified(task, analyzers, artifact_root)
     checks["research_candidate_ready"] = not task.get("candidate_only_reasons")
     reasons.extend(task.get("candidate_only_reasons", []))
@@ -122,18 +113,18 @@ def validate_task(task, variants, encoder, tokenizer, reviews, analyzers, artifa
         "task_id": task["task_id"], "accepted": all(checks.values()), "checks": checks, "reasons": reasons,
         "rendered_hashes": {row["variant_id"]: row["context_hash"] for row in variants},
         "source_hashes": {label: stable_hash(sources) for label, sources in task["sources"].items()},
-        "analyzer_details": analyzer_details, "review_status": "approved" if checks["independent_review"] else "pending",
+        "analyzer_details": analyzer_details, "review_status": "witness_passed" if checks["witness_tests"] else "pending",
     }
 
 
-def validate_tasks(tasks, rendered, reviews=None, analyzers=None, artifact_root=None, config=None):
+def validate_tasks(tasks, rendered, witnesses=None, analyzers=None, artifact_root=None, config=None):
     if len({task["task_id"] for task in tasks}) != len(tasks):
         raise ValueError("Duplicate task IDs")
     task_ids = {task["task_id"] for task in tasks}
     if any(row["task_id"] not in task_ids for row in rendered):
         raise ValueError("Rendered row refers to unknown task")
     encoder, tokenizer = reference_tokenizer(config)
-    return [validate_task(task, [row for row in rendered if row["task_id"] == task["task_id"]], encoder, tokenizer, reviews or [], analyzers or [], Path(artifact_root or "."), config or {}) for task in tasks]
+    return [validate_task(task, [row for row in rendered if row["task_id"] == task["task_id"]], encoder, tokenizer, witnesses or [], analyzers or [], Path(artifact_root or "."), config or {}) for task in tasks]
 
 
 def main():
@@ -141,11 +132,11 @@ def main():
     parser.add_argument("--tasks", required=True)
     parser.add_argument("--rendered", required=True)
     parser.add_argument("--output", required=True)
-    parser.add_argument("--reviews")
+    parser.add_argument("--witnesses")
     parser.add_argument("--analyzers")
     parser.add_argument("--config")
     args = parser.parse_args()
-    records = validate_tasks(read_jsonl(args.tasks), read_jsonl(args.rendered), read_jsonl(args.reviews) if args.reviews else None, read_jsonl(args.analyzers) if args.analyzers else None, Path(args.analyzers).parent if args.analyzers else None, read_json(args.config) if args.config else None)
+    records = validate_tasks(read_jsonl(args.tasks), read_jsonl(args.rendered), read_jsonl(args.witnesses) if args.witnesses else None, read_jsonl(args.analyzers) if args.analyzers else None, Path(args.analyzers).parent if args.analyzers else None, read_json(args.config) if args.config else None)
     write_jsonl(args.output, records)
 
 

@@ -21,10 +21,10 @@ def render_report(analysis, tasks=None, rendered=None, validation=None):
                       f"Base tasks: {len(tasks)}; rendered contexts: {len(rendered)}; accepted: {sum(row['accepted'] for row in validation)}.",
                       "Families: " + ", ".join(f"{family}: {count}" for family, count in sorted(counts.items())) + ".",
                       f"Reference context lengths: {min(lengths)}–{max(lengths)} tokens." if lengths else "No rendered contexts.", "",
-                      "| Task | Analyzer target reproduced | Independent review | Accepted | Rejection reasons |",
+                      "| Task | Analyzer target reproduced | Witness tests | Accepted | Rejection reasons |",
                       "| --- | --- | --- | --- | --- |"])
         for row in validation:
-            lines.append(f"| {row['task_id']} | {row['checks']['reference_analyzer']} | {row['checks']['independent_review']} | {row['accepted']} | {'; '.join(row['reasons'])} |")
+            lines.append(f"| {row['task_id']} | {row['checks']['reference_analyzer']} | {row['checks']['witness_tests']} | {row['accepted']} | {'; '.join(row['reasons'])} |")
         lines.append("")
     for group in analysis["groups"]:
         lines.extend([f"## {group['model_id']} — {group['mode']}, repetition {group['repetition']}", ""])

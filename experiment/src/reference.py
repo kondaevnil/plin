@@ -137,18 +137,38 @@ def _codeql_records(tasks, output, config):
     return records
 
 
-def reproduce_analyzers(tasks, output_dir, codeql_config=None):
+def reproduce_analyzers(tasks, output_dir, codeql_config=None, jobs=1):
     output = Path(output_dir).resolve()
     output.mkdir(parents=True, exist_ok=True)
     analyzers = {task["annotation"]["reference_analyzer"] for task in tasks}
     unsupported = analyzers - {"Pylint", "CodeQL"}
     if unsupported:
         raise ValueError(f"No reproduction support for analyzers: {sorted(unsupported)}")
-    records = _pylint_records([task for task in tasks if task["annotation"]["reference_analyzer"] == "Pylint"], output)
-    records += _codeql_records([task for task in tasks if task["annotation"]["reference_analyzer"] == "CodeQL"], output, codeql_config)
+    records = _analyzers_for([task for task in tasks if task["annotation"]["reference_analyzer"] == "Pylint"],
+                             [task for task in tasks if task["annotation"]["reference_analyzer"] == "CodeQL"],
+                             output, codeql_config, jobs)
     if not records:
         raise ValueError("No analyzer tasks supplied")
     write_jsonl(output / "analyzers.jsonl", records)
+    return records
+
+
+def _analyzers_for(pylint_tasks, codeql_tasks, output, codeql_config, jobs):
+    from concurrent.futures import ThreadPoolExecutor
+
+    def pylint_one(task):
+        return _pylint_records([task], output)
+
+    def codeql_one(task):
+        return _codeql_records([task], output, codeql_config)
+
+    records = []
+    workers = max(1, jobs)
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        if pylint_tasks:
+            records.extend(record for chunk in pool.map(pylint_one, pylint_tasks) for record in chunk)
+        if codeql_tasks:
+            records.extend(record for chunk in pool.map(codeql_one, codeql_tasks) for record in chunk)
     return records
 
 
@@ -167,9 +187,10 @@ def main():
     parser.add_argument("--tasks", required=True)
     parser.add_argument("--output-dir", required=True)
     parser.add_argument("--config", help="CodeQL configuration JSON with cli_path and query_paths")
+    parser.add_argument("--jobs", type=int, default=1, help="Parallel analyzer invocations")
     args = parser.parse_args()
     records = reproduce_analyzers(read_jsonl(args.tasks), args.output_dir,
-                                  read_json(args.config) if args.config else None)
+                                  read_json(args.config) if args.config else None, args.jobs)
     print(json.dumps({"analyzer_records": len(records), "output_dir": args.output_dir}))
 
 

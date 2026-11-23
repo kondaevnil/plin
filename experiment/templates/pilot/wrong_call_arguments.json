@@ -1,0 +1,35 @@
+{
+  "template_id": "call_t1",
+  "family": "wrong_call_arguments",
+  "category": "structural_logic",
+  "rule_id": "E1121",
+  "reference_analyzer": "Pylint",
+  "a_file": "consumer.py",
+  "b_file": "transform.py",
+  "extra_files": {},
+  "sources": {
+    "buggy": {
+      "consumer.py": "from transform import NAME_FUNC\n\ndef NAME_CALLER(value):\n    return NAME_FUNC(value, LIT_FACTOR)\n",
+      "transform.py": "def NAME_FUNC(value):\n    return value * 2\n"
+    },
+    "clean": {
+      "consumer.py": "from transform import NAME_FUNC\n\ndef NAME_CALLER(value):\n    return NAME_FUNC(value, LIT_FACTOR)\n",
+      "transform.py": "def NAME_FUNC(value, factor):\n    return value * factor\n"
+    }
+  },
+  "annotation": {
+    "defect_site": {"file": "consumer.py", "symbol": "NAME_CALLER", "lines": [4, 4]},
+    "evidence_site": {"file": "transform.py", "symbol": "NAME_FUNC", "lines": [1, 2]},
+    "required_explanation": ["The caller passes two positional arguments", "The resolved callee accepts only one positional argument, so the call raises TypeError"]
+  },
+  "renames": {
+    "NAME_FUNC": ["scale", "amplify", "multiply_by", "stretch", "double_value", "expand"],
+    "NAME_CALLER": ["calculate", "apply_factor", "rescale", "adjust", "compute_value", "process_number"],
+    "LIT_FACTOR": ["2", "3", "5"]
+  },
+  "witness": {
+    "script": "import consumer as target\ntry:\n    value = target.NAME_CALLER(1)\n    print('OK', value)\nexcept TypeError:\n    print('TYPEERROR')\n",
+    "buggy_expect": {"equals": "TYPEERROR"},
+    "clean_expect": {"equals": "OK LIT_FACTOR"}
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "template_id": "path_t1",
+  "family": "path_injection",
+  "category": "security",
+  "rule_id": "py/path-injection",
+  "reference_analyzer": "CodeQL",
+  "a_file": "loader.py",
+  "b_file": "path_builder.py",
+  "extra_files": {},
+  "sources": {
+    "buggy": {
+      "loader.py": "from path_builder import resolve_path\n\ndef read_config():\n    path = resolve_path()\n    with open(path, encoding=\"utf-8\") as handle:\n        return handle.read()\n",
+      "path_builder.py": "from flask import request\n\ndef resolve_path():\n    NAME_PARAM = request.args.get('NAME_ARG', '')\n    return LIT_CONFIG_DIR + \"/\" + NAME_PARAM\n"
+    },
+    "clean": {
+      "loader.py": "from path_builder import resolve_path\n\ndef read_config():\n    path = resolve_path()\n    with open(path, encoding=\"utf-8\") as handle:\n        return handle.read()\n",
+      "path_builder.py": "from flask import request\n\ndef resolve_path():\n    allowed = {\"app\": LIT_CONFIG_DIR + \"/app.cfg\", \"db\": LIT_CONFIG_DIR + \"/db.cfg\"}\n    NAME_PARAM = request.args.get('NAME_ARG', '')\n    return allowed.get(NAME_PARAM, LIT_CONFIG_DIR + \"/default.cfg\")\n"
+    }
+  },
+  "annotation": {
+    "defect_site": {"file": "loader.py", "symbol": "read_config", "lines": [4, 5]},
+    "evidence_site": {"file": "path_builder.py", "symbol": "resolve_path", "lines": [3, 5]},
+    "required_explanation": ["Request value is untrusted", "The helper appends the value to a base directory without containment, so the open may reach files outside the intended directory"]
+  },
+    "renames": {
+    "resolve_path": ["resolve_path", "build_path", "locate_config", "make_config_path", "derive_path", "compose_location"],
+    "read_config": ["read_config", "load_settings", "read_settings", "load_config", "fetch_config", "open_settings"],
+    "NAME_PARAM": ["name", "config_name", "requested", "setting_name", "file_key", "profile"],
+    "NAME_ARG": ["name", "config", "key", "profile", "setting", "config_key"],
+    "LIT_CONFIG_DIR": ["\"configs\"", "\"settings\"", "\"conf\""]
+  },
+  "derived_tokens": {"LIT_CONFIG_DIR_BARE": ["LIT_CONFIG_DIR", "strip_quotes"]},
+  "witness": {
+    "script": "import sys, types, os\nfake = types.SimpleNamespace(args={'NAME_ARG': '../secrets.txt'})\nflask = types.ModuleType('flask')\nflask.request = fake\nsys.modules['flask'] = flask\nimport loader as target\npath = target.resolve_path()\nprint('PATH', os.path.normpath(path).replace(os.sep, '/'))\n",
+    "buggy_expect": {"equals": "PATH secrets.txt"},
+    "clean_expect": {"equals": "PATH LIT_CONFIG_DIR_BARE/default.cfg"}
+  }
+}

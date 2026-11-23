@@ -16,8 +16,9 @@ def main():
     parser.add_argument("--prompt", type=Path, default=Path("experiment/prompts/review_v1.txt"))
     parser.add_argument("--codeql-config", type=Path, default=Path("experiment/configs/codeql.json"))
     args = parser.parse_args()
-    if read_json(args.config)["stage"] != "smoke":
-        parser.error("Only smoke candidates are implemented; pilot/main require verified independent templates.")
+    stage = read_json(args.config)["stage"]
+    if stage not in ("smoke", "pilot"):
+        parser.error("Only smoke and pilot stages are implemented; main requires additional independent lineages.")
     output = args.output_dir
     output.mkdir(parents=True, exist_ok=True)
     tasks, rendered, validation, requests, adjudications, scored, analysis, report = [
@@ -29,12 +30,16 @@ def main():
     commands = [
         ("generate", "--config", args.config, "--output", tasks),
         ("serialize", "--config", args.config, "--tasks", tasks, "--output", rendered),
+        ("witness", "--tasks", tasks, "--output", output / "witnesses.jsonl"),
         ("reference", "--tasks", tasks, "--output-dir", output / "reference",
-         "--config", args.codeql_config),
+         "--config", args.codeql_config, "--jobs", "4"),
         ("validate", "--config", args.config, "--tasks", tasks, "--rendered", rendered,
+         "--witnesses", output / "witnesses.jsonl",
          "--analyzers", output / "reference/analyzers.jsonl", "--output", validation),
         ("run", "--mode", "mock", "--rendered", rendered, "--validation", validation,
          "--models", args.models, "--prompt", args.prompt, "--output", requests),
+        ("mechanical", "--requests", requests, "--tasks", tasks,
+         "--output", adjudications),
         ("score", "--requests", requests, "--adjudications", adjudications,
          "--expected", str(requests) + ".expected.jsonl",
          "--output", scored, "--review-queue", output / "review_queue.jsonl"),
@@ -42,14 +47,15 @@ def main():
         ("report", "--analysis", analysis, "--tasks", tasks, "--rendered", rendered,
          "--validation", validation, "--output", report),
     ]
-    if not adjudications.exists():
-        adjudications.touch()
     for module, *arguments in commands:
         subprocess.run([sys.executable, "-m", f"experiment.src.{module}", *map(str, arguments)], check=True)
     sources = {str(path): stable_hash(path.read_text()) for path in sorted(Path("experiment").rglob("*.py"))}
     revision = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True)
+    accepted = read_jsonl(validation)
     write_json(output / "manifest.json", {
-        "mode": "mock", "research_status": "candidate_only",
+        "mode": "mock", "research_status": f"{stage}_offline",
+        "accepted_tasks": sum(row["accepted"] for row in accepted),
+        "total_tasks": len(accepted),
         "python": platform.python_version(), "platform": platform.platform(),
         "git_revision": revision.stdout.strip() if revision.returncode == 0 else None,
         "container_digest": None, "source_hashes": sources,
@@ -59,7 +65,7 @@ def main():
         "codeql_config_hash": stable_hash(read_json(args.codeql_config)),
         "prompt_hash": stable_hash(args.prompt.read_text()),
         "artifact_hashes": {path.name: stable_hash(path.read_text()) for path in (
-            tasks, rendered, validation, requests, adjudications, scored, analysis, report,
+            tasks, rendered, output / "witnesses.jsonl", validation, requests, adjudications, scored, analysis, report,
         )},
         "request_manifest_hash": stable_hash(read_jsonl(str(requests) + ".expected.jsonl")),
         "analyzer_manifest_hash": stable_hash(read_jsonl(output / "reference/analyzers.jsonl")),

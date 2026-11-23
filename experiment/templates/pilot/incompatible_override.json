@@ -1,0 +1,39 @@
+{
+  "template_id": "override_t1",
+  "family": "incompatible_override",
+  "category": "structural_logic",
+  "rule_id": "py/inheritance/incorrect-overriding-signature",
+  "reference_analyzer": "CodeQL",
+  "a_file": "fast_store.py",
+  "b_file": "store.py",
+  "extra_files": {
+    "runner.py": "from fast_store import NAME_SUB\n\n\ndef run_pipeline(arg):\n    store = NAME_SUB()\n    return store.NAME_DRIVER(arg)\n"
+  },
+  "sources": {
+    "buggy": {
+      "fast_store.py": "from store import NAME_BASE\n\n\nclass NAME_SUB(NAME_BASE):\n    def NAME_OVERRIDE(self, value, factor):\n        return value * factor\n",
+      "store.py": "class NAME_BASE:\n    def NAME_OVERRIDE(self, value):\n        return value * 2\n\n    def NAME_DRIVER(self, record):\n        return self.NAME_OVERRIDE(record)\n"
+    },
+    "clean": {
+      "fast_store.py": "from store import NAME_BASE\n\n\nclass NAME_SUB(NAME_BASE):\n    def NAME_OVERRIDE(self, value, factor):\n        return value * factor\n",
+      "store.py": "class NAME_BASE:\n    def NAME_OVERRIDE(self, value, factor):\n        return value * factor\n\n    def NAME_DRIVER(self, record):\n        return self.NAME_OVERRIDE(record, LIT_SCALE)\n"
+    }
+  },
+  "annotation": {
+    "defect_site": {"file": "fast_store.py", "symbol": "NAME_SUB", "lines": [5, 6]},
+    "evidence_site": {"file": "store.py", "symbol": "NAME_BASE", "lines": [1, 6]},
+    "required_explanation": ["The base driver invokes the override with one argument through the declared interface", "The subclass override requires an extra positional argument, so the inherited call raises TypeError"]
+  },
+  "renames": {
+    "NAME_BASE": ["ReportStore", "MetricStore", "RecordBase", "EventStore", "ValueStore", "ItemBase"],
+    "NAME_SUB": ["FastStore", "CachedStore", "QuickStore", "LiteStore", "TurboStore", "CompactStore"],
+    "NAME_OVERRIDE": ["transform", "convert", "reshape", "adjust_value", "process", "map_value"],
+    "NAME_DRIVER": ["finalize", "complete", "resolve", "commit", "finish", "deliver"],
+    "LIT_SCALE": ["2", "3", "5"]
+  },
+  "witness": {
+    "script": "import runner as target\nARG = 4\ntry:\n    value = target.run_pipeline(ARG)\n    print('OK' if value == ARG * LIT_SCALE else 'MISMATCH')\nexcept TypeError:\n    print('TYPEERROR')\n",
+    "buggy_expect": {"equals": "TYPEERROR"},
+    "clean_expect": {"equals": "OK"}
+  }
+}

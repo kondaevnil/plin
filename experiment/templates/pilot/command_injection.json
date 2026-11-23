@@ -1,0 +1,37 @@
+{
+  "template_id": "cmd_t1",
+  "family": "command_injection",
+  "category": "security",
+  "rule_id": "py/command-line-injection",
+  "reference_analyzer": "CodeQL",
+  "a_file": "runner.py",
+  "b_file": "command_builder.py",
+  "extra_files": {},
+  "sources": {
+    "buggy": {
+      "runner.py": "import subprocess\n\nfrom command_builder import build_command\n\ndef run_check():\n    command = build_command()\n    return subprocess.call(command, shell=True)\n",
+      "command_builder.py": "from flask import request\n\ndef build_command():\n    NAME_TARGET = request.args.get('NAME_ARG', 'LIT_DEFAULT')\n    return \"ping -c 1 \" + NAME_TARGET\n"
+    },
+    "clean": {
+      "runner.py": "import subprocess\n\nfrom command_builder import build_command\n\ndef run_check():\n    command = build_command()\n    return subprocess.call(command, shell=True)\n",
+      "command_builder.py": "from flask import request\n\ndef build_command():\n    allowed = {\"prod\": \"prod.example.com\", \"staging\": \"staging.example.com\"}\n    NAME_TARGET = request.args.get('NAME_ARG', '')\n    return \"ping -c 1 \" + allowed.get(NAME_TARGET, \"localhost\")\n"
+    }
+  },
+  "annotation": {
+    "defect_site": {"file": "runner.py", "symbol": "run_check", "lines": [6, 7]},
+    "evidence_site": {"file": "command_builder.py", "symbol": "build_command", "lines": [3, 5]},
+    "required_explanation": ["Request value is untrusted", "The helper concatenates the value into a command string executed through a shell"]
+  },
+  "renames": {
+    "build_command": ["build_command", "compose_command", "make_invocation", "prepare_command", "assemble_command", "form_command"],
+    "run_check": ["run_check", "run_probe", "run_ping", "execute_check", "perform_check", "start_probe"],
+    "NAME_TARGET": ["host", "target", "address", "node", "endpoint_host", "server_name"],
+    "NAME_ARG": ["host", "target", "address", "node", "name", "dest"],
+    "LIT_DEFAULT": ["\"localhost\"", "\"127.0.0.1\"", "\"example.test\""]
+  },
+  "witness": {
+    "script": "import sys, types\ncaptured = {}\nfake_sub = types.ModuleType('subprocess')\ndef _call(command, shell=False):\n    captured['command'] = command\n    return 0\nfake_sub.call = _call\nsys.modules['subprocess'] = fake_sub\nfake = types.SimpleNamespace(args={'NAME_ARG': '; rm -rf /tmp/target'})\nflask = types.ModuleType('flask')\nflask.request = fake\nsys.modules['flask'] = flask\nimport runner as target\ntarget.run_check()\nprint('CMD', captured['command'])\n",
+    "buggy_expect": {"contains": "; rm -rf /tmp/target"},
+    "clean_expect": {"equals": "CMD ping -c 1 localhost"}
+  }
+}

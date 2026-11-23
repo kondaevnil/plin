@@ -32,7 +32,7 @@ class DatasetTests(unittest.TestCase):
         for record in records:
             self.assertFalse(record["accepted"])
             self.assertFalse(record["checks"]["reference_analyzer"])
-            self.assertFalse(record["checks"]["independent_review"])
+            self.assertFalse(record["checks"]["witness_tests"])
             self.assertTrue(record["checks"]["source_and_context_integrity"])
             self.assertEqual(len(record["rendered_hashes"]), 4)
 
@@ -45,8 +45,24 @@ class DatasetTests(unittest.TestCase):
         self.assertFalse(results[-1]["checks"]["quartet"])
 
     def test_unimplemented_stages_do_not_relabel_smoke(self):
-        with self.assertRaisesRegex(ValueError, "independently designed templates"):
-            generate_tasks({"stage": "pilot", "task_count": 30})
+        with self.assertRaisesRegex(ValueError, "smoke and pilot"):
+            generate_tasks({"stage": "main", "task_count": 400})
+
+    def test_pilot_quartets_instantiate_with_witnesses(self):
+        from experiment.src.witness import run_witness
+        config = {"stage": "pilot", "tasks_per_family": 1, "seed": 42, "target_tokens": 1200}
+        tasks = generate_tasks(config)
+        self.assertEqual(len(tasks), 5)
+        families = {task["family"] for task in tasks}
+        self.assertEqual(len(families), 5)
+        for task in tasks:
+            self.assertTrue(task["task_id"].endswith("_p01"))
+            buggy, clean = task["sources"]["buggy"], task["sources"]["clean"]
+            self.assertEqual(buggy.keys(), clean.keys())
+            differing = [name for name in buggy if buggy[name] != clean[name]]
+            self.assertEqual(differing, [task["b_block_id"]])
+            results = run_witness(task)
+            self.assertTrue(results["passed"], results)
 
     def test_pylint_artifact_requires_source_binding_and_switch(self):
         task = next(task for task in self.tasks if task["task_id"] == "call_001")

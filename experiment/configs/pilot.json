@@ -1,6 +1,7 @@
 {
   "stage": "pilot",
-  "task_count": 30,
+  "task_count": 60,
+  "tasks_per_family": 12,
   "seed": 42,
   "target_tokens": 8000,
   "tokenizer": "cl100k_base",
