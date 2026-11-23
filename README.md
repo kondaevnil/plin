@@ -25,7 +25,12 @@ The pilot config builds 72 candidate tasks across six families, including a file
 
 ## Results
 
+- **32K and 64K OpenAI study**. The [paper](reports/openai-long-context.tex), [cell metrics and paired tests](reports/openai-long-context-results.json), and [per-request outcomes and corpus provenance](experiment/results/openai-long-context/) cover GPT-6 Sol and GPT-6 Luna at three evidence positions. The previous OpenAI pilot's 8K outcomes remain available as a [historical reference](reports/openai-replication-results.json).
 - **GLM pilot half (Nov 2026)**: first live evaluation — glm-4.6 + glm-4.5-air over 60 accepted quartets, 480 requests, $2.40. Ordinary recall at ceiling for both models (glm-4.6 100% near and far; glm-4.5-air 97% near / 100% far); no detectable distance effect at 8k tokens; the strict-proxy hint on air (−7 pp, 2 discordant pairs, p=0.5) is underpowered. Artifacts and the full outcome report: [experiment/results/glm-pilot/](experiment/results/glm-pilot/report.md). Endpoint: `docs/agents/evaluation-brief.md` governs the OpenAI half and merged analysis.
+
+## Long-context reproduction
+
+Use the frozen configuration and wheel pins in the provenance artifact to replay the corpus. Run `long_context_corpus --pins <provenance.json>` to collect the source-only backgrounds and `long_context --make-cores` to rebuild the target pairs. Run the pinned reference analyzers and runtime witnesses, then `long_context` again to prepare the backgrounds. The paid `long_context_run` phases are `audit`, `pilot`, and `main`. `long_context_analysis` computes metrics and tests from the original run journals without new API calls. The [dataset notes](docs/agents/dataset.md) describe corpus replay. The [inference notes](docs/agents/inference.md) describe the budget and restart procedure.
 
 ## Scientific gates
 

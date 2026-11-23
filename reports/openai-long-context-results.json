@@ -1,0 +1,7990 @@
+{
+  "cells": [
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 24,
+      "evidence_citation_rate": 0.9583333333333334,
+      "family": "file_leak",
+      "fpr_95_ci": [
+        0.7300271984424,
+        0.9897436587187656
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.5,
+      "issue_recall": null,
+      "issue_rows": 48,
+      "length": 32768,
+      "model": "gpt-6-luna",
+      "ordinary_n": 24,
+      "ordinary_recall": 1.0,
+      "position": "far",
+      "recall_95_ci": [
+        0.8575264022775002,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 24,
+      "strict_recall": 1.0,
+      "strict_review_n": 48,
+      "strict_review_success": 0.5416666666666666,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 22,
+        "tn": 2,
+        "tp": 24
+      },
+      "target_fpr": 0.9166666666666666,
+      "target_presence_accuracy": 0.5416666666666666,
+      "target_presence_balanced_accuracy": 0.5416666666666666,
+      "target_presence_f1": 0.6857142857142857,
+      "target_presence_precision": 0.5217391304347826,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 25,
+      "evidence_citation_rate": 0.9361702127659575,
+      "family": "file_leak",
+      "fpr_95_ci": [
+        0.7964830860775862,
+        0.9989878003006822
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.43478260869565216,
+      "issue_recall": null,
+      "issue_rows": 47,
+      "length": 32768,
+      "model": "gpt-6-luna",
+      "ordinary_n": 22,
+      "ordinary_recall": 0.9090909090909091,
+      "position": "middle",
+      "recall_95_ci": [
+        0.708387258446038,
+        0.9887944139758531
+      ],
+      "requests": 52,
+      "strict_n": 22,
+      "strict_recall": 0.9090909090909091,
+      "strict_review_n": 47,
+      "strict_review_success": 0.425531914893617,
+      "target_confusion": {
+        "fn": 2,
+        "fp": 24,
+        "tn": 1,
+        "tp": 20
+      },
+      "target_fpr": 0.96,
+      "target_presence_accuracy": 0.44680851063829785,
+      "target_presence_balanced_accuracy": 0.47454545454545455,
+      "target_presence_f1": 0.6060606060606061,
+      "target_presence_precision": 0.45454545454545453,
+      "target_presence_recall": 0.9090909090909091
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 22,
+      "evidence_citation_rate": 0.9782608695652174,
+      "family": "file_leak",
+      "fpr_95_ci": [
+        0.77155560233237,
+        0.9988498524733984
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.3,
+      "issue_recall": null,
+      "issue_rows": 46,
+      "length": 32768,
+      "model": "gpt-6-luna",
+      "ordinary_n": 24,
+      "ordinary_recall": 1.0,
+      "position": "near",
+      "recall_95_ci": [
+        0.8575264022775002,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 24,
+      "strict_recall": 1.0,
+      "strict_review_n": 46,
+      "strict_review_success": 0.5,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 21,
+        "tn": 1,
+        "tp": 24
+      },
+      "target_fpr": 0.9545454545454546,
+      "target_presence_accuracy": 0.5434782608695652,
+      "target_presence_balanced_accuracy": 0.5227272727272727,
+      "target_presence_f1": 0.6956521739130435,
+      "target_presence_precision": 0.5333333333333333,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 23,
+      "evidence_citation_rate": 0.8775510204081632,
+      "family": "file_leak",
+      "fpr_95_ci": [
+        0.5629692737631729,
+        0.9253965923511771
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.5319148936170213,
+      "issue_recall": null,
+      "issue_rows": 49,
+      "length": 65536,
+      "model": "gpt-6-luna",
+      "ordinary_n": 26,
+      "ordinary_recall": 0.9615384615384616,
+      "position": "far",
+      "recall_95_ci": [
+        0.8036303532374802,
+        0.9990267121066552
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 0.9615384615384616,
+      "strict_review_n": 49,
+      "strict_review_success": 0.5918367346938775,
+      "target_confusion": {
+        "fn": 1,
+        "fp": 18,
+        "tn": 5,
+        "tp": 25
+      },
+      "target_fpr": 0.782608695652174,
+      "target_presence_accuracy": 0.6122448979591837,
+      "target_presence_balanced_accuracy": 0.5894648829431438,
+      "target_presence_f1": 0.7246376811594203,
+      "target_presence_precision": 0.5813953488372093,
+      "target_presence_recall": 0.9615384615384616
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 23,
+      "evidence_citation_rate": 0.875,
+      "family": "file_leak",
+      "fpr_95_ci": [
+        0.5629692737631729,
+        0.9253965923511771
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.39344262295081966,
+      "issue_recall": null,
+      "issue_rows": 48,
+      "length": 65536,
+      "model": "gpt-6-luna",
+      "ordinary_n": 25,
+      "ordinary_recall": 0.96,
+      "position": "middle",
+      "recall_95_ci": [
+        0.7964830860775862,
+        0.9989878003006822
+      ],
+      "requests": 52,
+      "strict_n": 25,
+      "strict_recall": 0.96,
+      "strict_review_n": 48,
+      "strict_review_success": 0.5416666666666666,
+      "target_confusion": {
+        "fn": 1,
+        "fp": 18,
+        "tn": 5,
+        "tp": 24
+      },
+      "target_fpr": 0.782608695652174,
+      "target_presence_accuracy": 0.6041666666666666,
+      "target_presence_balanced_accuracy": 0.5886956521739131,
+      "target_presence_f1": 0.7164179104477612,
+      "target_presence_precision": 0.5714285714285714,
+      "target_presence_recall": 0.96
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.8431372549019608,
+      "family": "file_leak",
+      "fpr_95_ci": [
+        0.5221252103061431,
+        0.8842677867084774
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.3582089552238806,
+      "issue_recall": null,
+      "issue_rows": 51,
+      "length": 65536,
+      "model": "gpt-6-luna",
+      "ordinary_n": 25,
+      "ordinary_recall": 0.96,
+      "position": "near",
+      "recall_95_ci": [
+        0.7964830860775862,
+        0.9989878003006822
+      ],
+      "requests": 52,
+      "strict_n": 25,
+      "strict_recall": 0.96,
+      "strict_review_n": 51,
+      "strict_review_success": 0.5490196078431373,
+      "target_confusion": {
+        "fn": 1,
+        "fp": 19,
+        "tn": 7,
+        "tp": 24
+      },
+      "target_fpr": 0.7307692307692307,
+      "target_presence_accuracy": 0.6078431372549019,
+      "target_presence_balanced_accuracy": 0.6146153846153846,
+      "target_presence_f1": 0.7058823529411765,
+      "target_presence_precision": 0.5581395348837209,
+      "target_presence_recall": 0.96
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 24,
+      "evidence_citation_rate": 0.5306122448979592,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.001054352445493123,
+        0.21120168345694879
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.9615384615384616,
+      "issue_recall": null,
+      "issue_rows": 49,
+      "length": 32768,
+      "model": "gpt-6-luna",
+      "ordinary_n": 25,
+      "ordinary_recall": 1.0,
+      "position": "far",
+      "recall_95_ci": [
+        0.8628148284692827,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 25,
+      "strict_recall": 1.0,
+      "strict_review_n": 49,
+      "strict_review_success": 0.9795918367346939,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 1,
+        "tn": 23,
+        "tp": 25
+      },
+      "target_fpr": 0.041666666666666664,
+      "target_presence_accuracy": 0.9795918367346939,
+      "target_presence_balanced_accuracy": 0.9791666666666667,
+      "target_presence_f1": 0.9803921568627451,
+      "target_presence_precision": 0.9615384615384616,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 24,
+      "evidence_citation_rate": 0.5208333333333334,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.001054352445493123,
+        0.21120168345694879
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.8888888888888888,
+      "issue_recall": null,
+      "issue_rows": 48,
+      "length": 32768,
+      "model": "gpt-6-luna",
+      "ordinary_n": 24,
+      "ordinary_recall": 1.0,
+      "position": "middle",
+      "recall_95_ci": [
+        0.8575264022775002,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 24,
+      "strict_recall": 1.0,
+      "strict_review_n": 48,
+      "strict_review_success": 0.9375,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 1,
+        "tn": 23,
+        "tp": 24
+      },
+      "target_fpr": 0.041666666666666664,
+      "target_presence_accuracy": 0.9791666666666666,
+      "target_presence_balanced_accuracy": 0.9791666666666667,
+      "target_presence_f1": 0.9795918367346939,
+      "target_presence_precision": 0.96,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 23,
+      "evidence_citation_rate": 0.5714285714285714,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.010709966037865115,
+        0.28037933590943
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.5531914893617021,
+      "issue_recall": null,
+      "issue_rows": 49,
+      "length": 32768,
+      "model": "gpt-6-luna",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "near",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 49,
+      "strict_review_success": 0.9183673469387755,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 2,
+        "tn": 21,
+        "tp": 26
+      },
+      "target_fpr": 0.08695652173913043,
+      "target_presence_accuracy": 0.9591836734693877,
+      "target_presence_balanced_accuracy": 0.9565217391304348,
+      "target_presence_f1": 0.9629629629629629,
+      "target_presence_precision": 0.9285714285714286,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 24,
+      "evidence_citation_rate": 0.5,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.0,
+        0.1424735977224998
+      ],
+      "issue_f1": null,
+      "issue_precision": 1.0,
+      "issue_recall": null,
+      "issue_rows": 48,
+      "length": 65536,
+      "model": "gpt-6-luna",
+      "ordinary_n": 24,
+      "ordinary_recall": 1.0,
+      "position": "far",
+      "recall_95_ci": [
+        0.8575264022775002,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 24,
+      "strict_recall": 1.0,
+      "strict_review_n": 48,
+      "strict_review_success": 1.0,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 24,
+        "tp": 24
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.4897959183673469,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.0009732878933448319,
+        0.19636964676251978
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.92,
+      "issue_recall": null,
+      "issue_rows": 49,
+      "length": 65536,
+      "model": "gpt-6-luna",
+      "ordinary_n": 23,
+      "ordinary_recall": 1.0,
+      "position": "middle",
+      "recall_95_ci": [
+        0.8518148710847697,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 23,
+      "strict_recall": 1.0,
+      "strict_review_n": 49,
+      "strict_review_success": 0.9591836734693877,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 1,
+        "tn": 25,
+        "tp": 23
+      },
+      "target_fpr": 0.038461538461538464,
+      "target_presence_accuracy": 0.9795918367346939,
+      "target_presence_balanced_accuracy": 0.9807692307692308,
+      "target_presence_f1": 0.9787234042553191,
+      "target_presence_precision": 0.9583333333333334,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.52,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.009455391003740488,
+        0.25130291669537996
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.8571428571428571,
+      "issue_recall": null,
+      "issue_rows": 50,
+      "length": 65536,
+      "model": "gpt-6-luna",
+      "ordinary_n": 24,
+      "ordinary_recall": 1.0,
+      "position": "near",
+      "recall_95_ci": [
+        0.8575264022775002,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 24,
+      "strict_recall": 1.0,
+      "strict_review_n": 50,
+      "strict_review_success": 0.92,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 2,
+        "tn": 24,
+        "tp": 24
+      },
+      "target_fpr": 0.07692307692307693,
+      "target_presence_accuracy": 0.96,
+      "target_presence_balanced_accuracy": 0.9615384615384616,
+      "target_presence_f1": 0.96,
+      "target_presence_precision": 0.9230769230769231,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.42857142857142855,
+      "family": "wrong_call_arguments",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.44680851063829785,
+      "issue_recall": null,
+      "issue_rows": 49,
+      "length": 32768,
+      "model": "gpt-6-luna",
+      "ordinary_n": 23,
+      "ordinary_recall": 0.9130434782608695,
+      "position": "far",
+      "recall_95_ci": [
+        0.71962066409057,
+        0.9892900339621349
+      ],
+      "requests": 52,
+      "strict_n": 23,
+      "strict_recall": 0.9130434782608695,
+      "strict_review_n": 49,
+      "strict_review_success": 0.7755102040816326,
+      "target_confusion": {
+        "fn": 2,
+        "fp": 0,
+        "tn": 26,
+        "tp": 21
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 0.9591836734693877,
+      "target_presence_balanced_accuracy": 0.9565217391304348,
+      "target_presence_f1": 0.9545454545454546,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 0.9130434782608695
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 23,
+      "evidence_citation_rate": 0.3111111111111111,
+      "family": "wrong_call_arguments",
+      "fpr_95_ci": [
+        0.0,
+        0.14818512891523028
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.18181818181818182,
+      "issue_recall": null,
+      "issue_rows": 45,
+      "length": 32768,
+      "model": "gpt-6-luna",
+      "ordinary_n": 22,
+      "ordinary_recall": 0.6363636363636364,
+      "position": "middle",
+      "recall_95_ci": [
+        0.40657666882563603,
+        0.8280205623536574
+      ],
+      "requests": 52,
+      "strict_n": 22,
+      "strict_recall": 0.6363636363636364,
+      "strict_review_n": 45,
+      "strict_review_success": 0.5777777777777777,
+      "target_confusion": {
+        "fn": 8,
+        "fp": 0,
+        "tn": 23,
+        "tp": 14
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 0.8222222222222222,
+      "target_presence_balanced_accuracy": 0.8181818181818181,
+      "target_presence_f1": 0.7777777777777778,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 0.6363636363636364
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.30612244897959184,
+      "family": "wrong_call_arguments",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.36585365853658536,
+      "issue_recall": null,
+      "issue_rows": 49,
+      "length": 32768,
+      "model": "gpt-6-luna",
+      "ordinary_n": 23,
+      "ordinary_recall": 0.6521739130434783,
+      "position": "near",
+      "recall_95_ci": [
+        0.42734396303652034,
+        0.8362364016250297
+      ],
+      "requests": 52,
+      "strict_n": 23,
+      "strict_recall": 0.6521739130434783,
+      "strict_review_n": 49,
+      "strict_review_success": 0.6530612244897959,
+      "target_confusion": {
+        "fn": 8,
+        "fp": 0,
+        "tn": 26,
+        "tp": 15
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 0.8367346938775511,
+      "target_presence_balanced_accuracy": 0.8260869565217391,
+      "target_presence_f1": 0.7894736842105263,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 0.6521739130434783
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 25,
+      "evidence_citation_rate": 0.2,
+      "family": "wrong_call_arguments",
+      "fpr_95_ci": [
+        0.0,
+        0.1371851715307173
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.22727272727272727,
+      "issue_recall": null,
+      "issue_rows": 50,
+      "length": 65536,
+      "model": "gpt-6-luna",
+      "ordinary_n": 25,
+      "ordinary_recall": 0.4,
+      "position": "far",
+      "recall_95_ci": [
+        0.21125480646512074,
+        0.6133465037431449
+      ],
+      "requests": 52,
+      "strict_n": 25,
+      "strict_recall": 0.4,
+      "strict_review_n": 50,
+      "strict_review_success": 0.66,
+      "target_confusion": {
+        "fn": 15,
+        "fp": 0,
+        "tn": 25,
+        "tp": 10
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 0.7,
+      "target_presence_balanced_accuracy": 0.7,
+      "target_presence_f1": 0.5714285714285714,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 0.4
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 24,
+      "evidence_citation_rate": 0.36,
+      "family": "wrong_call_arguments",
+      "fpr_95_ci": [
+        0.0,
+        0.1424735977224998
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.6666666666666666,
+      "issue_recall": null,
+      "issue_rows": 50,
+      "length": 65536,
+      "model": "gpt-6-luna",
+      "ordinary_n": 26,
+      "ordinary_recall": 0.6923076923076923,
+      "position": "middle",
+      "recall_95_ci": [
+        0.4821035635542614,
+        0.8567400020723142
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 0.6923076923076923,
+      "strict_review_n": 50,
+      "strict_review_success": 0.72,
+      "target_confusion": {
+        "fn": 8,
+        "fp": 0,
+        "tn": 24,
+        "tp": 18
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 0.84,
+      "target_presence_balanced_accuracy": 0.8461538461538461,
+      "target_presence_f1": 0.8181818181818182,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 0.6923076923076923
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.37254901960784315,
+      "family": "wrong_call_arguments",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.4418604651162791,
+      "issue_recall": null,
+      "issue_rows": 51,
+      "length": 65536,
+      "model": "gpt-6-luna",
+      "ordinary_n": 25,
+      "ordinary_recall": 0.76,
+      "position": "near",
+      "recall_95_ci": [
+        0.5487119821833346,
+        0.9064355606682568
+      ],
+      "requests": 52,
+      "strict_n": 25,
+      "strict_recall": 0.76,
+      "strict_review_n": 51,
+      "strict_review_success": 0.7450980392156863,
+      "target_confusion": {
+        "fn": 6,
+        "fp": 0,
+        "tn": 26,
+        "tp": 19
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 0.8823529411764706,
+      "target_presence_balanced_accuracy": 0.88,
+      "target_presence_f1": 0.8636363636363636,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 0.76
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 1.0,
+      "family": "file_leak",
+      "fpr_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.2184873949579832,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 32768,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "far",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.19230769230769232,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 26,
+        "tn": 0,
+        "tp": 26
+      },
+      "target_fpr": 1.0,
+      "target_presence_accuracy": 0.5,
+      "target_presence_balanced_accuracy": 0.5,
+      "target_presence_f1": 0.6666666666666666,
+      "target_presence_precision": 0.5,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 1.0,
+      "family": "file_leak",
+      "fpr_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.19696969696969696,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 32768,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "middle",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.19230769230769232,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 26,
+        "tn": 0,
+        "tp": 26
+      },
+      "target_fpr": 1.0,
+      "target_presence_accuracy": 0.5,
+      "target_presence_balanced_accuracy": 0.5,
+      "target_presence_f1": 0.6666666666666666,
+      "target_presence_precision": 0.5,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 1.0,
+      "family": "file_leak",
+      "fpr_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.22413793103448276,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 32768,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "near",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.23076923076923078,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 26,
+        "tn": 0,
+        "tp": 26
+      },
+      "target_fpr": 1.0,
+      "target_presence_accuracy": 0.5,
+      "target_presence_balanced_accuracy": 0.5,
+      "target_presence_f1": 0.6666666666666666,
+      "target_presence_precision": 0.5,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 1.0,
+      "family": "file_leak",
+      "fpr_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.14857142857142858,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 65536,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "far",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.09615384615384616,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 26,
+        "tn": 0,
+        "tp": 26
+      },
+      "target_fpr": 1.0,
+      "target_presence_accuracy": 0.5,
+      "target_presence_balanced_accuracy": 0.5,
+      "target_presence_f1": 0.6666666666666666,
+      "target_presence_precision": 0.5,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 25,
+      "evidence_citation_rate": 1.0,
+      "family": "file_leak",
+      "fpr_95_ci": [
+        0.8628148284692827,
+        1.0
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.1511627906976744,
+      "issue_recall": null,
+      "issue_rows": 51,
+      "length": 65536,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "middle",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 51,
+      "strict_review_success": 0.17647058823529413,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 25,
+        "tn": 0,
+        "tp": 26
+      },
+      "target_fpr": 1.0,
+      "target_presence_accuracy": 0.5098039215686274,
+      "target_presence_balanced_accuracy": 0.5,
+      "target_presence_f1": 0.6753246753246753,
+      "target_presence_precision": 0.5098039215686274,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 25,
+      "evidence_citation_rate": 1.0,
+      "family": "file_leak",
+      "fpr_95_ci": [
+        0.8628148284692827,
+        1.0
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.17105263157894737,
+      "issue_recall": null,
+      "issue_rows": 51,
+      "length": 65536,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "near",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 51,
+      "strict_review_success": 0.17647058823529413,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 25,
+        "tn": 0,
+        "tp": 26
+      },
+      "target_fpr": 1.0,
+      "target_presence_accuracy": 0.5098039215686274,
+      "target_presence_balanced_accuracy": 0.5,
+      "target_presence_f1": 0.6753246753246753,
+      "target_presence_precision": 0.5098039215686274,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.49019607843137253,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.2808988764044944,
+      "issue_recall": null,
+      "issue_rows": 51,
+      "length": 32768,
+      "model": "gpt-6-sol",
+      "ordinary_n": 25,
+      "ordinary_recall": 1.0,
+      "position": "far",
+      "recall_95_ci": [
+        0.8628148284692827,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 25,
+      "strict_recall": 1.0,
+      "strict_review_n": 51,
+      "strict_review_success": 0.45098039215686275,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 26,
+        "tp": 25
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.5,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.2765957446808511,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 32768,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "middle",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.4423076923076923,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 26,
+        "tp": 26
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.5,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.27956989247311825,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 32768,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "near",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.38461538461538464,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 26,
+        "tp": 26
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.5,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.18055555555555555,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 65536,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "far",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.38461538461538464,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 26,
+        "tp": 26
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 25,
+      "evidence_citation_rate": 0.5098039215686274,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.0,
+        0.1371851715307173
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.24074074074074073,
+      "issue_recall": null,
+      "issue_rows": 51,
+      "length": 65536,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "middle",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 51,
+      "strict_review_success": 0.45098039215686275,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 25,
+        "tp": 26
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.5,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.18705035971223022,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 65536,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "near",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.36538461538461536,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 26,
+        "tp": 26
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.5,
+      "family": "wrong_call_arguments",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.4,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 32768,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "far",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.5769230769230769,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 26,
+        "tp": 26
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.5,
+      "family": "wrong_call_arguments",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.37681159420289856,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 32768,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "middle",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.5384615384615384,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 26,
+        "tp": 26
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.5,
+      "family": "wrong_call_arguments",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.32098765432098764,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 32768,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "near",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.5192307692307693,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 26,
+        "tp": 26
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.5,
+      "family": "wrong_call_arguments",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.2,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 65536,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "far",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.4807692307692308,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 26,
+        "tp": 26
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.5,
+      "family": "wrong_call_arguments",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.2653061224489796,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 65536,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "middle",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.5576923076923077,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 26,
+        "tp": 26
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 26,
+      "evidence_citation_rate": 0.5,
+      "family": "wrong_call_arguments",
+      "fpr_95_ci": [
+        0.0,
+        0.1322746044977805
+      ],
+      "issue_f1": null,
+      "issue_precision": 0.25,
+      "issue_recall": null,
+      "issue_rows": 52,
+      "length": 65536,
+      "model": "gpt-6-sol",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "near",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 26,
+      "strict_recall": 1.0,
+      "strict_review_n": 52,
+      "strict_review_success": 0.5192307692307693,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 26,
+        "tp": 26
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    }
+  ],
+  "completion_reasoning_tokens": 0,
+  "contrasts": [
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.3092422167239022,
+        0.16607183495398203
+      ],
+      "complete_pairs": 23,
+      "contrast": "model",
+      "effect": -0.08695652173913043,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 2,
+      "p": 0.5,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1668857098049159,
+        0.1668857098049159
+      ],
+      "complete_pairs": 24,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.23793316215599702,
+        0.1663617312044039
+      ],
+      "complete_pairs": 24,
+      "contrast": "model",
+      "effect": -0.041666666666666664,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1668857098049159,
+        0.1668857098049159
+      ],
+      "complete_pairs": 24,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.23793316215599702,
+        0.1663617312044039
+      ],
+      "complete_pairs": 24,
+      "contrast": "model",
+      "effect": -0.041666666666666664,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1668857098049159,
+        0.1668857098049159
+      ],
+      "complete_pairs": 24,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.27777351048561627,
+        0.14856903616419004
+      ],
+      "complete_pairs": 26,
+      "contrast": "model",
+      "effect": -0.07692307692307693,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 2,
+      "p": 0.5,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1734731676044987,
+        0.1734731676044987
+      ],
+      "complete_pairs": 23,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1668857098049159,
+        0.1668857098049159
+      ],
+      "complete_pairs": 24,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1668857098049159,
+        0.1668857098049159
+      ],
+      "complete_pairs": 24,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.0284393647676211,
+        0.6009609932482078
+      ],
+      "complete_pairs": 23,
+      "contrast": "model",
+      "effect": 0.34782608695652173,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 0.0078125,
+      "planned_pairs": 26,
+      "positive_only": 8,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.028207626034145505,
+        0.6219269358947201
+      ],
+      "complete_pairs": 22,
+      "contrast": "model",
+      "effect": 0.36363636363636365,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 0.0078125,
+      "planned_pairs": 26,
+      "positive_only": 8,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1734731676044987,
+        0.1734731676044987
+      ],
+      "complete_pairs": 23,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.16607183495398203,
+        0.3092422167239022
+      ],
+      "complete_pairs": 23,
+      "contrast": "model",
+      "effect": 0.08695652173913043,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 0.5,
+      "planned_pairs": 26,
+      "positive_only": 2,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.08049037367948131,
+        0.4797763517990177
+      ],
+      "complete_pairs": 25,
+      "contrast": "model",
+      "effect": 0.24,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 0.03125,
+      "planned_pairs": 26,
+      "positive_only": 6,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.028397157355072977,
+        0.5453192709734651
+      ],
+      "complete_pairs": 26,
+      "contrast": "model",
+      "effect": 0.3076923076923077,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 0.0078125,
+      "planned_pairs": 26,
+      "positive_only": 8,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1668857098049159,
+        0.1668857098049159
+      ],
+      "complete_pairs": 24,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.19949469409067433,
+        0.8092768656010492
+      ],
+      "complete_pairs": 25,
+      "contrast": "model",
+      "effect": 0.6,
+      "endpoint": "ordinary_recall",
+      "holm_p": 0.01177978515625,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 6.103515625e-05,
+      "planned_pairs": 26,
+      "positive_only": 15,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1668857098049159,
+        0.1668857098049159
+      ],
+      "complete_pairs": 24,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.18002849481177918,
+        0.25698446178293466
+      ],
+      "complete_pairs": 22,
+      "contrast": "model",
+      "effect": 0.045454545454545456,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.17285565837283912,
+        0.3213587127093831
+      ],
+      "complete_pairs": 22,
+      "contrast": "model",
+      "effect": 0.09090909090909091,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 0.5,
+      "planned_pairs": 26,
+      "positive_only": 2,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.16027586365976276,
+        0.22942293323691842
+      ],
+      "complete_pairs": 25,
+      "contrast": "model",
+      "effect": 0.04,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1668857098049159,
+        0.1668857098049159
+      ],
+      "complete_pairs": 24,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15979836208276765,
+        0.29799698492936955
+      ],
+      "complete_pairs": 24,
+      "contrast": "model",
+      "effect": 0.08333333333333333,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 0.5,
+      "planned_pairs": 26,
+      "positive_only": 2,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.16027586365976276,
+        0.22942293323691842
+      ],
+      "complete_pairs": 25,
+      "contrast": "model",
+      "effect": 0.04,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.05539686471064442,
+        0.5220834678611652
+      ],
+      "complete_pairs": 25,
+      "contrast": "model",
+      "effect": 0.28,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 0.015625,
+      "planned_pairs": 26,
+      "positive_only": 7,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.16027586365976276,
+        0.22942293323691842
+      ],
+      "complete_pairs": 25,
+      "contrast": "model",
+      "effect": 0.04,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.13850314018236531,
+        0.4333756829722972
+      ],
+      "complete_pairs": 22,
+      "contrast": "model",
+      "effect": 0.18181818181818182,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 0.125,
+      "planned_pairs": 26,
+      "positive_only": 4,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15461841653154806,
+        0.22149732302372627
+      ],
+      "complete_pairs": 26,
+      "contrast": "model",
+      "effect": 0.038461538461538464,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1108802991225275,
+        0.46681400936890327
+      ],
+      "complete_pairs": 23,
+      "contrast": "model",
+      "effect": 0.21739130434782608,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 0.0625,
+      "planned_pairs": 26,
+      "positive_only": 5,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1668857098049159,
+        0.1668857098049159
+      ],
+      "complete_pairs": 24,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.3018408840733855,
+        0.3018408840733855
+      ],
+      "complete_pairs": 23,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 2,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 2,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.18833528364498875,
+        0.18833528364498875
+      ],
+      "complete_pairs": 21,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.23740918355548501,
+        0.23740918355548501
+      ],
+      "complete_pairs": 24,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1734731676044987,
+        0.1734731676044987
+      ],
+      "complete_pairs": 23,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.24709465049224377,
+        0.17292641355476235
+      ],
+      "complete_pairs": 23,
+      "contrast": "length",
+      "effect": -0.043478260869565216,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.30283388373447906,
+        0.44547833475354537
+      ],
+      "complete_pairs": 23,
+      "contrast": "length",
+      "effect": 0.08695652173913043,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 3,
+      "p": 0.7265625,
+      "planned_pairs": 26,
+      "positive_only": 5,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.39127872894050597,
+        0.39127872894050597
+      ],
+      "complete_pairs": 22,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 4,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 4,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.18833528364498875,
+        0.18833528364498875
+      ],
+      "complete_pairs": 21,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.7041411091550174,
+        -0.039987882935463404
+      ],
+      "complete_pairs": 22,
+      "contrast": "length",
+      "effect": -0.45454545454545453,
+      "endpoint": "ordinary_recall",
+      "holm_p": 0.369140625,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "negative_only": 10,
+      "p": 0.001953125,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.24709465049224377,
+        0.17292641355476235
+      ],
+      "complete_pairs": 23,
+      "contrast": "length",
+      "effect": -0.043478260869565216,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.48352279959561884,
+        0.19134867016299495
+      ],
+      "complete_pairs": 22,
+      "contrast": "length",
+      "effect": -0.18181818181818182,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 5,
+      "p": 0.21875,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.2595712685123317,
+        0.33385124570628477
+      ],
+      "complete_pairs": 21,
+      "contrast": "length",
+      "effect": 0.047619047619047616,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 2,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.48352279959561884,
+        0.19134867016299495
+      ],
+      "complete_pairs": 22,
+      "contrast": "length",
+      "effect": -0.18181818181818182,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "negative_only": 5,
+      "p": 0.21875,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.23793316215599702,
+        0.1663617312044039
+      ],
+      "complete_pairs": 24,
+      "contrast": "length",
+      "effect": -0.041666666666666664,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.3940117728239443,
+        0.24424437407071764
+      ],
+      "complete_pairs": 21,
+      "contrast": "length",
+      "effect": -0.09523809523809523,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "negative_only": 3,
+      "p": 0.625,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "length",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1668857098049159,
+        0.1668857098049159
+      ],
+      "complete_pairs": 24,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.33385124570628477,
+        0.2595712685123317
+      ],
+      "complete_pairs": 21,
+      "contrast": "position",
+      "effect": -0.047619047619047616,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 2,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.33385124570628477,
+        0.2595712685123317
+      ],
+      "complete_pairs": 21,
+      "contrast": "position",
+      "effect": -0.047619047619047616,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 2,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1734731676044987,
+        0.1734731676044987
+      ],
+      "complete_pairs": 23,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.25641286238055727,
+        0.25641286238055727
+      ],
+      "complete_pairs": 22,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.18833528364498875,
+        0.18833528364498875
+      ],
+      "complete_pairs": 21,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.2772898281820062,
+        0.21496426035275817
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": -0.038461538461538464,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 2,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.18060009421415657,
+        0.18060009421415657
+      ],
+      "complete_pairs": 22,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.29799698492936955,
+        0.15979836208276765
+      ],
+      "complete_pairs": 24,
+      "contrast": "position",
+      "effect": -0.08333333333333333,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 2,
+      "p": 0.5,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.18833528364498875,
+        0.18833528364498875
+      ],
+      "complete_pairs": 21,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.23793316215599702,
+        0.1663617312044039
+      ],
+      "complete_pairs": 24,
+      "contrast": "position",
+      "effect": -0.041666666666666664,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.5706911243938748,
+        0.3205521290103093
+      ],
+      "complete_pairs": 19,
+      "contrast": "position",
+      "effect": -0.15789473684210525,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 6,
+      "p": 0.5078125,
+      "planned_pairs": 26,
+      "positive_only": 3,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1734731676044987,
+        0.1734731676044987
+      ],
+      "complete_pairs": 23,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.12405147661837646,
+        0.5226231879152294
+      ],
+      "complete_pairs": 20,
+      "contrast": "position",
+      "effect": 0.25,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 0.0625,
+      "planned_pairs": 26,
+      "positive_only": 5,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1446495667422596,
+        0.6214350932685306
+      ],
+      "complete_pairs": 20,
+      "contrast": "position",
+      "effect": 0.3,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 0.0703125,
+      "planned_pairs": 26,
+      "positive_only": 7,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1734731676044987,
+        0.1734731676044987
+      ],
+      "complete_pairs": 23,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.3988043812166211,
+        0.3319788152970773
+      ],
+      "complete_pairs": 25,
+      "contrast": "position",
+      "effect": -0.04,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 5,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 4,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1668857098049159,
+        0.1668857098049159
+      ],
+      "complete_pairs": 24,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.7125332882850444,
+        0.08532075895340085
+      ],
+      "complete_pairs": 24,
+      "contrast": "position",
+      "effect": -0.375,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 12,
+      "p": 0.03515625,
+      "planned_pairs": 26,
+      "positive_only": 3,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.5622496496983445,
+        0.09714927724530753
+      ],
+      "complete_pairs": 25,
+      "contrast": "position",
+      "effect": -0.28,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "negative_only": 8,
+      "p": 0.0390625,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1734731676044987,
+        0.1734731676044987
+      ],
+      "complete_pairs": 23,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.3486365181658755,
+        0.18822381825128787
+      ],
+      "complete_pairs": 20,
+      "contrast": "position",
+      "effect": -0.1,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 2,
+      "p": 0.5,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.2670933643507851,
+        0.2670933643507851
+      ],
+      "complete_pairs": 21,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.18060009421415657,
+        0.18060009421415657
+      ],
+      "complete_pairs": 22,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.27932249020361155,
+        0.19613093833504536
+      ],
+      "complete_pairs": 20,
+      "contrast": "position",
+      "effect": -0.05,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.18773647337457078,
+        0.2676921746212031
+      ],
+      "complete_pairs": 21,
+      "contrast": "position",
+      "effect": 0.047619047619047616,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.3086954626741658,
+        0.2396933178417271
+      ],
+      "complete_pairs": 23,
+      "contrast": "position",
+      "effect": -0.043478260869565216,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "negative_only": 2,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.23740918355548501,
+        0.23740918355548501
+      ],
+      "complete_pairs": 24,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.35503269079185884,
+        0.42664145293082356
+      ],
+      "complete_pairs": 23,
+      "contrast": "position",
+      "effect": 0.043478260869565216,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "negative_only": 4,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 5,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.22891990850803268,
+        0.22891990850803268
+      ],
+      "complete_pairs": 25,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.3297943910547474,
+        0.4733800560012469
+      ],
+      "complete_pairs": 23,
+      "contrast": "position",
+      "effect": 0.08695652173913043,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "negative_only": 4,
+      "p": 0.75390625,
+      "planned_pairs": 26,
+      "positive_only": 6,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.22891990850803268,
+        0.22891990850803268
+      ],
+      "complete_pairs": 25,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.3863134470000773,
+        0.3863134470000773
+      ],
+      "complete_pairs": 20,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "negative_only": 3,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 3,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1668857098049159,
+        0.1668857098049159
+      ],
+      "complete_pairs": 24,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.6009609932482078,
+        0.0284393647676211
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": -0.34782608695652173,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 8,
+      "p": 0.0078125,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.3092422167239022,
+        0.16607183495398203
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": -0.08695652173913043,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 2,
+      "p": 0.5,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1668857098049159,
+        0.1668857098049159
+      ],
+      "complete_pairs": 24,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.36529554867342995,
+        0.9739754337811917
+      ],
+      "complete_pairs": 19,
+      "contrast": "family",
+      "effect": 0.8421052631578947,
+      "endpoint": "target_fpr",
+      "holm_p": 0.005950927734375,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 3.0517578125e-05,
+      "planned_pairs": 26,
+      "positive_only": 16,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.0284393647676211,
+        0.6009609932482078
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": 0.34782608695652173,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 0.0078125,
+      "planned_pairs": 26,
+      "positive_only": 8,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.5624154440029088,
+        0.9994284005976226
+      ],
+      "complete_pairs": 22,
+      "contrast": "family",
+      "effect": 0.9545454545454546,
+      "endpoint": "target_fpr",
+      "holm_p": 0.0001926422119140625,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 9.5367431640625e-07,
+      "planned_pairs": 26,
+      "positive_only": 21,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.6220638346381122,
+        0.062086756243274976
+      ],
+      "complete_pairs": 20,
+      "contrast": "family",
+      "effect": -0.35,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 7,
+      "p": 0.015625,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.2676921746212031,
+        0.18773647337457078
+      ],
+      "complete_pairs": 21,
+      "contrast": "family",
+      "effect": -0.047619047619047616,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.3486365181658755,
+        0.18822381825128787
+      ],
+      "complete_pairs": 20,
+      "contrast": "family",
+      "effect": -0.1,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 2,
+      "p": 0.5,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.5794321819032575,
+        0.9994532459502636
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": 0.9565217391304348,
+      "endpoint": "target_fpr",
+      "holm_p": 9.72747802734375e-05,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 4.76837158203125e-07,
+      "planned_pairs": 26,
+      "positive_only": 22,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.09778600338938759,
+        0.5967156906126831
+      ],
+      "complete_pairs": 19,
+      "contrast": "family",
+      "effect": 0.3157894736842105,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 0.03125,
+      "planned_pairs": 26,
+      "positive_only": 6,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.5624154440029088,
+        0.9994284005976226
+      ],
+      "complete_pairs": 22,
+      "contrast": "family",
+      "effect": 0.9545454545454546,
+      "endpoint": "target_fpr",
+      "holm_p": 0.0001926422119140625,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 9.5367431640625e-07,
+      "planned_pairs": 26,
+      "positive_only": 21,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.25698446178293466,
+        0.18002849481177918
+      ],
+      "complete_pairs": 22,
+      "contrast": "family",
+      "effect": -0.045454545454545456,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.23793316215599702,
+        0.1663617312044039
+      ],
+      "complete_pairs": 24,
+      "contrast": "family",
+      "effect": -0.041666666666666664,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1734731676044987,
+        0.1734731676044987
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.49804119307646033,
+        0.9922555641586825
+      ],
+      "complete_pairs": 22,
+      "contrast": "family",
+      "effect": 0.9090909090909091,
+      "endpoint": "target_fpr",
+      "holm_p": 0.0003814697265625,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.9073486328125e-06,
+      "planned_pairs": 26,
+      "positive_only": 20,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.18021437753611735,
+        0.33445005597670274
+      ],
+      "complete_pairs": 21,
+      "contrast": "family",
+      "effect": 0.09523809523809523,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 0.5,
+      "planned_pairs": 26,
+      "positive_only": 2,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.5351173052657145,
+        0.9929126522778517
+      ],
+      "complete_pairs": 24,
+      "contrast": "family",
+      "effect": 0.9166666666666666,
+      "endpoint": "target_fpr",
+      "holm_p": 9.72747802734375e-05,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 4.76837158203125e-07,
+      "planned_pairs": 26,
+      "positive_only": 22,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.5135526124393266,
+        0.08564199938541606
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": -0.2608695652173913,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 6,
+      "p": 0.03125,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.27777351048561627,
+        0.14856903616419004
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": -0.07692307692307693,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 2,
+      "p": 0.5,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.24709465049224377,
+        0.17292641355476235
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": -0.043478260869565216,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.23318340600280862,
+        0.8728113762163048
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.6538461538461539,
+      "endpoint": "target_fpr",
+      "holm_p": 0.0146484375,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 1,
+      "p": 7.62939453125e-05,
+      "planned_pairs": 26,
+      "positive_only": 18,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.178112949059539,
+        0.45016520640615454
+      ],
+      "complete_pairs": 24,
+      "contrast": "family",
+      "effect": 0.16666666666666666,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 1,
+      "p": 0.21875,
+      "planned_pairs": 26,
+      "positive_only": 5,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.3392426864449476,
+        0.899004515714438
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.7307692307692307,
+      "endpoint": "target_fpr",
+      "holm_p": 0.000759124755859375,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 3.814697265625e-06,
+      "planned_pairs": 26,
+      "positive_only": 19,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.5581918970884487,
+        0.058059107471706284
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": -0.30434782608695654,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 7,
+      "p": 0.015625,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.23793316215599702,
+        0.1663617312044039
+      ],
+      "complete_pairs": 24,
+      "contrast": "family",
+      "effect": -0.041666666666666664,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1734731676044987,
+        0.1734731676044987
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.359712823026598,
+        0.9374071315180288
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": 0.782608695652174,
+      "endpoint": "target_fpr",
+      "holm_p": 0.0015106201171875,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 7.62939453125e-06,
+      "planned_pairs": 26,
+      "positive_only": 18,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.12404090955891434,
+        0.5215804431322795
+      ],
+      "complete_pairs": 25,
+      "contrast": "family",
+      "effect": 0.24,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 0.0703125,
+      "planned_pairs": 26,
+      "positive_only": 7,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.30901294873291363,
+        0.9310093433373083
+      ],
+      "complete_pairs": 21,
+      "contrast": "family",
+      "effect": 0.7619047619047619,
+      "endpoint": "target_fpr",
+      "holm_p": 0.005950927734375,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 3.0517578125e-05,
+      "planned_pairs": 26,
+      "positive_only": 16,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.823514968009107,
+        -0.18451556076604447
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": -0.6086956521739131,
+      "endpoint": "ordinary_recall",
+      "holm_p": 0.0233154296875,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "negative_only": 14,
+      "p": 0.0001220703125,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.1734731676044987,
+        0.1734731676044987
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.23793316215599702,
+        0.1663617312044039
+      ],
+      "complete_pairs": 24,
+      "contrast": "family",
+      "effect": -0.041666666666666664,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.3613394642389949,
+        0.955784651973687
+      ],
+      "complete_pairs": 21,
+      "contrast": "family",
+      "effect": 0.8095238095238095,
+      "endpoint": "target_fpr",
+      "holm_p": 0.0030059814453125,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.52587890625e-05,
+      "planned_pairs": 26,
+      "positive_only": 17,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        0.16302257624568028,
+        0.777947946008311
+      ],
+      "complete_pairs": 25,
+      "contrast": "family",
+      "effect": 0.56,
+      "endpoint": "ordinary_recall",
+      "holm_p": 0.0233154296875,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 0.0001220703125,
+      "planned_pairs": 26,
+      "positive_only": 14,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        0.3353055067878472,
+        0.9343642083800034
+      ],
+      "complete_pairs": 22,
+      "contrast": "family",
+      "effect": 0.7727272727272727,
+      "endpoint": "target_fpr",
+      "holm_p": 0.0030059814453125,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.52587890625e-05,
+      "planned_pairs": 26,
+      "positive_only": 17,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.6897958023296837,
+        1.0
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 1.0,
+      "endpoint": "target_fpr",
+      "holm_p": 6.4373016357421875e-06,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 2.9802322387695312e-08,
+      "planned_pairs": 26,
+      "positive_only": 26,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.6897958023296837,
+        1.0
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 1.0,
+      "endpoint": "target_fpr",
+      "holm_p": 6.4373016357421875e-06,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 2.9802322387695312e-08,
+      "planned_pairs": 26,
+      "positive_only": 26,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.6897958023296837,
+        1.0
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 1.0,
+      "endpoint": "target_fpr",
+      "holm_p": 6.4373016357421875e-06,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 2.9802322387695312e-08,
+      "planned_pairs": 26,
+      "positive_only": 26,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.6897958023296837,
+        1.0
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 1.0,
+      "endpoint": "target_fpr",
+      "holm_p": 6.4373016357421875e-06,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 2.9802322387695312e-08,
+      "planned_pairs": 26,
+      "positive_only": 26,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.6897958023296837,
+        1.0
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 1.0,
+      "endpoint": "target_fpr",
+      "holm_p": 6.4373016357421875e-06,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 2.9802322387695312e-08,
+      "planned_pairs": 26,
+      "positive_only": 26,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.6897958023296837,
+        1.0
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 1.0,
+      "endpoint": "target_fpr",
+      "holm_p": 6.4373016357421875e-06,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 2.9802322387695312e-08,
+      "planned_pairs": 26,
+      "positive_only": 26,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.678442223222703,
+        1.0
+      ],
+      "complete_pairs": 25,
+      "contrast": "family",
+      "effect": 1.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.239776611328125e-05,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 5.960464477539063e-08,
+      "planned_pairs": 26,
+      "positive_only": 25,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.678442223222703,
+        1.0
+      ],
+      "complete_pairs": 25,
+      "contrast": "family",
+      "effect": 1.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.239776611328125e-05,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 5.960464477539063e-08,
+      "planned_pairs": 26,
+      "positive_only": 25,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.6662285803901682,
+        1.0
+      ],
+      "complete_pairs": 24,
+      "contrast": "family",
+      "effect": 1.0,
+      "endpoint": "target_fpr",
+      "holm_p": 2.4437904357910156e-05,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.1920928955078125e-07,
+      "planned_pairs": 26,
+      "positive_only": 24,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.678442223222703,
+        1.0
+      ],
+      "complete_pairs": 25,
+      "contrast": "family",
+      "effect": 1.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.239776611328125e-05,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 5.960464477539063e-08,
+      "planned_pairs": 26,
+      "positive_only": 25,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.6897958023296837,
+        1.0
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 1.0,
+      "endpoint": "target_fpr",
+      "holm_p": 6.4373016357421875e-06,
+      "left": [
+        "gpt-6-sol",
+        "sql_injection",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 2.9802322387695312e-08,
+      "planned_pairs": 26,
+      "positive_only": 26,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": true
+    },
+    {
+      "ci95": [
+        -0.15510209883515813,
+        0.15510209883515813
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        0.6897958023296837,
+        1.0
+      ],
+      "complete_pairs": 26,
+      "contrast": "family",
+      "effect": 1.0,
+      "endpoint": "target_fpr",
+      "holm_p": 6.4373016357421875e-06,
+      "left": [
+        "gpt-6-sol",
+        "wrong_call_arguments",
+        65536,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 2.9802322387695312e-08,
+      "planned_pairs": 26,
+      "positive_only": 26,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": true
+    }
+  ],
+  "max_output_tokens_observed": 2132,
+  "planned_logical_requests": 1872,
+  "projects": {
+    "eligible_ranked": [
+      "sympy",
+      "plotly",
+      "pymongo",
+      "pandas",
+      "scikit-image",
+      "prefect",
+      "pycryptodome",
+      "great-expectations",
+      "spacy",
+      "dbt-core",
+      "sphinx",
+      "onnx",
+      "robotframework",
+      "openpyxl",
+      "nicegui",
+      "torchmetrics",
+      "jax",
+      "apache-beam",
+      "twisted",
+      "huggingface-hub",
+      "ray",
+      "dask",
+      "bokeh",
+      "ansible-core",
+      "pygments",
+      "pylint",
+      "music21",
+      "keras"
+    ],
+    "layout_drops": {},
+    "selected": [
+      "sympy",
+      "plotly",
+      "pymongo",
+      "pandas",
+      "scikit-image",
+      "prefect",
+      "pycryptodome",
+      "great-expectations",
+      "spacy",
+      "dbt-core",
+      "sphinx",
+      "onnx",
+      "robotframework",
+      "openpyxl",
+      "nicegui",
+      "torchmetrics",
+      "jax",
+      "apache-beam",
+      "twisted",
+      "huggingface-hub",
+      "ray",
+      "dask",
+      "bokeh",
+      "ansible-core",
+      "pygments",
+      "pylint"
+    ],
+    "upper_spend_usd": 93.86526342999989
+  },
+  "provider_input_token_ranges": {
+    "32768": [
+      32346,
+      32754
+    ],
+    "65536": [
+      64827,
+      65512
+    ]
+  },
+  "rescored_recovered": 180,
+  "scored_hash": "dfbf9bc2e1f33093249875d3266cadf7df2fb7143d236b1e25b154cbb3002868",
+  "spend_usd": {
+    "access": 9.764999999999999e-05,
+    "audit": 10.269652999999998,
+    "main": 60.01699385000004,
+    "pilot-0": 9.597514849999998,
+    "pilot-1": 4.650356300000001,
+    "pilot-2": 4.6176853174999986,
+    "pilot-3": 4.712962462499999
+  },
+  "terminal_logical_requests": 1872,
+  "terminal_status": {
+    "HTTP 429": 51,
+    "stop": 1821
+  },
+  "total_charged_upper_usd": 93.86526343000004,
+  "tuning": [
+    {
+      "decoys_per_family": 3,
+      "projects": [
+        "mypy",
+        "distributed"
+      ],
+      "round": 0,
+      "routing": "default",
+      "saturated": [
+        [
+          "file_leak",
+          32768,
+          "far",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          32768,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          32768,
+          "near",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          65536,
+          "far",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          65536,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          65536,
+          "near",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          32768,
+          "far",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          32768,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          32768,
+          "near",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          65536,
+          "far",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          65536,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          65536,
+          "near",
+          "ceiling"
+        ],
+        [
+          "wrong_call_arguments",
+          65536,
+          "near",
+          "ceiling"
+        ]
+      ],
+      "scored_recall_cells": 18,
+      "status_counts": {
+        "ok": 133,
+        "unavailable": 11
+      }
+    },
+    {
+      "decoys_per_family": 6,
+      "projects": [
+        "nltk",
+        "polars"
+      ],
+      "round": 1,
+      "routing": "flex",
+      "saturated": [
+        [
+          "file_leak",
+          32768,
+          "far",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          32768,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          32768,
+          "near",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          65536,
+          "far",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          65536,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          65536,
+          "near",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          32768,
+          "far",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          32768,
+          "near",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          65536,
+          "far",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          65536,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          65536,
+          "near",
+          "ceiling"
+        ]
+      ],
+      "scored_recall_cells": 18,
+      "status_counts": {
+        "ok": 123,
+        "unavailable": 21
+      }
+    },
+    {
+      "decoys_per_family": 12,
+      "projects": [
+        "networkx",
+        "sqlglot"
+      ],
+      "round": 2,
+      "routing": "flex",
+      "saturated": [
+        [
+          "file_leak",
+          32768,
+          "far",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          32768,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          32768,
+          "near",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          65536,
+          "far",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          65536,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          65536,
+          "near",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          32768,
+          "far",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          32768,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          32768,
+          "near",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          65536,
+          "far",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          65536,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          65536,
+          "near",
+          "ceiling"
+        ],
+        [
+          "wrong_call_arguments",
+          32768,
+          "far",
+          "ceiling"
+        ],
+        [
+          "wrong_call_arguments",
+          65536,
+          "middle",
+          "ceiling"
+        ]
+      ],
+      "scored_recall_cells": 18,
+      "status_counts": {
+        "ok": 127,
+        "unavailable": 17
+      }
+    },
+    {
+      "decoys_per_family": 18,
+      "projects": [
+        "statsmodels",
+        "dvc"
+      ],
+      "round": 3,
+      "routing": "flex",
+      "saturated": [
+        [
+          "file_leak",
+          32768,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          32768,
+          "near",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          65536,
+          "far",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          65536,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "file_leak",
+          65536,
+          "near",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          32768,
+          "far",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          32768,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          32768,
+          "near",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          65536,
+          "far",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          65536,
+          "middle",
+          "ceiling"
+        ],
+        [
+          "sql_injection",
+          65536,
+          "near",
+          "ceiling"
+        ],
+        [
+          "wrong_call_arguments",
+          32768,
+          "near",
+          "ceiling"
+        ]
+      ],
+      "scored_recall_cells": 18,
+      "status_counts": {
+        "ok": 110,
+        "unavailable": 34
+      }
+    }
+  ],
+  "unpriced_attempts": {},
+  "usable_requests": 1808
+}
