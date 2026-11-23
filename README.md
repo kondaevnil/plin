@@ -2,6 +2,8 @@
 
 Implementation of [the proposed protocol](experiment-plan.md) with recorded deviations in [DEVIATIONS.md](DEVIATIONS.md). Three parallel workstreams share [artifact contracts](docs/agents/contracts.md); the reusable [orchestration plan](docs/agents/orchestration.md) defines ownership and acceptance gates. Start future agent work at [AGENTS.md](AGENTS.md).
 
+The dataset templates, distractor bank, and witness scripts are released under the [MIT license](LICENSE), which also satisfies the open-source-codebase clause of the GitHub CodeQL terms under which the pinned analyzer runs.
+
 ## Local setup and offline smoke
 
 Python 3.12; dependencies are pinned in `requirements.lock`.
