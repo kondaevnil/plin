@@ -115,6 +115,13 @@ def prepare_jobs(rendered, validation, config, prompt, mode):
         independent_review = config.get("require_independent_source_review", False)
         if type(independent_review) is not bool:
             raise ValueError("require_independent_source_review must be boolean")
+        review_model = config.get("automated_source_review_model")
+        if review_model is not None and (
+            not isinstance(review_model, str) or not review_model.strip()
+            or review_model in {model["model_id"] for model in models}
+            or independent_review
+        ):
+            raise ValueError("Automated review requires a separate reviewer model and a single review policy")
         accepted = {row["task_id"]: row for row in validation}
         for row in rendered:
             check = accepted.get(row["task_id"], {})
@@ -124,6 +131,12 @@ def prepare_jobs(rendered, validation, config, prompt, mode):
                 check.get("checks", {}).get("independent_review") is not True or not check.get("review_record_hash")
             ):
                 raise ValueError("Live inference requires a hash-bound independent source review for every task")
+            if review_model and (
+                check.get("reviewer_type") != "automated" or check.get("reviewer_model") != review_model
+                or check.get("checks", {}).get("automated_source_review") is not True
+                or not check.get("review_record_hash")
+            ):
+                raise ValueError("Live inference requires a hash-bound automated source review for every task")
     dataset_hash = stable_hash(rendered)
     prompt_hash = stable_hash(prompt)
     run_hash = stable_hash({"dataset": dataset_hash, "prompt": prompt_hash, "config": config, "mode": mode})

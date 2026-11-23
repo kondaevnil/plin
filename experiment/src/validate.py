@@ -74,6 +74,21 @@ def approved_review(task_id, source_hashes, reviews):
     return None
 
 
+def approved_automated_review(task_id, source_hashes, reviews, model):
+    matches = [row for row in reviews if row.get("task_id") == task_id]
+    if len(matches) != 1:
+        return None
+    review = matches[0]
+    confirmations = ("intended_bug_present", "evidence_necessary", "clean_scoped", "no_unintended_bug")
+    if (review.get("decision") == "approved" and review.get("reviewer_type") == "automated"
+            and review.get("reviewer_model") == model and review.get("source_hashes") == source_hashes
+            and isinstance(review.get("provider_request_id"), str) and review["provider_request_id"].strip()
+            and isinstance(review.get("rationale"), str) and review["rationale"].strip()
+            and all(review.get(key) is True for key in confirmations)):
+        return review
+    return None
+
+
 def validate_task(task, variants, encoder, tokenizer, witnesses, analyzers, artifact_root, config, reviews):
     checks = {}
     reasons = []
@@ -125,12 +140,17 @@ def validate_task(task, variants, encoder, tokenizer, witnesses, analyzers, arti
     checks["reference_analyzer"], analyzer_details = analyzer_verified(task, analyzers, artifact_root)
     checks["research_candidate_ready"] = not task.get("candidate_only_reasons")
     source_hashes = {label: stable_hash(sources) for label, sources in task["sources"].items()}
-    review = approved_review(task["task_id"], source_hashes, reviews or [])
-    needs_review = config.get("require_independent_source_review") or reviews is not None
+    automated_model = config.get("automated_source_review_model")
+    if automated_model:
+        review = approved_automated_review(task["task_id"], source_hashes, reviews or [], automated_model)
+        checks["automated_source_review"] = review is not None
+    else:
+        review = approved_review(task["task_id"], source_hashes, reviews or [])
+    needs_review = config.get("require_independent_source_review") or (reviews is not None and not automated_model)
     if needs_review:
         checks["independent_review"] = review is not None
     review_status = "approved" if review else "pending"
-    if not needs_review and checks["witness_tests"]:
+    if not needs_review and not automated_model and checks["witness_tests"]:
         review_status = "witness_passed"
     reasons.extend(task.get("candidate_only_reasons", []))
     reasons.extend(key for key, passed in checks.items() if not passed and key not in reasons)
@@ -140,11 +160,16 @@ def validate_task(task, variants, encoder, tokenizer, witnesses, analyzers, arti
         "source_hashes": source_hashes,
         "analyzer_details": analyzer_details,
         "review_status": review_status,
+        "reviewer_type": ("automated" if automated_model else "human") if review else None,
+        "reviewer_model": automated_model if review else None,
         "review_record_hash": stable_hash(review) if review else None,
     }
 
 
 def validate_tasks(tasks, rendered, witnesses=None, analyzers=None, artifact_root=None, config=None, *, reviews=None):
+    config = config or {}
+    if config.get("automated_source_review_model") and config.get("require_independent_source_review"):
+        raise ValueError("Select one source-review policy")
     if len({task["task_id"] for task in tasks}) != len(tasks):
         raise ValueError("Duplicate task IDs")
     task_ids = {task["task_id"] for task in tasks}
@@ -153,7 +178,9 @@ def validate_tasks(tasks, rendered, witnesses=None, analyzers=None, artifact_roo
     if reviews is not None and any(row.get("task_id") not in task_ids for row in reviews):
         raise ValueError("Source review refers to an unknown task")
     encoder, tokenizer = reference_tokenizer(config)
-    return [validate_task(task, [row for row in rendered if row["task_id"] == task["task_id"]], encoder, tokenizer, witnesses or [], analyzers or [], Path(artifact_root or "."), config or {}, reviews) for task in tasks]
+    return [validate_task(task, [row for row in rendered if row["task_id"] == task["task_id"]],
+                          encoder, tokenizer, witnesses or [], analyzers or [], Path(artifact_root or "."),
+                          config, reviews) for task in tasks]
 
 
 def main():

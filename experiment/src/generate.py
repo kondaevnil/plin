@@ -91,7 +91,7 @@ def instantiate(template, family_prefix, index, encoder, config, rng):
     annotation["rule_id"] = template["rule_id"]
     annotation["reference_analyzer"] = template["reference_analyzer"]
     annotation["review_status"] = "pending"
-    annotation["provenance"] = {"kind": "parameterized_rule_grounded", "source_revision": "pilot-v2"}
+    annotation["provenance"] = {"kind": "parameterized_rule_grounded", "source_revision": "pilot-v3"}
     witness = substitute_value(template["witness"], mapping)
     task = {
         "task_id": f"{family_prefix}_p{index:02d}",
@@ -106,7 +106,7 @@ def instantiate(template, family_prefix, index, encoder, config, rng):
         "b_block_id": b_file,
         "annotation": annotation,
         "witness": witness,
-        "dataset_version": "pilot-v2",
+        "dataset_version": "pilot-v3",
         "source_revision": stable_hash(sources),
     }
     return task

@@ -2,7 +2,6 @@
   "stage": "pilot",
   "task_count": 72,
   "tasks_per_family": 12,
-  "require_independent_source_review": true,
   "seed": 42,
   "target_tokens": 8000,
   "tokenizer": "cl100k_base",
@@ -16,5 +15,6 @@
     0.8
   ],
   "a_anchor": 0.875,
-  "length_tolerance": 0.005
+  "length_tolerance": 0.005,
+  "automated_source_review_model": "gpt-6.1-sol"
 }

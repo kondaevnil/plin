@@ -6,8 +6,7 @@
   "retry_backoff_seconds": 1,
   "timeout_seconds": 120,
   "max_cost_usd": 100,
-  "prior_spend_usd": 0.0000651,
-  "require_independent_source_review": true,
+  "prior_spend_usd": 6.51e-05,
   "repetitions": 1,
   "models": [
     {
@@ -18,14 +17,13 @@
       "verified_at": "2026-11-23",
       "input_usd_per_million": 2.0,
       "output_usd_per_million": 10.0,
-      "cached_input_usd_per_million": 0.20,
-      "cache_write_usd_per_million": 2.50,
+      "cached_input_usd_per_million": 0.2,
+      "cache_write_usd_per_million": 2.5,
       "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6-sol",
       "verification_note": "Replaces unavailable gpt-4.1 as the full-size model. Chat Completions verified; provider returned this alias and no dated revision. Local input tokens are estimated with o200k_base.",
       "settings": {
-        "max_completion_tokens": 2048,
-        "reasoning_effort": "none",
-        "temperature": 0
+        "max_completion_tokens": 4096,
+        "reasoning_effort": "none"
       },
       "tokenizer": {
         "encoding": "o200k_base",
@@ -38,21 +36,21 @@
       "api_key_env": "OPENAI_API_KEY",
       "verified": true,
       "verified_at": "2026-11-23",
-      "input_usd_per_million": 0.10,
-      "output_usd_per_million": 0.50,
+      "input_usd_per_million": 0.1,
+      "output_usd_per_million": 0.5,
       "cached_input_usd_per_million": 0.01,
       "cache_write_usd_per_million": 0.125,
       "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
       "verification_note": "Replaces unavailable gpt-4.1-mini as the smaller model. Chat Completions verified; provider returned this alias and no dated revision. Local input tokens are estimated with o200k_base.",
       "settings": {
-        "max_completion_tokens": 2048,
-        "reasoning_effort": "none",
-        "temperature": 0
+        "max_completion_tokens": 4096,
+        "reasoning_effort": "none"
       },
       "tokenizer": {
         "encoding": "o200k_base",
         "revision": "tiktoken==0.12.0"
       }
     }
-  ]
+  ],
+  "automated_source_review_model": "gpt-6.1-sol"
 }

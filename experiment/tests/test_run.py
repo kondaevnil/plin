@@ -79,6 +79,14 @@ class InferenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "independent source review"):
             prepare_jobs(self.rendered, self.validation, self.config, "prompt", "live")
 
+    def test_automated_source_review_cannot_use_a_test_model(self):
+        self.config["automated_source_review_model"] = "mock-a"
+        with self.assertRaisesRegex(ValueError, "separate reviewer model"):
+            prepare_jobs(self.rendered, self.validation, self.config, "prompt", "live")
+        self.config["automated_source_review_model"] = "judge"
+        with self.assertRaisesRegex(ValueError, "hash-bound automated"):
+            prepare_jobs(self.rendered, self.validation, self.config, "prompt", "live")
+
     def test_pilot_uses_the_full_manifest_and_resumes_without_replay(self):
         second = [dict(row, task_id="other", variant_id="other" + row["variant_id"][1:]) for row in self.rendered]
         write_jsonl(self.root / "rendered.jsonl", self.rendered + second)

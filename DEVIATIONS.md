@@ -3,10 +3,10 @@
 Decisions for the OpenAI pilot on the live-report branch. These update the original five-family mechanical pilot.
 
 1. **Pilot allocation.** The active corpus has 72 candidates across six families, with 12 instantiations per family at the approximately 8,000-token context length. The resource family studies transfer of ownership from a file-opening helper to the caller. The original exception-path fixture remains unsupported by the pinned analyzer.
-2. **Independent source approval.** The OpenAI pilot retains the pinned-analyzer switch and witness checks and requires a separate human approval bound to the two exact source hashes for every submitted task.
-3. **Human scoring.** The OpenAI pilot uses human adjudication for detection, explanation, citations, and false allegations. Location and citation proxies remain available for offline integration checks.
+2. **Automated source review.** The OpenAI replication requires the pinned-analyzer switch, runtime witness checks, and a separate GPT-6.1 Sol verdict bound to the exact buggy and repaired source hashes. No human reviewed the source trees. Audit findings prompted repairs to four shared distractor modules.
+3. **Mechanical outcome scoring.** The OpenAI replication keeps Jamila's mechanical location and category metric and citation proxy. Explanation semantics and off-target findings remain unadjudicated.
 4. **One template lineage per family.** Twelve instantiations per family rename identifiers and literals and resample distractors. Near/far comparisons are exploratory and conditional on the sampled lineages. The template is the top-level bootstrap unit.
-5. **Model revisions.** The configured GPT-4.1 models were unavailable to the project. GPT-6 Sol and GPT-6 Luna passed authenticated Chat Completions checks with disabled reasoning and temperature 0. Only aliases were available. Store both requested and returned model IDs and describe revision drift as a limitation.
+5. **Model revisions.** The configured GPT-4.1 models were unavailable to the project. GPT-6 Sol and GPT-6 Luna passed authenticated Chat Completions checks with disabled reasoning, a 4,096-token output cap, and provider-default temperature and verbosity. Only aliases were available. Store both requested and returned model IDs and describe revision drift as a limitation.
 6. **Confirmatory power.** The paired pilot and Holm-adjusted tests do not establish the main-study power target. Main-study confirmation requires additional template lineages and a preregistered design.
 
 The pilot retains source invariance, layout bands, quartet integrity, no-answer-marker exclusion, mock/live separation, run-hash binding, cost ceilings, and deterministic reporting.

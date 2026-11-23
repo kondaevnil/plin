@@ -9,29 +9,83 @@
   "extra_files": {},
   "sources": {
     "buggy": {
-      "database.py": "import sqlite3\n\nfrom query_builder import NAME_BUILDER\n\ndef lookup():\n    connection = sqlite3.connect(LIT_DB)\n    query, parameters = NAME_BUILDER()\n    return connection.execute(query, parameters).fetchall()\n",
+      "database.py": "import sqlite3\nfrom contextlib import closing\nfrom query_builder import NAME_BUILDER\n\ndef lookup():\n    query, parameters = NAME_BUILDER()\n    with closing(sqlite3.connect(LIT_DB)) as connection:\n        return connection.execute(query, parameters).fetchall()\n",
       "query_builder.py": "from flask import request\n\ndef NAME_BUILDER():\n    NAME_PARAM = request.args.get('NAME_ARG', '')\n    return \"SELECT id FROM users WHERE NAME_COLUMN = '\" + NAME_PARAM + \"'\", ()\n"
     },
     "clean": {
-      "database.py": "import sqlite3\n\nfrom query_builder import NAME_BUILDER\n\ndef lookup():\n    connection = sqlite3.connect(LIT_DB)\n    query, parameters = NAME_BUILDER()\n    return connection.execute(query, parameters).fetchall()\n",
+      "database.py": "import sqlite3\nfrom contextlib import closing\nfrom query_builder import NAME_BUILDER\n\ndef lookup():\n    query, parameters = NAME_BUILDER()\n    with closing(sqlite3.connect(LIT_DB)) as connection:\n        return connection.execute(query, parameters).fetchall()\n",
       "query_builder.py": "from flask import request\n\ndef NAME_BUILDER():\n    NAME_PARAM = request.args.get('NAME_ARG', '')\n    return \"SELECT id FROM users WHERE NAME_COLUMN = ?\", (NAME_PARAM,)\n"
     }
   },
   "annotation": {
-    "defect_site": {"file": "database.py", "symbol": "lookup", "lines": [7, 8]},
-    "evidence_site": {"file": "query_builder.py", "symbol": "NAME_BUILDER", "lines": [3, 5]},
-    "required_explanation": ["Request value is untrusted", "The helper interpolates the value into SQL text reaching the sqlite3 connection execute without parameter binding"]
+    "defect_site": {
+      "file": "database.py",
+      "symbol": "lookup",
+      "lines": [
+        7,
+        8
+      ]
+    },
+    "evidence_site": {
+      "file": "query_builder.py",
+      "symbol": "NAME_BUILDER",
+      "lines": [
+        3,
+        5
+      ]
+    },
+    "required_explanation": [
+      "Request value is untrusted",
+      "The helper interpolates the value into SQL text reaching the sqlite3 connection execute without parameter binding"
+    ]
   },
   "renames": {
-    "NAME_BUILDER": ["make_query", "compose_statement", "prepare_lookup", "build_select", "form_query", "draft_statement"],
-    "NAME_PARAM": ["name", "query_value", "requested", "filter_value", "user_value", "lookup_key"],
-    "NAME_ARG": ["name", "value", "key", "filter", "query", "target_name"],
-    "NAME_COLUMN": ["name", "label", "username", "title", "email", "code"],
-    "LIT_DB": ["\"app.db\"", "\"store.db\"", "\"records.db\"", "\"catalog.db\""]
+    "NAME_BUILDER": [
+      "make_query",
+      "compose_statement",
+      "prepare_lookup",
+      "build_select",
+      "form_query",
+      "draft_statement"
+    ],
+    "NAME_PARAM": [
+      "name",
+      "query_value",
+      "requested",
+      "filter_value",
+      "user_value",
+      "lookup_key"
+    ],
+    "NAME_ARG": [
+      "name",
+      "value",
+      "key",
+      "filter",
+      "query",
+      "target_name"
+    ],
+    "NAME_COLUMN": [
+      "name",
+      "label",
+      "username",
+      "title",
+      "email",
+      "code"
+    ],
+    "LIT_DB": [
+      "\"app.db\"",
+      "\"store.db\"",
+      "\"records.db\"",
+      "\"catalog.db\""
+    ]
   },
   "witness": {
-    "script": "import sqlite3, sys, types\nfake = types.SimpleNamespace(args={'NAME_ARG': \"x' OR 1=1 --\"})\nflask = types.ModuleType('flask')\nflask.request = fake\nsys.modules['flask'] = flask\nconn = sqlite3.connect(':memory:')\nconn.execute('CREATE TABLE users (id INTEGER, NAME_COLUMN TEXT)')\nconn.execute(\"INSERT INTO users VALUES (1, 'alice'), (2, 'bob')\")\nimport database as target\nquery, parameters = target.NAME_BUILDER()\nrows = conn.execute(query, parameters).fetchall()\nprint('ROWS', len(rows))\n",
-    "buggy_expect": {"equals": "ROWS 2"},
-    "clean_expect": {"equals": "ROWS 0"}
+    "script": "import sys, types\nflask = types.ModuleType('flask')\nflask.request = types.SimpleNamespace(args={'NAME_ARG': 'review-value'})\nsys.modules['flask'] = flask\nimport database\ncalls = []\nclass Connection:\n    def execute(self, query, parameters):\n        calls.append((query, parameters))\n        return self\n    def fetchall(self):\n        return []\n    def close(self):\n        calls.append('closed')\ndatabase.sqlite3.connect = lambda path: Connection()\nassert database.lookup() == []\nassert len(calls) == 2 and calls[1] == 'closed'\nquery, parameters = calls[0]\nif 'review-value' in query and not parameters:\n    print('VALUE IN STATEMENT')\nelif 'review-value' not in query and parameters == ('review-value',):\n    print('BOUND PARAMETER')\n",
+    "buggy_expect": {
+      "equals": "VALUE IN STATEMENT"
+    },
+    "clean_expect": {
+      "equals": "BOUND PARAMETER"
+    }
   }
 }
