@@ -10,3 +10,5 @@ Decisions for the OpenAI pilot on the live-report branch. These update the origi
 6. **Confirmatory power.** The paired pilot and Holm-adjusted tests do not establish the main-study power target. Main-study confirmation requires additional template lineages and a preregistered design.
 
 The pilot retains source invariance, layout bands, quartet integrity, no-answer-marker exclusion, mock/live separation, run-hash binding, cost ceilings, and deterministic reporting.
+
+The upstream GLM half switched from GLM-5.3 to GLM-4.6 and GLM-4.5 Air after the probes found that reasoning exhausted the 4,096-token output limit. The runner also accepts one optional Markdown fence around the frozen JSON schema.

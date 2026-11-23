@@ -1,4 +1,4 @@
-import json
+﻿import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -50,15 +50,18 @@ class InferenceTests(unittest.TestCase):
 
     def test_response_contract_rejects_vague_shapes(self):
         self.assertEqual(parse_response('{"bugs": []}'), {"bugs": []})
+        fenced = '```json\n{"bugs": []}\n```'
+        self.assertEqual(parse_response(fenced), {"bugs": []}, "one optional code fence is a format accommodation")
+        self.assertIsNone(parse_response('```json\n{"bugs": []'), "truncated JSON stays invalid even fenced")
+        self.assertIsNone(parse_response('Here are the bugs: {"bugs": []}'), "leading prose stays invalid")
         bug = {"file": "a.py", "symbol": "f", "lines": [1, 2], "category": "security",
                "explanation": "Untrusted input reaches SQL", "evidence": [{"file": "b.py", "symbol": "g", "lines": [3, 4]}]}
         self.assertIsNotNone(parse_response(json.dumps({"bugs": [bug]})))
         for change in ({"category": []}, {"lines": [True, 2]}, {"lines": [5, 2]}, {"explanation": ""}, {"evidence": [None]}):
             self.assertIsNone(parse_response(json.dumps({"bugs": [{**bug, **change}]})))
-        self.assertIsNone(parse_response('```json\n{"bugs": []}\n```'))
 
     def test_thinking_setting_is_validated(self):
-        self.config["models"][0]["settings"]["thinking"] = {"type": "disabled"}
+        self.config["models"][0]["settings"]["thinking"] = {"type": "low"}
         self.assertEqual(len(prepare_jobs(self.rendered, [], self.config, "prompt", "mock")), 4)
         self.config["models"][0]["settings"]["thinking"] = {"type": "on"}
         with self.assertRaisesRegex(ValueError, "thinking"):

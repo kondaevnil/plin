@@ -29,8 +29,16 @@ def append_durable(path, record):
 
 
 def parse_response(raw):
+    text = raw.strip()
+    if text.startswith("```"):
+        first_newline = text.find("\n")
+        if first_newline != -1:
+            text = text[first_newline + 1:]
+        if text.rstrip().endswith("```"):
+            text = text.rstrip()[:-3]
+        text = text.strip()
     try:
-        response = json.loads(raw)
+        response = json.loads(text)
     except (json.JSONDecodeError, TypeError):
         return None
     if not isinstance(response, dict) or set(response) != {"bugs"} or not isinstance(response["bugs"], list):
@@ -126,8 +134,8 @@ def prepare_jobs(rendered, validation, config, prompt, mode):
         if set(settings) - allowed or ("max_tokens" in settings) == ("max_completion_tokens" in settings):
             raise ValueError("Settings require one output cap and only supported decoding fields")
         thinking = settings.get("thinking")
-        if thinking is not None and (not isinstance(thinking, dict) or thinking.get("type") not in {"enabled", "disabled"}):
-            raise ValueError("thinking must be an object with type enabled or disabled")
+        if thinking is not None and (not isinstance(thinking, dict) or thinking.get("type") not in {"enabled", "disabled", "low", "high", "max"}):
+            raise ValueError("thinking must be an object with type enabled, disabled, low, high, or max")
         output_tokens = settings.get("max_tokens", settings.get("max_completion_tokens"))
         if type(output_tokens) is not int or output_tokens < 1:
             raise ValueError("Output token cap must be a positive integer")
