@@ -15,7 +15,7 @@ All artifacts are UTF-8 JSON/JSONL, with deterministic sorted-key hashing via `e
 
 `validation.jsonl`, one task per row: `task_id`, `accepted` boolean, `checks` object, `reasons` list; retains analyzer availability/reproduction and independent-review status. Production inference requires a supplied validation file and all submitted task IDs accepted. Candidate artifacts may be rendered/tested before acceptance.
 
-For the independently reviewed pilot, each accepted record includes `checks.independent_review` and `review_record_hash`, plus `source_hashes` for both exact trees and `rendered_hashes` for the four variants. A separate approval record contains `task_id`, `reviewer`, `author`, `decision`, `source_hashes`, `evidence_necessary`, `clean_scoped_review` and `justification`. Approval is scoped to those exact trees.
+For the independently reviewed pilot, each accepted record includes `checks.independent_review` and `review_record_hash`, plus `source_hashes` for both exact trees and `rendered_hashes` for the four variants. A separate approval record contains `task_id`, `reviewer`, `author`, `decision`, `source_hashes`, `evidence_necessary`, `clean_scoped_review` and `justification`. Approval is scoped to those exact trees. The automated alternative also binds the exact two source hashes. It records `reviewer_type=automated`, the configured separate model, provider request ID, four scope decisions, and a rationale. The resulting validation row retains the review-policy identity.
 
 `requests.jsonl`, one completed attempt record per row:
 - `request_id` stable across transport retries, `attempt`, `task_id`, `variant_id`, `condition`, `label`, `template_id`, `family`, `category`, `model_id`, `repetition`.

@@ -109,21 +109,25 @@ def bootstrap_deltas(rows, iterations, seed, group_key):
     return intervals
 
 
+def holm_adjust(probabilities):
+    adjusted = [None] * len(probabilities)
+    tested = [(p, index) for index, p in enumerate(probabilities) if p is not None]
+    previous = 0.0
+    for rank, (p, index) in enumerate(sorted(tested)):
+        previous = max(previous, min(1.0, p * (len(probabilities) - rank)))
+        adjusted[index] = previous
+    return adjusted
+
+
 def adjust_paired_tests(groups):
     by_mode = defaultdict(list)
     for group in groups:
         by_mode[group["mode"]].extend(group["comparisons"].values())
     for comparisons in by_mode.values():
-        tested = [item for item in comparisons if item["mcnemar_exact_p_exploratory"] is not None]
-        previous = 0.0
-        for rank, item in enumerate(sorted(tested, key=itemgetter("mcnemar_exact_p_exploratory"))):
-            p = item["mcnemar_exact_p_exploratory"]
-            previous = max(previous, min(1.0, p * (len(comparisons) - rank)))
-            item["holm_adjusted_p"] = previous
-            item["significant_at_0_05"] = previous <= 0.05
-        for item in comparisons:
-            item.setdefault("holm_adjusted_p", None)
-            item.setdefault("significant_at_0_05", None)
+        adjusted = holm_adjust([item["mcnemar_exact_p_exploratory"] for item in comparisons])
+        for item, probability in zip(comparisons, adjusted, strict=True):
+            item["holm_adjusted_p"] = probability
+            item["significant_at_0_05"] = None if probability is None else probability <= 0.05
 
 
 def analyze(rows, bootstrap=10000, seed=20261111, *, by_family=False):

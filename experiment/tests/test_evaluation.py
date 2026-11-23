@@ -1,6 +1,8 @@
 import unittest
+import random
 
 from experiment.src.analyze import adjust_paired_tests, analyze, paired
+from experiment.src.compare_replication import cluster_contrast
 from experiment.src.report import render_report
 from experiment.src.score import score_requests
 
@@ -20,6 +22,15 @@ def review(row, detected=True, strict=True, fp=False, reviewer="r1"):
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_cross_run_sign_flips_use_families_and_drop_unmatched_tasks(self):
+        current = {("calls", "a"): 1, ("resource", "b"): 1, ("other", "c"): -1}
+        baseline = {("calls", "a"): 0, ("resource", "b"): 0}
+        result = cluster_contrast(current, baseline, 20, random.Random(42))
+        self.assertEqual(result["complete_tasks_by_family"], {"calls": 1, "resource": 1})
+        self.assertEqual(result["effect"], 1)
+        self.assertEqual(result["bootstrap_95_ci"], [1, 1])
+        self.assertEqual(result["permutation_p"], 0.5)
+
     def test_holm_accounts_for_planned_tests_without_pooling_modes(self):
         def group(mode, probabilities):
             return {"mode": mode, "comparisons": {index: {"mcnemar_exact_p_exploratory": p}
