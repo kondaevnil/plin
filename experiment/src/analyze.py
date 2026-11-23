@@ -2,9 +2,17 @@ import argparse
 import math
 import random
 from collections import Counter, defaultdict
+from operator import itemgetter
 from statistics import mean
 
 from experiment.src.common import read_jsonl, stable_hash, write_json
+
+
+PAIRED_METRICS = (
+    ("strict", "buggy", "strict_detected"),
+    ("ordinary", "buggy", "target_detected"),
+    ("fpr", "clean", "target_false_positive"),
+)
 
 
 def ratio(numerator, denominator):
@@ -71,7 +79,7 @@ def paired(rows, label, field):
             "missing_outcome_delta_bounds": [ratio(lower, len(tasks)), ratio(upper, len(tasks))]}
 
 
-def bootstrap_deltas(rows, iterations, seed):
+def bootstrap_deltas(rows, iterations, seed, group_key):
     families = defaultdict(lambda: defaultdict(lambda: defaultdict(list)))
     for row in rows:
         families[row["family"]][row["template_id"]][row["task_id"]].append(row)
@@ -88,9 +96,9 @@ def bootstrap_deltas(rows, iterations, seed):
                     sample.extend(dict(row, task_id=f"{row['family']}:{draw}:{task_draw}") for row in tasks[task])
         groups = defaultdict(list)
         for row in sample:
-            groups[(row["mode"], row["model_id"], row["repetition"])].append(row)
+            groups[group_key(row)].append(row)
         for key, group in groups.items():
-            for metric, label, field in (("strict", "buggy", "strict_detected"), ("ordinary", "buggy", "target_detected"), ("fpr", "clean", "target_false_positive")):
+            for metric, label, field in PAIRED_METRICS:
                 value = paired(group, label, field)["delta_far_minus_near"]
                 if value is not None:
                     effects[(*key, metric)].append(value)
@@ -101,7 +109,28 @@ def bootstrap_deltas(rows, iterations, seed):
     return intervals
 
 
-def analyze(rows, bootstrap=10000, seed=20261111):
+def holm_adjust(probabilities):
+    adjusted = [None] * len(probabilities)
+    tested = [(p, index) for index, p in enumerate(probabilities) if p is not None]
+    previous = 0.0
+    for rank, (p, index) in enumerate(sorted(tested)):
+        previous = max(previous, min(1.0, p * (len(probabilities) - rank)))
+        adjusted[index] = previous
+    return adjusted
+
+
+def adjust_paired_tests(groups):
+    by_mode = defaultdict(list)
+    for group in groups:
+        by_mode[group["mode"]].extend(group["comparisons"].values())
+    for comparisons in by_mode.values():
+        adjusted = holm_adjust([item["mcnemar_exact_p_exploratory"] for item in comparisons])
+        for item, probability in zip(comparisons, adjusted, strict=True):
+            item["holm_adjusted_p"] = probability
+            item["significant_at_0_05"] = None if probability is None else probability <= 0.05
+
+
+def analyze(rows, bootstrap=10000, seed=20261111, *, by_family=False):
     if bootstrap < 0:
         raise ValueError("Bootstrap count must be nonnegative")
     ids = [row["request_id"] for row in rows]
@@ -112,16 +141,18 @@ def analyze(rows, bootstrap=10000, seed=20261111):
     for row in rows:
         if row["condition"] not in {"near", "far"} or row["label"] not in {"buggy", "clean"} or row["mode"] not in {"mock", "live"}:
             raise ValueError("Unknown condition, label, or mode")
-    intervals = bootstrap_deltas([row for row in rows if not row.get("quartet_excluded")], bootstrap, seed)
+    fields = ("mode", "model_id", "repetition")
+    group_key = itemgetter(*fields, "family") if by_family else itemgetter(*fields)
+    intervals = bootstrap_deltas([row for row in rows if not row.get("quartet_excluded")], bootstrap, seed, group_key)
     groups = defaultdict(list)
     for row in rows:
-        groups[(row["mode"], row["model_id"], row["repetition"])].append(row)
+        groups[group_key(row)].append(row)
     results = []
     for key, group in sorted(groups.items()):
-        mode, model, repetition = key
+        mode, model, repetition, *family = key
         accepted = [row for row in group if not row.get("quartet_excluded")]
         comparisons = {}
-        for metric, label, field in (("strict", "buggy", "strict_detected"), ("ordinary", "buggy", "target_detected"), ("fpr", "clean", "target_false_positive")):
+        for metric, label, field in PAIRED_METRICS:
             comparisons[metric] = paired(accepted, label, field)
             comparisons[metric]["hierarchical_bootstrap_95_ci"] = intervals.get((*key, metric))
         latencies = [row["attempt_latency_seconds"] for row in group if row.get("attempt_count", 0)]
@@ -143,12 +174,16 @@ def analyze(rows, bootstrap=10000, seed=20261111):
                         "known_estimated_cost": sum(row["known_attempt_cost"] for row in group),
                         "unknown_cost_attempts": sum(row["unknown_cost_attempts"] for row in group),
                         "mean_request_transport_seconds": mean(latencies) if latencies else None})
+        if family:
+            results[-1]["family"] = family[0]
+    adjust_paired_tests(results)
     return {"schema_version": 1, "scored_hash": stable_hash(rows), "dataset_hash": rows[0].get("dataset_hash") if rows else None, "bootstrap_iterations": bootstrap, "seed": seed,
-            "status": "exploratory_pipeline_output", "groups": results,
+            "status": "exploratory_pipeline_output", "groups": results, "by_family": by_family,
+            "multiplicity": "Holm over all planned near/far endpoint comparisons within each run mode",
             "limitations": ["Mock output is a plumbing test and provides no evidence about model performance.",
                             "Exact McNemar is exploratory; template clustering violates its independent-pair assumption.",
                             "Percentile intervals resample templates within family, then tasks, preserving all models and conditions together; few templates can produce degenerate intervals.",
-                            "Main mixed-effects inference, model contrasts, Holm correction and pilot-informed power simulation are not implemented; main-study confirmation is blocked.",
+                            "Main mixed-effects inference, cross-model contrasts and pilot-informed power simulation remain unimplemented.",
                             "Issue recall/F1 require a complete issue-level oracle and remain unavailable; target-presence F1 is a sample classification metric.",
                             "Entirely unattempted requests require the expected-request manifest at scoring; observed rows alone cannot reveal absent tasks/models.",
                             "Report composition/validation/provenance and examples require review of dataset and inference artifacts alongside this outcome report."]}
@@ -160,8 +195,9 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--bootstrap", type=int, default=10000)
     parser.add_argument("--seed", type=int, default=20261111)
+    parser.add_argument("--by-family", action="store_true", help="Compute separate metrics and contrasts per model and bug family")
     args = parser.parse_args()
-    write_json(args.output, analyze(read_jsonl(args.scored), args.bootstrap, args.seed))
+    write_json(args.output, analyze(read_jsonl(args.scored), args.bootstrap, args.seed, by_family=args.by_family))
 
 
 if __name__ == "__main__":

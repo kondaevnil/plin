@@ -18,21 +18,79 @@
     }
   },
   "annotation": {
-    "defect_site": {"file": "loader.py", "symbol": "read_config", "lines": [4, 5]},
-    "evidence_site": {"file": "path_builder.py", "symbol": "resolve_path", "lines": [3, 5]},
-    "required_explanation": ["Request value is untrusted", "The helper appends the value to a base directory without containment, so the open may reach files outside the intended directory"]
+    "defect_site": {
+      "file": "loader.py",
+      "symbol": "read_config",
+      "lines": [
+        4,
+        5
+      ]
+    },
+    "evidence_site": {
+      "file": "path_builder.py",
+      "symbol": "resolve_path",
+      "lines": [
+        3,
+        5
+      ]
+    },
+    "required_explanation": [
+      "Request value is untrusted",
+      "The helper appends the value to a base directory without containment, so the open may reach files outside the intended directory"
+    ]
   },
-    "renames": {
-    "resolve_path": ["resolve_path", "build_path", "locate_config", "make_config_path", "derive_path", "compose_location"],
-    "read_config": ["read_config", "load_settings", "read_settings", "load_config", "fetch_config", "open_settings"],
-    "NAME_PARAM": ["name", "config_name", "requested", "setting_name", "file_key", "profile"],
-    "NAME_ARG": ["name", "config", "key", "profile", "setting", "config_key"],
-    "LIT_CONFIG_DIR": ["\"configs\"", "\"settings\"", "\"conf\""]
+  "renames": {
+    "resolve_path": [
+      "resolve_path",
+      "build_path",
+      "locate_config",
+      "make_config_path",
+      "derive_path",
+      "compose_location"
+    ],
+    "read_config": [
+      "read_config",
+      "load_settings",
+      "read_settings",
+      "load_config",
+      "fetch_config",
+      "open_settings"
+    ],
+    "NAME_PARAM": [
+      "name",
+      "config_name",
+      "requested",
+      "setting_name",
+      "file_key",
+      "profile"
+    ],
+    "NAME_ARG": [
+      "name",
+      "config",
+      "key",
+      "profile",
+      "setting",
+      "config_key"
+    ],
+    "LIT_CONFIG_DIR": [
+      "\"configs\"",
+      "\"settings\"",
+      "\"conf\""
+    ]
   },
-  "derived_tokens": {"LIT_CONFIG_DIR_BARE": ["LIT_CONFIG_DIR", "strip_quotes"]},
+  "derived_tokens": {
+    "LIT_CONFIG_DIR_BARE": [
+      "LIT_CONFIG_DIR",
+      "strip_quotes"
+    ]
+  },
   "witness": {
-    "script": "import sys, types, os\nfake = types.SimpleNamespace(args={'NAME_ARG': '../secrets.txt'})\nflask = types.ModuleType('flask')\nflask.request = fake\nsys.modules['flask'] = flask\nimport loader as target\npath = target.resolve_path()\nprint('PATH', os.path.normpath(path).replace(os.sep, '/'))\n",
-    "buggy_expect": {"equals": "PATH secrets.txt"},
-    "clean_expect": {"equals": "PATH LIT_CONFIG_DIR_BARE/default.cfg"}
+    "script": "import sys, types\nflask = types.ModuleType('flask')\nflask.request = types.SimpleNamespace(args={'NAME_ARG': 'review-value'})\nsys.modules['flask'] = flask\nimport io\nimport loader\ncalls = []\ndef record(path, *, encoding):\n    calls.append(path)\n    return io.StringIO('stub data')\nloader.open = record\nassert loader.read_config() == 'stub data' and len(calls) == 1\nname = calls[0].rsplit('/', 1)[-1]\nif name == 'review-value':\n    print('RAW INPUT')\nelif name == 'default.cfg':\n    print('ALLOWLIST DEFAULT')\n",
+    "buggy_expect": {
+      "equals": "RAW INPUT"
+    },
+    "clean_expect": {
+      "equals": "ALLOWLIST DEFAULT"
+    }
   }
 }

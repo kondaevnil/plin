@@ -48,6 +48,7 @@ def adjudicate(bugs, label, category, annotation, window):
     if label == "buggy":
         return {
             "reviewer": "mechanical_v1",
+            "reviewer_type": "mechanical",
             "target_detected": match is not None,
             "strict_detected": match is not None and cites_other_fragment(match, annotation),
             "target_false_positive": None,
@@ -58,6 +59,7 @@ def adjudicate(bugs, label, category, annotation, window):
         }
     return {
         "reviewer": "mechanical_v1",
+        "reviewer_type": "mechanical",
         "target_detected": None,
         "strict_detected": None,
         "target_false_positive": match is not None,

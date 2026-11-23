@@ -1,0 +1,10 @@
+{
+  "model_id": "gpt-6.1-sol",
+  "endpoint": "https://api.openai.com/v1/chat/completions",
+  "api_key_env": "OPENAI_API_KEY",
+  "input_usd_per_million": 2.0,
+  "cached_input_usd_per_million": 0.10,
+  "cache_write_usd_per_million": 2.50,
+  "output_usd_per_million": 10.0,
+  "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol"
+}

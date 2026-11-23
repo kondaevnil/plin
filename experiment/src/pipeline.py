@@ -15,7 +15,8 @@ def main():
     parser.add_argument("--models", type=Path, default=Path("experiment/configs/models.json"))
     parser.add_argument("--prompt", type=Path, default=Path("experiment/prompts/review_v1.txt"))
     parser.add_argument("--codeql-config", type=Path, default=Path("experiment/configs/codeql.json"))
-    parser.add_argument("--from", dest="from_module", choices=("generate", "serialize", "witness", "reference", "validate", "run", "mechanical_review", "score", "analyze", "report"),
+    parser.add_argument("--reviews", type=Path, help="Independent source-review records used by validation")
+    parser.add_argument("--from", dest="from_module", default="generate", choices=("generate", "serialize", "witness", "reference", "validate", "run", "mechanical_review", "score", "analyze", "report"),
                         help="Skip leading stages; assumes their artifacts already exist in the output directory")
     args = parser.parse_args()
     stage = read_json(args.config)["stage"]
@@ -49,7 +50,11 @@ def main():
         ("report", "--analysis", analysis, "--tasks", tasks, "--rendered", rendered,
          "--validation", validation, "--output", report),
     ]
-    for module, *arguments in commands[commands.index(next(c for c in commands if c[0] == args.from_module)):]:
+    if args.reviews:
+        validation_stage = next(i for i, command in enumerate(commands) if command[0] == "validate")
+        commands[validation_stage] += ("--reviews", args.reviews)
+    start = next(i for i, command in enumerate(commands) if command[0] == args.from_module)
+    for module, *arguments in commands[start:]:
         subprocess.run([sys.executable, "-m", f"experiment.src.{module}", *map(str, arguments)], check=True)
     sources = {str(path): stable_hash(path.read_text()) for path in sorted(Path("experiment").rglob("*.py"))}
     revision = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True)

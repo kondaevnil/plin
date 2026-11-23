@@ -8,12 +8,15 @@ def minify_json(text):
     for char in text:
         if in_string:
             output.append(char)
-            escape = char == "\\" and not escape
-            if char == '"' and not escape:
+            if escape:
+                escape = False
+            elif char == "\\":
+                escape = True
+            elif char == '"':
                 in_string = False
         elif char == '"':
             output.append(char)
             in_string = True
-        elif not char.isspace():
+        elif char not in " \t\r\n":
             output.append(char)
     return "".join(output)

@@ -19,9 +19,9 @@ The first tokenizer use downloads the `cl100k_base` vocabulary to the standard t
 
 ## Pilot stage
 
-`python -m experiment.src.pipeline --output-dir experiment/runs/<run> --config experiment/configs/pilot.json` builds the offline pilot: 60 tasks (5 analyzer-verified families x 12 instantiations), witness-tested quartets, distractors drawn from a 76-module bank that the full security-extended suite scans clean, mechanical acceptance and scoring, and mock inference. Acceptance gates and scoring endpoints are mechanical replacements recorded in [DEVIATIONS.md](DEVIATIONS.md); live inference still requires accepted validation bound to context hashes plus verified model configuration.
+The pilot config builds 72 candidate tasks across six families, including a file leak that depends on ownership transfer from a separate module. Run `generate`, `serialize`, `witness`, and `reference` before source review. For this replication run source_review with the separate OpenAI reviewer config. Pass the hash-bound reviews to `validate --reviews` along with witness and analyzer artifacts. The OpenAI replication requires an approved automated verdict for every task in its live plan. See the [dataset notes](docs/agents/dataset.md) for review fields.
 
-`experiment/configs/pilot.json` and `main.json` record planned allocations; generation rejects these stages until independently designed, analyzer-verified templates exist. JSON replaces the protocol's proposed YAML configuration format to avoid a configuration dependency.
+`experiment/configs/main.json` records a planned allocation. Main generation remains gated on additional independent lineages. JSON replaces the protocol's proposed YAML configuration format.
 
 ## Results
 
@@ -29,13 +29,13 @@ The first tokenizer use downloads the `cl100k_base` vocabulary to the standard t
 
 ## Scientific gates
 
-Candidate validation records rejection reasons instead of claiming dataset acceptance. Live inference requires accepted validation bound to the exact context hashes, reproduced pinned analyzer results, independent source review, and verified model configuration. See [dataset notes](docs/agents/dataset.md) for analyzer/review artifact formats and [inference notes](docs/agents/inference.md) for live preflight and resume behavior. API keys stay in environment variables.
+Candidate validation records rejection reasons instead of claiming dataset acceptance. Live inference requires accepted validation bound to the exact context hashes, reproduced pinned analyzer results, the configured independent or automated source-review policy, and verified model configuration. See [dataset notes](docs/agents/dataset.md) for analyzer/review artifact formats and [inference notes](docs/agents/inference.md) for live preflight and resume behavior. API keys stay in environment variables.
 
-`models.json` intentionally contains two unverified mock models, invalid placeholder endpoints, and no prices. Replace them with verified exact model IDs/settings/prices before a live run. No live model calls are part of setup or the offline pipeline.
+`models.json` contains mock placeholders. `models-openai.json` defines the separately verified live GPT-6 Sol and GPT-6 Luna configuration and a $100 cumulative ceiling. Start the calibration subset with repeated `run --task-id` arguments for one approved task per family, using the full rendered file, full validation file, and final output path. Rerun without the subset flags to continue the same plan after checking real usage and summing prior source-audit and access-check spend into prior_spend_usd. Keep the mock and live directories separate.
 
-Human reviewers determine ordinary finding detection, strict cross-fragment reasoning, citations, target false alarms, and unrelated findings. Fill the blinded queue, preserve reviewer identity, and resolve disagreements explicitly. Regenerate `score → analyze → report`; [evaluation notes](docs/agents/evaluation.md) describe commands and limitations. Unreviewed outcomes remain missing rather than incorrect. Main-study hierarchical modeling, power simulation, and preregistration remain gates before confirmatory inference.
+Use mechanical_review for this mechanical replication. Interpret ordinary recall as a location/category match and strict recall as a citation proxy. Human review is required for claims about correctness of explanations. Regenerate `score → analyze → report`; [evaluation notes](docs/agents/evaluation.md) describe commands and limitations. Unreviewed outcomes remain missing rather than incorrect. Main-study hierarchical modeling, power simulation, and preregistration remain gates before confirmatory inference.
 
-CodeQL is verified available and usable for this project (checked 2026-11-23): the free CLI explicitly permits academic research under the [GitHub CodeQL Terms](https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md); release our template corpus under an OSI license as well, never generate databases for CI/CD, and never redistribute the CLI binary. Verified reproduction and template constraints are recorded in [dataset notes](docs/agents/dataset.md); note `py/file-not-closed` currently rejects the cross-helper smoke layout, leaving the resource families pending redesign. Do not substitute a local suspicious-call checker for cross-fragment SQL/resource coverage.
+The [GitHub CodeQL Terms](https://github.com/github/codeql-cli-binaries/blob/main/LICENSE.md) permit this academic use on the MIT-licensed corpus. Generate databases locally and do not redistribute the CLI. Use matching pinned CLI and query-pack versions with a machine-local `--codeql-config`. The [dataset notes](docs/agents/dataset.md) record verified layouts and analyzer limits.
 
 Pinned Pylint reproduction for the call-argument candidate:
 

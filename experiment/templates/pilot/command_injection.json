@@ -18,20 +18,73 @@
     }
   },
   "annotation": {
-    "defect_site": {"file": "runner.py", "symbol": "run_check", "lines": [6, 7]},
-    "evidence_site": {"file": "command_builder.py", "symbol": "build_command", "lines": [3, 5]},
-    "required_explanation": ["Request value is untrusted", "The helper concatenates the value into a command string executed through a shell"]
+    "defect_site": {
+      "file": "runner.py",
+      "symbol": "run_check",
+      "lines": [
+        6,
+        7
+      ]
+    },
+    "evidence_site": {
+      "file": "command_builder.py",
+      "symbol": "build_command",
+      "lines": [
+        3,
+        5
+      ]
+    },
+    "required_explanation": [
+      "Request value is untrusted",
+      "The helper concatenates the value into a command string executed through a shell"
+    ]
   },
   "renames": {
-    "build_command": ["build_command", "compose_command", "make_invocation", "prepare_command", "assemble_command", "form_command"],
-    "run_check": ["run_check", "run_probe", "run_ping", "execute_check", "perform_check", "start_probe"],
-    "NAME_TARGET": ["host", "target", "address", "node", "endpoint_host", "server_name"],
-    "NAME_ARG": ["host", "target", "address", "node", "name", "dest"],
-    "LIT_DEFAULT": ["\"localhost\"", "\"127.0.0.1\"", "\"example.test\""]
+    "build_command": [
+      "build_command",
+      "compose_command",
+      "make_invocation",
+      "prepare_command",
+      "assemble_command",
+      "form_command"
+    ],
+    "run_check": [
+      "run_check",
+      "run_probe",
+      "run_ping",
+      "execute_check",
+      "perform_check",
+      "start_probe"
+    ],
+    "NAME_TARGET": [
+      "host",
+      "target",
+      "address",
+      "node",
+      "endpoint_host",
+      "server_name"
+    ],
+    "NAME_ARG": [
+      "host",
+      "target",
+      "address",
+      "node",
+      "name",
+      "dest"
+    ],
+    "LIT_DEFAULT": [
+      "\"localhost\"",
+      "\"127.0.0.1\"",
+      "\"example.test\""
+    ]
   },
   "witness": {
-    "script": "import sys, types\ncaptured = {}\nfake_sub = types.ModuleType('subprocess')\ndef _call(command, shell=False):\n    captured['command'] = command\n    return 0\nfake_sub.call = _call\nsys.modules['subprocess'] = fake_sub\nfake = types.SimpleNamespace(args={'NAME_ARG': '; rm -rf /tmp/target'})\nflask = types.ModuleType('flask')\nflask.request = fake\nsys.modules['flask'] = flask\nimport runner as target\ntarget.run_check()\nprint('CMD', captured['command'])\n",
-    "buggy_expect": {"contains": "; rm -rf /tmp/target"},
-    "clean_expect": {"equals": "CMD ping -c 1 localhost"}
+    "script": "import sys, types\nflask = types.ModuleType('flask')\nflask.request = types.SimpleNamespace(args={'NAME_ARG': 'review-value'})\nsys.modules['flask'] = flask\nimport subprocess\nimport runner\ncalls = []\ndef record(command, *, shell):\n    calls.append((command, shell))\n    return 0\nsubprocess.call = record\nassert runner.run_check() == 0 and len(calls) == 1 and calls[0][1]\nlast = calls[0][0].split()[-1]\nif last == 'review-value':\n    print('RAW INPUT')\nelif last == 'localhost':\n    print('ALLOWLIST DEFAULT')\n",
+    "buggy_expect": {
+      "equals": "RAW INPUT"
+    },
+    "clean_expect": {
+      "equals": "ALLOWLIST DEFAULT"
+    }
   }
 }

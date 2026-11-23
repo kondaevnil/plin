@@ -1,4 +1,5 @@
 import copy
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -6,7 +7,10 @@ import unittest
 from experiment.src.common import stable_hash, write_json
 from experiment.src.generate import generate_tasks
 from experiment.src.serialize import layout_valid, serialize_tasks
-from experiment.src.validate import analyzer_verified, validate_tasks
+from experiment.src.validate import analyzer_verified, approved_automated_review, approved_review, validate_tasks
+from experiment.templates.distractors.column_align import align_columns
+from experiment.templates.distractors.json_minify import minify_json
+from experiment.templates.distractors.percent_format import histogram
 
 
 class DatasetTests(unittest.TestCase):
@@ -48,13 +52,45 @@ class DatasetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "smoke and pilot"):
             generate_tasks({"stage": "main", "task_count": 400})
 
+    def test_independent_review_binds_both_source_hashes(self):
+        task = self.tasks[0]
+        hashes = {label: stable_hash(sources) for label, sources in task["sources"].items()}
+        review = {"task_id": task["task_id"], "source_hashes": hashes, "decision": "approved",
+                  "reviewer": "Independent reviewer", "author": "Source author", "evidence_necessary": True,
+                  "clean_scoped_review": True, "justification": "Reviewed the defect and repaired source."}
+        self.assertEqual(approved_review(task["task_id"], hashes, [review]), review)
+        for changes in ({"author": " independent REVIEWER "}, {"source_hashes": {**hashes, "clean": "stale"}},
+                        {"justification": " "}, {"evidence_necessary": False}):
+            with self.subTest(changes=changes):
+                self.assertIsNone(approved_review(task["task_id"], hashes, [{**review, **changes}]))
+        self.assertIsNone(approved_review(task["task_id"], hashes, [review, review]))
+
+    def test_automated_gate_requires_typed_verdict_and_matching_sources(self):
+        hashes = {"buggy": "buggy-hash", "clean": "clean-hash"}
+        review = {"task_id": "t", "source_hashes": hashes, "decision": "approved",
+                  "reviewer_type": "automated", "reviewer_model": "judge",
+                  "provider_request_id": "request", "rationale": "Both source trees were checked.",
+                  "intended_bug_present": True, "evidence_necessary": True,
+                  "clean_scoped": True, "no_unintended_bug": True}
+        self.assertEqual(approved_automated_review("t", hashes, [review], "judge"), review)
+        for changes in ({"reviewer_type": "human"}, {"clean_scoped": False}, {"provider_request_id": ""},
+                        {"source_hashes": {"buggy": "buggy-hash", "clean": "stale"}}):
+            self.assertIsNone(approved_automated_review("t", hashes, [{**review, **changes}], "judge"))
+        self.assertIsNone(approved_automated_review("t", hashes, [review], "model-under-test"))
+
+    def test_repaired_distractors_handle_ordinary_edge_cases(self):
+        self.assertEqual(histogram([5, 5, 5], 2), [3, 0])
+        self.assertEqual(align_columns([[1], ["five", 2]]), ["1   ", "five  2"])
+        value = {"message": 'An escaped " quote and spaces', "slash": "\\"}
+        self.assertEqual(json.loads(minify_json(json.dumps(value, indent=2))), value)
+
     def test_pilot_quartets_instantiate_with_witnesses(self):
         from experiment.src.witness import run_witness
         config = {"stage": "pilot", "tasks_per_family": 1, "seed": 42, "target_tokens": 1200}
         tasks = generate_tasks(config)
-        self.assertEqual(len(tasks), 5)
+        self.assertEqual(len(tasks), 6)
         families = {task["family"] for task in tasks}
-        self.assertEqual(len(families), 5)
+        self.assertEqual(len(families), 6)
         for task in tasks:
             self.assertTrue(task["task_id"].endswith("_p01"))
             buggy, clean = task["sources"]["buggy"], task["sources"]["clean"]

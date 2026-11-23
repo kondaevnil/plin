@@ -89,7 +89,8 @@ def send_request(model, payload, timeout):
         envelope = json.loads(text)
         choice = envelope["choices"][0]
         return {"raw_response": choice["message"]["content"], "finish_reason": choice.get("finish_reason"),
-                "usage": envelope.get("usage", {}), "provider_request_id": request_id or envelope.get("id")}
+                "usage": envelope.get("usage", {}), "provider_request_id": request_id or envelope.get("id"),
+                "resolved_model_id": envelope.get("model")}
     except (json.JSONDecodeError, KeyError, IndexError, TypeError):
         return {"raw_response": text, "finish_reason": None, "usage": {}, "provider_request_id": request_id,
                 "envelope_error": True}
@@ -116,11 +117,34 @@ def prepare_jobs(rendered, validation, config, prompt, mode):
         if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
             raise ValueError(key + " must be positive and finite")
     if mode == "live":
+        prior_spend = config.get("prior_spend_usd", 0)
+        if type(prior_spend) not in (int, float) or not math.isfinite(prior_spend) or prior_spend < 0:
+            raise ValueError("prior_spend_usd must be nonnegative and finite")
+        independent_review = config.get("require_independent_source_review", False)
+        if type(independent_review) is not bool:
+            raise ValueError("require_independent_source_review must be boolean")
+        review_model = config.get("automated_source_review_model")
+        if review_model is not None and (
+            not isinstance(review_model, str) or not review_model.strip()
+            or review_model in {model["model_id"] for model in models}
+            or independent_review
+        ):
+            raise ValueError("Automated review requires a separate reviewer model and a single review policy")
         accepted = {row["task_id"]: row for row in validation}
         for row in rendered:
             check = accepted.get(row["task_id"], {})
             if check.get("accepted") is not True or check.get("rendered_hashes", {}).get(row["variant_id"]) != row["context_hash"]:
                 raise ValueError("Live inference requires accepted validation bound to every rendered context")
+            if independent_review and (
+                check.get("checks", {}).get("independent_review") is not True or not check.get("review_record_hash")
+            ):
+                raise ValueError("Live inference requires a hash-bound independent source review for every task")
+            if review_model and (
+                check.get("reviewer_type") != "automated" or check.get("reviewer_model") != review_model
+                or check.get("checks", {}).get("automated_source_review") is not True
+                or not check.get("review_record_hash")
+            ):
+                raise ValueError("Live inference requires a hash-bound automated source review for every task")
     dataset_hash = stable_hash(rendered)
     prompt_hash = stable_hash(prompt)
     run_hash = stable_hash({"dataset": dataset_hash, "prompt": prompt_hash, "config": config, "mode": mode})
@@ -143,7 +167,9 @@ def prepare_jobs(rendered, validation, config, prompt, mode):
                 raise ValueError("Live endpoint must be HTTPS without credentials or query parameters")
             if model.get("verified") is not True or not model.get("verified_at"):
                 raise ValueError("Verify access, exact model, settings and prices before live inference")
-            for key in ("input_usd_per_million", "output_usd_per_million"):
+            price_fields = {"input_usd_per_million", "output_usd_per_million"}
+            price_fields.update(key for key in ("cached_input_usd_per_million", "cache_write_usd_per_million") if key in model)
+            for key in price_fields:
                 value = model.get(key)
                 if type(value) not in (int, float) or not math.isfinite(value) or value <= 0:
                     raise ValueError("Live token prices must be positive and finite")
@@ -160,7 +186,12 @@ def prepare_jobs(rendered, validation, config, prompt, mode):
             native_tokens = len(encoding.encode(prompt)) + len(encoding.encode(row["context"])) if encoding else None
             # Provider message framing differs; reserve a conservative allowance rather than call this exact usage.
             input_bound = native_tokens + 256 if native_tokens is not None else None
-            reserved = (input_bound * model["input_usd_per_million"] + output_tokens * model["output_usd_per_million"]) / 1_000_000 if mode == "live" else 0
+            reserved = 0
+            if mode == "live":
+                input_price = max(model["input_usd_per_million"],
+                                  model.get("cached_input_usd_per_million", 0),
+                                  model.get("cache_write_usd_per_million", 0))
+                reserved = (input_bound * input_price + output_tokens * model["output_usd_per_million"]) / 1_000_000
             for repetition in range(config["repetitions"]):
                 request_id = stable_hash([run_hash, row["variant_id"], model["model_id"], repetition])
                 jobs.append({"request_id": request_id, "row": row, "model": model, "payload": payload,
@@ -170,7 +201,28 @@ def prepare_jobs(rendered, validation, config, prompt, mode):
     return jobs
 
 
-def run_experiment(rendered_path, validation_path, models_path, prompt_path, output_path, mode="mock"):
+def usage_cost(usage, model):
+    if not isinstance(usage, dict) or not all(
+        type(usage.get(key)) is int and usage[key] >= 0 for key in ("prompt_tokens", "completion_tokens")
+    ):
+        return None
+    details = usage.get("prompt_tokens_details")
+    if not isinstance(details, dict):
+        details = {}
+    prompt_tokens = usage["prompt_tokens"]
+    cached = details.get("cached_tokens", 0) if "cached_input_usd_per_million" in model else 0
+    written = details.get("cache_write_tokens", 0) if "cache_write_usd_per_million" in model else 0
+    if any(type(value) is not int or value < 0 for value in (cached, written)) or cached + written > prompt_tokens:
+        return None
+    return (
+        (prompt_tokens - cached - written) * model["input_usd_per_million"]
+        + cached * model.get("cached_input_usd_per_million", 0)
+        + written * model.get("cache_write_usd_per_million", 0)
+        + usage["completion_tokens"] * model["output_usd_per_million"]
+    ) / 1_000_000
+
+
+def run_experiment(rendered_path, validation_path, models_path, prompt_path, output_path, mode="mock", *, task_ids=None):
     if mode not in {"mock", "live"}:
         raise ValueError("mode must be mock or live")
     rendered = read_jsonl(rendered_path)
@@ -178,6 +230,8 @@ def run_experiment(rendered_path, validation_path, models_path, prompt_path, out
     config = read_json(models_path)
     prompt = Path(prompt_path).read_text(encoding="utf-8")
     jobs = prepare_jobs(rendered, validation, config, prompt, mode)
+    if task_ids is not None and (not task_ids or set(task_ids) - {row["task_id"] for row in rendered}):
+        raise ValueError("Pilot task IDs must be present in the full run plan")
     target = Path(output_path)
     previous = read_jsonl(target) if target.exists() else []
     journal_path = target.with_name(target.name + ".intents.jsonl")
@@ -195,10 +249,18 @@ def run_experiment(rendered_path, validation_path, models_path, prompt_path, out
             complete.add(row["request_id"])
     pending = [job for job in jobs if job["request_id"] not in complete]
     max_attempts = config["max_retries"] + 1
-    prior_reserved = sum(row.get("reserved_cost_usd", 0) for row in previous)
+    prior_spend = config.get("prior_spend_usd", 0) if mode == "live" else 0
+    prior_reserved = prior_spend + sum(max(row.get("reserved_cost_usd", 0), row.get("cost_estimate") or 0)
+                                       for row in previous)
     future_reserved = sum(job["reserved_cost"] * max(0, max_attempts - attempts.get(job["request_id"], 0)) for job in pending)
     if prior_reserved + future_reserved > config["max_cost_usd"]:
         raise ValueError("Preflight worst-case cost including retries exceeds max_cost_usd")
+    if mode == "live":
+        print(f"Combined reserve including retries: ${prior_reserved + future_reserved:.4f} "
+              f"of ${config['max_cost_usd']:.2f}", flush=True)
+    if task_ids is not None:
+        selected = set(task_ids)
+        pending = [job for job in pending if job["row"]["task_id"] in selected]
     target.parent.mkdir(parents=True, exist_ok=True)
     expected = []
     for job in jobs:
@@ -221,11 +283,14 @@ def run_experiment(rendered_path, validation_path, models_path, prompt_path, out
         finally:
             os.close(descriptor)
     lock = threading.Lock()
+    dispatch_halted = threading.Event()
     next_start = [0.0]
 
     def execute(job):
         row, model = job["row"], job["model"]
         for attempt in range(attempts.get(job["request_id"], 0) + 1, max_attempts + 1):
+            if dispatch_halted.is_set():
+                return
             if mode == "live":
                 with lock:
                     delay = max(0, next_start[0] - time.monotonic())
@@ -235,6 +300,8 @@ def run_experiment(rendered_path, validation_path, models_path, prompt_path, out
             started = time.monotonic()
             timestamp = datetime.now(timezone.utc).isoformat()
             with lock:
+                if dispatch_halted.is_set():
+                    return
                 append_durable(journal_path, {"request_id": job["request_id"], "attempt": attempt,
                                             "run_hash": job["run_hash"], "reserved_cost_usd": job["reserved_cost"],
                                             "payload_hash": stable_hash(job["payload"]), "timestamp": timestamp})
@@ -246,11 +313,7 @@ def run_experiment(rendered_path, validation_path, models_path, prompt_path, out
             failed = "error" in result
             retry = failed and result.get("retryable", False) and attempt < max_attempts
             usage = result.get("usage", {})
-            actual_cost = None
-            if mode == "mock":
-                actual_cost = 0
-            elif isinstance(usage, dict) and all(type(usage.get(key)) is int and usage[key] >= 0 for key in ("prompt_tokens", "completion_tokens")):
-                actual_cost = (usage["prompt_tokens"] * model["input_usd_per_million"] + usage["completion_tokens"] * model["output_usd_per_million"]) / 1_000_000
+            actual_cost = 0 if mode == "mock" else usage_cost(usage, model)
             record = {key: row[key] for key in ("task_id", "variant_id", "condition", "label", "template_id", "family", "category", "context_hash")}
             record.update({"request_id": job["request_id"], "attempt": attempt, "model_id": model["model_id"],
                            "repetition": job["repetition"], "payload_hash": stable_hash(job["payload"]),
@@ -258,6 +321,7 @@ def run_experiment(rendered_path, validation_path, models_path, prompt_path, out
                            "settings": model["settings"], "endpoint": model.get("endpoint"), "timestamp": timestamp,
                            "latency_seconds": time.monotonic() - started, "usage": usage, "raw_response": raw,
                            "finish_reason": result.get("finish_reason"), "provider_request_id": result.get("provider_request_id"),
+                           "resolved_model_id": result.get("resolved_model_id"),
                            "transport_status": "error" if failed else "ok", "parse_status": "not_attempted" if failed else (
                                "ok" if not result.get("envelope_error") and parse_response(raw) is not None else "invalid"),
                            "error": result.get("error"), "cost_estimate": actual_cost,
@@ -266,6 +330,9 @@ def run_experiment(rendered_path, validation_path, models_path, prompt_path, out
                            "terminal": not retry, "mode": mode})
             with lock:
                 append_durable(target, record)
+                if actual_cost is not None and actual_cost > job["reserved_cost"]:
+                    dispatch_halted.set()
+                    raise ValueError("Observed usage exceeded the per-attempt reservation. Reconcile costs before resuming.")
             if not retry:
                 return
             time.sleep(config["retry_backoff_seconds"] * 2 ** (attempt - 1))
@@ -283,8 +350,11 @@ def main():
     parser.add_argument("--prompt", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--mode", choices=("mock", "live"), default="mock")
+    parser.add_argument("--task-id", action="append",
+                        help="Run only this task's requests while retaining the full plan and budget. May repeat.")
     args = parser.parse_args()
-    rows = run_experiment(args.rendered, args.validation, args.models, args.prompt, args.output, args.mode)
+    rows = run_experiment(args.rendered, args.validation, args.models, args.prompt, args.output, args.mode,
+                          task_ids=args.task_id)
     print(json.dumps({"attempts": len(rows), "logical_requests": len({row["request_id"] for row in rows}), "mode": args.mode}))
 
 
