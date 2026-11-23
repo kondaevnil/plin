@@ -57,8 +57,10 @@ class InferenceTests(unittest.TestCase):
         bug = {"file": "a.py", "symbol": "f", "lines": [1, 2], "category": "security",
                "explanation": "Untrusted input reaches SQL", "evidence": [{"file": "b.py", "symbol": "g", "lines": [3, 4]}]}
         self.assertIsNotNone(parse_response(json.dumps({"bugs": [bug]})))
-        for change in ({"category": []}, {"lines": [True, 2]}, {"lines": [5, 2]}, {"explanation": ""}, {"evidence": [None]}):
+        for change in ({"category": []}, {"lines": [True, 2]}, {"lines": [0, 2]}, {"explanation": ""}, {"evidence": [None]}):
             self.assertIsNone(parse_response(json.dumps({"bugs": [{**bug, **change}]})))
+        spanned = parse_response(json.dumps({"bugs": [{**bug, "lines": [4, 5, 6]}]}))
+        self.assertEqual(spanned["bugs"][0]["lines"], [4, 6], "multi-element spans normalize to [start, end]")
 
     def test_thinking_setting_is_validated(self):
         self.config["models"][0]["settings"]["thinking"] = {"type": "low"}

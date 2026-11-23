@@ -23,10 +23,10 @@ def site_matches(bug, site, window):
     return start <= high + window and end >= low - window
 
 
-def target_match(bugs, annotation, window):
+def target_match(bugs, category, annotation, window):
     sites = [annotation["defect_site"], annotation["evidence_site"]]
     for bug in bugs:
-        if bug["category"] != annotation_category(annotation):
+        if bug["category"] != category:
             continue
         for site in sites:
             if site_matches(bug, site, window):
@@ -43,12 +43,9 @@ def cites_other_fragment(bug, annotation):
     return any(site.get("file") in other_files for site in bug.get("evidence", []))
 
 
-def adjudicate(row, annotation, window):
-    bugs = parse_response(row.get("raw_response", "")) or {"bugs": []}
-    if isinstance(bugs, dict):
-        bugs = bugs["bugs"]
-    match = target_match(bugs, annotation, window)
-    if row["label"] == "buggy":
+def adjudicate(bugs, label, category, annotation, window):
+    match = target_match(bugs, category, annotation, window)
+    if label == "buggy":
         return {
             "reviewer": "mechanical_v1",
             "reviewer_type": "mechanical",
@@ -74,15 +71,19 @@ def adjudicate(row, annotation, window):
 
 
 def mechanical_adjudications(requests, tasks, window=3):
-    annotations = {task["task_id"]: task["annotation"] for task in tasks}
+    annotations = {task["task_id"]: (task["category"], task["annotation"]) for task in tasks}
     records = []
     for row in requests:
-        if row.get("transport_status") != "ok" or row.get("parse_status") != "ok":
-            continue
         annotation = annotations.get(row["task_id"])
         if annotation is None:
             raise ValueError(f"Request references unknown task {row['task_id']}")
-        record = adjudicate(row, annotation, window)
+        if row.get("transport_status") != "ok":
+            continue
+        bugs = parse_response(row.get("raw_response", ""))
+        if bugs is None:
+            continue  # parse_status in the requests file was recorded by the run-time parser; this reviewer re-parses
+        category, annotation = annotation
+        record = adjudicate(bugs["bugs"], row["label"], category, annotation, window)
         record["request_id"] = row["request_id"]
         records.append(record)
     return records

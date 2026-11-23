@@ -1,4 +1,4 @@
-import json
+﻿import json
 import unittest
 
 from experiment.src.mechanical_review import mechanical_adjudications
@@ -29,7 +29,7 @@ class MechanicalReviewTests(unittest.TestCase):
         vague = bug("database.py", [8])
         records = mechanical_adjudications(
             [request("r1", "buggy", [cited]), request("r2", "buggy", [vague])],
-            [{"task_id": "sql_p01", "annotation": ANNOTATION}])
+            [{"task_id": "sql_p01", "category": "security", "annotation": ANNOTATION}])
         self.assertTrue(records[0]["target_detected"])
         self.assertTrue(records[0]["strict_detected"])
         self.assertEqual(records[0]["false_findings"], 0)
@@ -42,7 +42,7 @@ class MechanicalReviewTests(unittest.TestCase):
             [request("r3", "buggy", [elsewhere]),
              request("r4", "clean", [bug("database.py", [8])]),
              request("r5", "clean", [])],
-            [{"task_id": "sql_p01", "annotation": ANNOTATION}])
+            [{"task_id": "sql_p01", "category": "security", "annotation": ANNOTATION}])
         self.assertFalse(records[0]["target_detected"])
         self.assertEqual(records[0]["false_findings"], 1)
         self.assertTrue(records[1]["target_false_positive"])
@@ -54,7 +54,7 @@ class MechanicalReviewTests(unittest.TestCase):
         row = request("r6", "buggy", [])
         row["raw_response"] = "not json at all"
         row["parse_status"] = "invalid"
-        records = mechanical_adjudications([row], [{"task_id": "sql_p01", "annotation": ANNOTATION}])
+        records = mechanical_adjudications([row], [{"task_id": "sql_p01", "category": "security", "annotation": ANNOTATION}])
         self.assertEqual(records, [])
 
 

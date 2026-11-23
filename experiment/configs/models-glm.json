@@ -1,6 +1,6 @@
 ﻿{
   "seed": 42,
-  "concurrency": 2,
+  "concurrency": 4,
   "requests_per_minute": 60,
   "max_retries": 2,
   "retry_backoff_seconds": 1,
