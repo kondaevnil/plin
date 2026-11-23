@@ -1,0 +1,49 @@
+{
+  "seed": 42,
+  "concurrency": 4,
+  "requests_per_minute": 60,
+  "max_retries": 2,
+  "retry_backoff_seconds": 1,
+  "timeout_seconds": 120,
+  "max_cost_usd": 5,
+  "repetitions": 1,
+  "models": [
+    {
+      "model_id": "glm-4.5-flash",
+      "endpoint": "https://api.z.ai/api/paas/v4/chat/completions",
+      "api_key_env": "ZAI_API_KEY",
+      "verified": true,
+      "verified_at": "2026-11-24",
+      "input_usd_per_million": 0.001,
+      "output_usd_per_million": 0.001,
+      "pricing_note": "z.ai lists this model free; nominal positive price kept only for the >0 preflight check; thinking disabled verified 2026-11-24",
+      "settings": {
+        "max_tokens": 4096,
+        "temperature": 0,
+        "thinking": {"type": "disabled"}
+      },
+      "tokenizer": {
+        "encoding": "cl100k_base",
+        "revision": "tiktoken==0.12.0"
+      }
+    },
+    {
+      "model_id": "glm-4-32b-0414-128k",
+      "endpoint": "https://api.z.ai/api/paas/v4/chat/completions",
+      "api_key_env": "ZAI_API_KEY",
+      "verified": true,
+      "verified_at": "2026-11-24",
+      "input_usd_per_million": 0.1,
+      "output_usd_per_million": 0.1,
+      "pricing_note": "z.ai list price Nov 2026: $0.10 in / $0.10 out per 1M; user-attested 2026-11-24 (delegated edit at owner request); pre-thinking generation, no thinking field sent",
+      "settings": {
+        "max_tokens": 4096,
+        "temperature": 0
+      },
+      "tokenizer": {
+        "encoding": "cl100k_base",
+        "revision": "tiktoken==0.12.0"
+      }
+    }
+  ]
+}
