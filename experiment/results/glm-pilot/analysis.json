@@ -1,0 +1,311 @@
+{
+  "bootstrap_iterations": 10000,
+  "dataset_hash": "1ac1bc6de9b26583ee862031077e88d5bc8ea04c3325f117e17780de2398e158",
+  "groups": [
+    {
+      "comparisons": {
+        "fpr": {
+          "both_correct": 26,
+          "complete_pairs": 38,
+          "delta_far_minus_near": -0.02631578947368421,
+          "excluded_pairs": 22,
+          "expected_pairs": 60,
+          "far_only": 0,
+          "hierarchical_bootstrap_95_ci": [
+            -0.08108108108108109,
+            0.0
+          ],
+          "mcnemar_exact_p_exploratory": 1.0,
+          "missing_outcome_delta_bounds": [
+            -0.26666666666666666,
+            0.26666666666666666
+          ],
+          "near_only": 1,
+          "neither": 11
+        },
+        "ordinary": {
+          "both_correct": 27,
+          "complete_pairs": 27,
+          "delta_far_minus_near": 0.0,
+          "excluded_pairs": 33,
+          "expected_pairs": 60,
+          "far_only": 0,
+          "hierarchical_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_p_exploratory": 1.0,
+          "missing_outcome_delta_bounds": [
+            -0.38333333333333336,
+            0.4
+          ],
+          "near_only": 0,
+          "neither": 0
+        },
+        "strict": {
+          "both_correct": 25,
+          "complete_pairs": 27,
+          "delta_far_minus_near": -0.07407407407407407,
+          "excluded_pairs": 33,
+          "expected_pairs": 60,
+          "far_only": 0,
+          "hierarchical_bootstrap_95_ci": [
+            -0.17857142857142858,
+            0.0
+          ],
+          "mcnemar_exact_p_exploratory": 0.5,
+          "missing_outcome_delta_bounds": [
+            -0.43333333333333335,
+            0.35
+          ],
+          "near_only": 2,
+          "neither": 0
+        }
+      },
+      "conditions": {
+        "far": {
+          "buggy_expected": 60,
+          "clean_expected": 60,
+          "clean_n": 48,
+          "evidence_citation_rate": 0.5357142857142857,
+          "issue_f1": null,
+          "issue_precision": 0.042007001166861145,
+          "issue_recall": null,
+          "issue_rows": 84,
+          "ordinary_n": 36,
+          "ordinary_recall": 1.0,
+          "requests": 120,
+          "strict_n": 36,
+          "strict_recall": 0.8611111111111112,
+          "strict_review_n": 84,
+          "strict_review_success": 0.03571428571428571,
+          "target_confusion": {
+            "fn": 0,
+            "fp": 31,
+            "tn": 17,
+            "tp": 36
+          },
+          "target_fpr": 0.6458333333333334,
+          "target_presence_accuracy": 0.6309523809523809,
+          "target_presence_balanced_accuracy": 0.6770833333333334,
+          "target_presence_f1": 0.6990291262135923,
+          "target_presence_precision": 0.5373134328358209,
+          "target_presence_recall": 1.0
+        },
+        "near": {
+          "buggy_expected": 60,
+          "clean_expected": 60,
+          "clean_n": 40,
+          "evidence_citation_rate": 0.7402597402597403,
+          "issue_f1": null,
+          "issue_precision": 0.04225352112676056,
+          "issue_recall": null,
+          "issue_rows": 77,
+          "ordinary_n": 37,
+          "ordinary_recall": 0.972972972972973,
+          "requests": 120,
+          "strict_n": 37,
+          "strict_recall": 0.918918918918919,
+          "strict_review_n": 77,
+          "strict_review_success": 0.025974025974025976,
+          "target_confusion": {
+            "fn": 1,
+            "fp": 27,
+            "tn": 13,
+            "tp": 36
+          },
+          "target_fpr": 0.675,
+          "target_presence_accuracy": 0.6363636363636364,
+          "target_presence_balanced_accuracy": 0.6489864864864865,
+          "target_presence_f1": 0.72,
+          "target_presence_precision": 0.5714285714285714,
+          "target_presence_recall": 0.972972972972973
+        }
+      },
+      "double_reviewed": 0,
+      "estimated_cost": 0.8876394000000001,
+      "excluded_tasks": 0,
+      "exclusion_reasons": [],
+      "families": {
+        "command_injection": 48,
+        "incompatible_override": 48,
+        "path_injection": 48,
+        "sql_injection": 48,
+        "wrong_call_arguments": 48
+      },
+      "invalid_output_rate": 0.32916666666666666,
+      "invalid_outputs": 79,
+      "known_estimated_cost": 0.8876394000000001,
+      "mean_request_transport_seconds": 41.0679102370835,
+      "missing_requests": 0,
+      "mode": "live",
+      "model_id": "glm-4.5-air",
+      "pending_reviews": 79,
+      "repetition": 0,
+      "review_agreement": null,
+      "tasks": 60,
+      "templates": 5,
+      "transport_failures": 0,
+      "unknown_cost_attempts": 0
+    },
+    {
+      "comparisons": {
+        "fpr": {
+          "both_correct": 6,
+          "complete_pairs": 28,
+          "delta_far_minus_near": 0.0,
+          "excluded_pairs": 32,
+          "expected_pairs": 60,
+          "far_only": 0,
+          "hierarchical_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_p_exploratory": 1.0,
+          "missing_outcome_delta_bounds": [
+            -0.43333333333333335,
+            0.36666666666666664
+          ],
+          "near_only": 0,
+          "neither": 22
+        },
+        "ordinary": {
+          "both_correct": 32,
+          "complete_pairs": 32,
+          "delta_far_minus_near": 0.0,
+          "excluded_pairs": 28,
+          "expected_pairs": 60,
+          "far_only": 0,
+          "hierarchical_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_p_exploratory": 1.0,
+          "missing_outcome_delta_bounds": [
+            -0.31666666666666665,
+            0.26666666666666666
+          ],
+          "near_only": 0,
+          "neither": 0
+        },
+        "strict": {
+          "both_correct": 32,
+          "complete_pairs": 32,
+          "delta_far_minus_near": 0.0,
+          "excluded_pairs": 28,
+          "expected_pairs": 60,
+          "far_only": 0,
+          "hierarchical_bootstrap_95_ci": [
+            0.0,
+            0.0
+          ],
+          "mcnemar_exact_p_exploratory": 1.0,
+          "missing_outcome_delta_bounds": [
+            -0.31666666666666665,
+            0.26666666666666666
+          ],
+          "near_only": 0,
+          "neither": 0
+        }
+      },
+      "conditions": {
+        "far": {
+          "buggy_expected": 60,
+          "clean_expected": 60,
+          "clean_n": 38,
+          "evidence_citation_rate": 0.6075949367088608,
+          "issue_f1": null,
+          "issue_precision": 0.2303370786516854,
+          "issue_recall": null,
+          "issue_rows": 79,
+          "ordinary_n": 41,
+          "ordinary_recall": 1.0,
+          "requests": 120,
+          "strict_n": 41,
+          "strict_recall": 1.0,
+          "strict_review_n": 79,
+          "strict_review_success": 0.24050632911392406,
+          "target_confusion": {
+            "fn": 0,
+            "fp": 7,
+            "tn": 31,
+            "tp": 41
+          },
+          "target_fpr": 0.18421052631578946,
+          "target_presence_accuracy": 0.9113924050632911,
+          "target_presence_balanced_accuracy": 0.9078947368421053,
+          "target_presence_f1": 0.9213483146067416,
+          "target_presence_precision": 0.8541666666666666,
+          "target_presence_recall": 1.0
+        },
+        "near": {
+          "buggy_expected": 60,
+          "clean_expected": 60,
+          "clean_n": 34,
+          "evidence_citation_rate": 0.6538461538461539,
+          "issue_f1": null,
+          "issue_precision": 0.26506024096385544,
+          "issue_recall": null,
+          "issue_rows": 78,
+          "ordinary_n": 44,
+          "ordinary_recall": 1.0,
+          "requests": 120,
+          "strict_n": 44,
+          "strict_recall": 1.0,
+          "strict_review_n": 78,
+          "strict_review_success": 0.28205128205128205,
+          "target_confusion": {
+            "fn": 0,
+            "fp": 7,
+            "tn": 27,
+            "tp": 44
+          },
+          "target_fpr": 0.20588235294117646,
+          "target_presence_accuracy": 0.9102564102564102,
+          "target_presence_balanced_accuracy": 0.8970588235294117,
+          "target_presence_f1": 0.9263157894736842,
+          "target_presence_precision": 0.8627450980392157,
+          "target_presence_recall": 1.0
+        }
+      },
+      "double_reviewed": 0,
+      "estimated_cost": null,
+      "excluded_tasks": 0,
+      "exclusion_reasons": [],
+      "families": {
+        "command_injection": 48,
+        "incompatible_override": 48,
+        "path_injection": 48,
+        "sql_injection": 48,
+        "wrong_call_arguments": 48
+      },
+      "invalid_output_rate": 0.3458333333333333,
+      "invalid_outputs": 83,
+      "known_estimated_cost": 1.5141731999999999,
+      "mean_request_transport_seconds": 28.202730127500338,
+      "missing_requests": 0,
+      "mode": "live",
+      "model_id": "glm-4.6",
+      "pending_reviews": 83,
+      "repetition": 0,
+      "review_agreement": null,
+      "tasks": 60,
+      "templates": 5,
+      "transport_failures": 0,
+      "unknown_cost_attempts": 5
+    }
+  ],
+  "limitations": [
+    "Mock output is a plumbing test and provides no evidence about model performance.",
+    "Exact McNemar is exploratory; template clustering violates its independent-pair assumption.",
+    "Percentile intervals resample templates within family, then tasks, preserving all models and conditions together; few templates can produce degenerate intervals.",
+    "Main mixed-effects inference, model contrasts, Holm correction and pilot-informed power simulation are not implemented; main-study confirmation is blocked.",
+    "Issue recall/F1 require a complete issue-level oracle and remain unavailable; target-presence F1 is a sample classification metric.",
+    "Entirely unattempted requests require the expected-request manifest at scoring; observed rows alone cannot reveal absent tasks/models.",
+    "Report composition/validation/provenance and examples require review of dataset and inference artifacts alongside this outcome report."
+  ],
+  "schema_version": 1,
+  "scored_hash": "17465a273d3269d1f24512be15965267aae3eb91fb19be008bedc35ea09d084c",
+  "seed": 20261111,
+  "status": "exploratory_pipeline_output"
+}

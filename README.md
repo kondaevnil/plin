@@ -23,6 +23,10 @@ The pilot config builds 72 candidate tasks across six families, including a file
 
 `experiment/configs/main.json` records a planned allocation. Main generation remains gated on additional independent lineages. JSON replaces the protocol's proposed YAML configuration format.
 
+## Results
+
+- **GLM pilot half (Nov 2026)**: first live evaluation — glm-4.6 + glm-4.5-air over 60 accepted quartets, 480 requests, $2.40. Ordinary recall at ceiling for both models (glm-4.6 100% near and far; glm-4.5-air 97% near / 100% far); no detectable distance effect at 8k tokens; the strict-proxy hint on air (−7 pp, 2 discordant pairs, p=0.5) is underpowered. Artifacts and the full outcome report: [experiment/results/glm-pilot/](experiment/results/glm-pilot/report.md). Endpoint: `docs/agents/evaluation-brief.md` governs the OpenAI half and merged analysis.
+
 ## Scientific gates
 
 Candidate validation records rejection reasons instead of claiming dataset acceptance. Live inference requires accepted validation bound to the exact context hashes, reproduced pinned analyzer results, the configured independent or automated source-review policy, and verified model configuration. See [dataset notes](docs/agents/dataset.md) for analyzer/review artifact formats and [inference notes](docs/agents/inference.md) for live preflight and resume behavior. API keys stay in environment variables.
