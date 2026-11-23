@@ -1,6 +1,6 @@
 # Evidence relocation: exploratory outcome report
 
-Scored artifact hash: `17465a273d3269d1f24512be15965267aae3eb91fb19be008bedc35ea09d084c`.
+Scored artifact hash: `fe979c3cc819516430e58c68e24fe4d84d56ab52e1eabffe5934d93cb3863a45`.
 Hierarchical bootstrap: 10000 resamples; seed 20261111.
 
 These results describe the tested relocation of evidence and its absolute position. Confirmatory main-study analysis remains gated.
@@ -76,44 +76,44 @@ Reference context lengths: 7766–7848 tokens.
 
 ## glm-4.5-air — live, repetition 0
 
-Tasks: 60; templates: 5; excluded quartets: 0; pending reviews: 79.
+Tasks: 60; templates: 5; excluded quartets: 0; pending reviews: 45.
 
 | Condition | Ordinary recall (n) | Strict recall (n) | Target FPR (n) | Presence accuracy | Presence F1 |
 | --- | --- | --- | --- | --- | --- |
-| far | 1.0000 (36) | 0.8611 (36) | 0.6458 (48) | 0.6310 | 0.6990 |
-| near | 0.9730 (37) | 0.9189 (37) | 0.6750 (40) | 0.6364 | 0.7200 |
+| far | 1.0000 (45) | 0.7333 (45) | 0.6604 (53) | 0.6429 | 0.7200 |
+| near | 0.9796 (49) | 0.7551 (49) | 0.7083 (48) | 0.6392 | 0.7328 |
 
-| Endpoint | Pairs / expected | Both | Near only | Far only | Neither | Far − near | Bootstrap 95% CI | Exact p (exploratory) | Missing-outcome bounds |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| fpr | 38 / 60 | 26 | 1 | 0 | 11 | -0.0263 | [-0.08108108108108109, 0.0] | 1.0000 | [-0.26666666666666666, 0.26666666666666666] |
-| ordinary | 27 / 60 | 27 | 0 | 0 | 0 | 0.0000 | [0.0, 0.0] | 1.0000 | [-0.38333333333333336, 0.4] |
-| strict | 27 / 60 | 25 | 2 | 0 | 0 | -0.0741 | [-0.17857142857142858, 0.0] | 0.5000 | [-0.43333333333333335, 0.35] |
+| Endpoint | Pairs / expected | Both | Near only | Far only | Neither | Far − near | Bootstrap 95% CI | Exact p | Holm p | Significant | Missing-outcome bounds |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| fpr | 46 / 60 | 33 | 1 | 0 | 12 | -0.0217 | [-0.06666666666666667, 0.0] | 1.0000 | 1.0000 | no | [-0.18333333333333332, 0.13333333333333333] |
+| ordinary | 38 / 60 | 38 | 0 | 0 | 0 | 0.0000 | [0.0, 0.0] | 1.0000 | 1.0000 | no | [-0.23333333333333334, 0.2] |
+| strict | 38 / 60 | 29 | 2 | 0 | 7 | -0.0526 | [-0.125, 0.0] | 0.5000 | 1.0000 | no | [-0.25, 0.18333333333333332] |
 
 For FPR, table entries represent a target false allegation rather than a correct answer.
 
-Transport failures: 0; missing requests: 0; invalid outputs: 79 (rate 0.3292).
+Transport failures: 0; missing requests: 0; invalid outputs: 45 (rate 0.1875).
 Estimated cost: 0.8876; known estimate: 0.8876; attempts with unknown cost: 0.
 Mean total transport time/request: 41.0679 seconds.
 Double-reviewed responses: 0; exact annotation agreement: pending.
 
 ## glm-4.6 — live, repetition 0
 
-Tasks: 60; templates: 5; excluded quartets: 0; pending reviews: 83.
+Tasks: 60; templates: 5; excluded quartets: 0; pending reviews: 17.
 
 | Condition | Ordinary recall (n) | Strict recall (n) | Target FPR (n) | Presence accuracy | Presence F1 |
 | --- | --- | --- | --- | --- | --- |
-| far | 1.0000 (41) | 1.0000 (41) | 0.1842 (38) | 0.9114 | 0.9213 |
-| near | 1.0000 (44) | 1.0000 (44) | 0.2059 (34) | 0.9103 | 0.9263 |
+| far | 1.0000 (59) | 1.0000 (59) | 0.1923 (52) | 0.9099 | 0.9219 |
+| near | 1.0000 (59) | 1.0000 (59) | 0.2264 (53) | 0.8929 | 0.9077 |
 
-| Endpoint | Pairs / expected | Both | Near only | Far only | Neither | Far − near | Bootstrap 95% CI | Exact p (exploratory) | Missing-outcome bounds |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| fpr | 28 / 60 | 6 | 0 | 0 | 22 | 0.0000 | [0.0, 0.0] | 1.0000 | [-0.43333333333333335, 0.36666666666666664] |
-| ordinary | 32 / 60 | 32 | 0 | 0 | 0 | 0.0000 | [0.0, 0.0] | 1.0000 | [-0.31666666666666665, 0.26666666666666666] |
-| strict | 32 / 60 | 32 | 0 | 0 | 0 | 0.0000 | [0.0, 0.0] | 1.0000 | [-0.31666666666666665, 0.26666666666666666] |
+| Endpoint | Pairs / expected | Both | Near only | Far only | Neither | Far − near | Bootstrap 95% CI | Exact p | Holm p | Significant | Missing-outcome bounds |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| fpr | 47 / 60 | 9 | 0 | 1 | 37 | 0.0213 | [0.0, 0.06666666666666667] | 1.0000 | 1.0000 | no | [-0.15, 0.1] |
+| ordinary | 58 / 60 | 58 | 0 | 0 | 0 | 0.0000 | [0.0, 0.0] | 1.0000 | 1.0000 | no | [-0.016666666666666666, 0.016666666666666666] |
+| strict | 58 / 60 | 58 | 0 | 0 | 0 | 0.0000 | [0.0, 0.0] | 1.0000 | 1.0000 | no | [-0.016666666666666666, 0.016666666666666666] |
 
 For FPR, table entries represent a target false allegation rather than a correct answer.
 
-Transport failures: 0; missing requests: 0; invalid outputs: 83 (rate 0.3458).
+Transport failures: 0; missing requests: 0; invalid outputs: 17 (rate 0.0708).
 Estimated cost: pending; known estimate: 1.5142; attempts with unknown cost: 5.
 Mean total transport time/request: 28.2027 seconds.
 Double-reviewed responses: 0; exact annotation agreement: pending.
@@ -123,7 +123,7 @@ Double-reviewed responses: 0; exact annotation agreement: pending.
 - Mock output is a plumbing test and provides no evidence about model performance.
 - Exact McNemar is exploratory; template clustering violates its independent-pair assumption.
 - Percentile intervals resample templates within family, then tasks, preserving all models and conditions together; few templates can produce degenerate intervals.
-- Main mixed-effects inference, model contrasts, Holm correction and pilot-informed power simulation are not implemented; main-study confirmation is blocked.
+- Main mixed-effects inference, cross-model contrasts and pilot-informed power simulation remain unimplemented.
 - Issue recall/F1 require a complete issue-level oracle and remain unavailable; target-presence F1 is a sample classification metric.
 - Entirely unattempted requests require the expected-request manifest at scoring; observed rows alone cannot reveal absent tasks/models.
 - Report composition/validation/provenance and examples require review of dataset and inference artifacts alongside this outcome report.

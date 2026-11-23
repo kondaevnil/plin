@@ -61,6 +61,10 @@ class InferenceTests(unittest.TestCase):
             self.assertIsNone(parse_response(json.dumps({"bugs": [{**bug, **change}]})))
         spanned = parse_response(json.dumps({"bugs": [{**bug, "lines": [4, 5, 6]}]}))
         self.assertEqual(spanned["bugs"][0]["lines"], [4, 6], "multi-element spans normalize to [start, end]")
+        single = parse_response(json.dumps({"bugs": [{**bug, "lines": [5]}]}))
+        self.assertEqual(single["bugs"][0]["lines"], [5, 5], "single-line arrays normalize to [line, line]")
+        empty = parse_response(json.dumps({"bugs": [{**bug, "lines": []}]}))
+        self.assertIsNone(empty, "empty lines stay invalid")
 
     def test_thinking_setting_is_validated(self):
         self.config["models"][0]["settings"]["thinking"] = {"type": "low"}

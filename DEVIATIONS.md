@@ -13,4 +13,4 @@ The pilot retains source invariance, layout bands, quartet integrity, no-answer-
 
 The upstream GLM half switched from GLM-5.3 to GLM-4.6 and GLM-4.5 Air after the probes found that reasoning exhausted the 4,096-token output limit. The runner also accepts one optional Markdown fence around the frozen JSON schema.
 
-Scoring uses the upstream line-span normalization and task-level category lookup from e598d42. Saved raw model text and original parser statuses are retained. A derived scoring input records the newer parse dispositions.
+Scoring uses the upstream line-span normalization and task-level category lookup from e598d42. Saved raw model text and original parser statuses are retained. A derived scoring input records the newer parse dispositions. The current parser also normalizes single-line arrays (`[5]` to `[5, 5]`); after all accommodations the GLM parse rate is 418/480 (87%), with the remaining 62 mostly `finish: length` truncations at the 4096 cap.
