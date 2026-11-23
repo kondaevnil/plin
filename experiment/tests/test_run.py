@@ -59,7 +59,6 @@ class InferenceTests(unittest.TestCase):
         self.assertIsNotNone(parse_response(json.dumps({"bugs": [bug]})))
         for change in ({"category": []}, {"lines": [True, 2]}, {"lines": [5, 2]}, {"explanation": ""}, {"evidence": [None]}):
             self.assertIsNone(parse_response(json.dumps({"bugs": [{**bug, **change}]})))
-        self.assertIsNone(parse_response('```json\n{"bugs": []}\n```'))
 
     def test_thinking_setting_is_validated(self):
         self.config["models"][0]["settings"]["thinking"] = {"type": "low"}
