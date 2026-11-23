@@ -54,7 +54,7 @@ def pinned_release(project):
             [c for c in info["classifiers"] if "License :: OSI Approved" in c]}
 
 
-def extract(project, release, encoder):
+def extract(release, encoder):
     wheel = request(release["wheel_url"], 32_000_000)
     if hashlib.sha256(wheel).hexdigest() != release["sha256"]:
         raise ValueError("Wheel hash mismatch")
@@ -86,7 +86,7 @@ def extract(project, release, encoder):
     return {"release": release, "blocks": blocks}
 
 
-def build_bank(output, projects=PROJECTS):
+def build_bank(output, projects=PROJECTS, pins=None):
     output.mkdir(parents=True, exist_ok=True)
     encoder = tiktoken.get_encoding("o200k_base")
 
@@ -94,9 +94,14 @@ def build_bank(output, projects=PROJECTS):
         path = output / f"{project}.json"
         if path.exists():
             row = read_json(path)
+            if pins is not None and row["release"] != pins[project]:
+                raise ValueError(f"Cached background pin differs for {project}")
             return {"project": project, "eligible_tokens": sum(b["tokens"] for b in row["blocks"])}
         try:
-            result = extract(project, pinned_release(project), encoder)
+            release = pinned_release(project) if pins is None else pins[project]
+            if release["project"] != project:
+                raise ValueError("Background pin has a mismatched project name")
+            result = extract(release, encoder)
         except (ValueError, OSError, KeyError) as error:
             return {"project": project, "excluded": str(error)}
         write_json(path, result)
@@ -113,9 +118,11 @@ def build_bank(output, projects=PROJECTS):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--pins", type=Path, help="Reuse the exact releases from published provenance")
     parser.add_argument("projects", nargs="*")
     args = parser.parse_args()
-    build_bank(args.output, args.projects or PROJECTS)
+    pins = read_json(args.pins)["wheel_pins"] if args.pins else None
+    build_bank(args.output, args.projects or (sorted(pins) if pins is not None else PROJECTS), pins)
 
 
 if __name__ == "__main__":

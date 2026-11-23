@@ -17,3 +17,9 @@ For the OpenAI replication, `automated_source_review_model` requires an approved
 `prior_spend_usd` includes preceding access checks and source-audit charges in the same ceiling as the pilot and full run. If configured, cached reads and writes use separate provider rates in usage-based costs. The reservation uses the highest configured input rate and the output cap for every attempt; an observed overage stops further dispatch. Provider alias and returned model ID are both retained.
 
 Reuse: common JSON/JSONL readers, config reader, stable hashing. Incremental durable append is local because bulk JSONL writing would overwrite prior attempts. Tests use mocked transport/tokenizer; no credential lookup outside the configured test variable, no live calls.
+
+## Long-context run
+
+Use the separate long-context configuration and run directory. Run the source audit, tuning, and main phases in order with one ledger owner. An immutable expected-request ledger and fsynced attempt records allow a restart. On interruption, an unresolved intent counts at its upper bound and is recorded as unavailable. Admission reserves the entire next project across both models, both labels, all three families, the two lengths and all positions.
+
+Standard rates are used for admission bounds. Discounted Flex rates apply to measured charges only when the API response confirms the tier. The main plan records the routing choice and an extrapolation from measured tuning usage. A rejected project allocation leaves an equal sample count across every main cell. The original eight-thousand-token runner remains independently reproducible.

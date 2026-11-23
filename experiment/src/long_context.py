@@ -94,8 +94,9 @@ def mix_background(background, distractors):
     return [item for index, source in enumerate(background) for item in (*slots.get(index, []), source)]
 
 
-def assemble(ambient, entry, evidence, position, encoder):
-    content_tokens = sum(item["tokens"] for item in ambient) + entry["tokens"] + evidence["tokens"]
+def assemble(ambient, entry, evidence, position, encoder, *, placement_tokens=None):
+    evidence_size = evidence["tokens"] if placement_tokens is None else placement_tokens
+    content_tokens = sum(item["tokens"] for item in ambient) + entry["tokens"] + evidence_size
     prefixes = [entry["tokens"]]
     for item in ambient:
         prefixes.append(prefixes[-1] + item["tokens"])
@@ -145,10 +146,10 @@ def prepare(root, config, prompt, encoder, projects=None):
     print(Counter("eligible" if "audited_candidate_hash" in row else "excluded" for row in statuses))
 
 
-def contexts(project, cores, config, prompt, stage, encoder):
+def contexts(project, cores, config, prompt, stage, encoder, *, excluded_examples=(), fixed_layout=False):
     name = project["release"]["project"]
     n = config["decoys_per_family_by_round"][stage]
-    distractors = project["decoys"][:n * 3]
+    distractors = [item for item in project["decoys"][:n * 3] if item["file"] not in excluded_examples]
     overhead = len(encoder.encode_ordinary(prompt)) + 24
     fixed = sum(item["tokens"] for item in distractors)
     for family, task in sorted(cores.items()):
@@ -157,12 +158,14 @@ def contexts(project, cores, config, prompt, stage, encoder):
                     for label, files in task["sources"].items()}
         previous = []
         for length in config["lengths"]:
-            allowance = length - overhead - fixed - entry["tokens"] - max(item["tokens"] for item in evidence.values())
+            max_size = max(item["tokens"] for item in evidence.values())
+            allowance = length - overhead - fixed - entry["tokens"] - max_size
             background = previous = pick_prefix(project["background"], allowance, previous)
             ambient = mix_background(background, distractors)
             for position, fraction in config["positions"].items():
                 for label, item in evidence.items():
-                    text, actual, measured = assemble(ambient, entry, item, fraction, encoder)
+                    text, actual, measured = assemble(ambient, entry, item, fraction, encoder,
+                                                      placement_tokens=max_size if fixed_layout else None)
                     if (abs(actual + overhead - length) > config["length_tolerance"] * length
                             or abs(measured - fraction) > config["position_tolerance"]):
                         raise ValueError(f"Invalid position or length for {name}/{family}/{length}/{position}")

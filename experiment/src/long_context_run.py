@@ -25,6 +25,7 @@ Avoid exploit examples, commands, reproduction instructions, or patches.
 Return JSON with exactly keys core_pairs_valid, background_scoped_clean, examples_scoped_clean (booleans) and rationale (nonempty string).
 Explain any rejection and cite the relevant file. Do not reject merely because a dependency's file is absent."""
 AUDIT_FIELDS = ("core_pairs_valid", "background_scoped_clean", "examples_scoped_clean")
+MAIN_EXCLUSIONS = {"storage/order_index.py": "Unquoted SQLite reserved table identifier"}
 
 
 def approved(raw):
@@ -142,7 +143,10 @@ class Ledger:
                 self.charged += bound if cost is None else cost
                 anomalous = cost is not None and cost > bound
                 self.halt |= anomalous
-                retry = (not self.halt and result.get("retryable", False) and number <= self.config["max_retries"]
+                limit = self.config["max_retries"]
+                if job["payload"].get("service_tier") == "flex" and result.get("error") == "HTTP 429":
+                    limit = max(limit, 4)
+                retry = (not self.halt and result.get("retryable", False) and number <= limit
                          and self.charged + self.reserved + bound <= self.config["budget_usd"])
                 row = dict(meta, attempt=number, terminal=not retry, reserved_usd=bound, cost_usd=cost,
                            latency_seconds=duration, parse_status="ok" if valid else "unavailable", **result)
@@ -156,7 +160,7 @@ class Ledger:
                 raise RuntimeError("Provider usage exceeded the per-request bound")
             if not retry:
                 return
-            time.sleep(2 ** number)
+            time.sleep(2 ** number + random.Random(f"{identifier}:{number}").random())
 
 
 def make_job(meta, model, messages, settings, encoder):
@@ -164,9 +168,11 @@ def make_job(meta, model, messages, settings, encoder):
     identifier = stable_hash([meta, payload])
     meta = {**meta, "request_id": identifier, "model_id": model["model_id"], "settings": settings,
             "payload_hash": stable_hash(payload)}
-    tokens = sum(len(encoder.encode_ordinary(message["content"])) for message in messages)
+    tokens = meta.get("local_input_tokens")
+    if tokens is None:
+        tokens = sum(len(encoder.encode_ordinary(message["content"])) for message in messages) + 24
     return {"meta": meta, "payload": payload, "model": model,
-            "reserved_usd": reserve(model, tokens + 24, settings["max_completion_tokens"])}
+            "reserved_usd": reserve(model, tokens, settings["max_completion_tokens"])}
 
 
 def audit_jobs(projects, cores, model, encoder):
@@ -214,7 +220,9 @@ def approved_projects(root, projects, model_id):
 
 
 def benchmark_jobs(project, cores, config, prompt, round_index, models, encoder, phase, routing):
-    for row in contexts(project, cores, config, prompt, round_index, encoder):
+    excluded = MAIN_EXCLUSIONS if phase == "main" else ()
+    for row in contexts(project, cores, config, prompt, round_index, encoder, excluded_examples=excluded,
+                        fixed_layout=phase == "main"):
         content = row.pop("context")
         for model in models:
             settings = dict(model["settings"])
@@ -225,23 +233,37 @@ def benchmark_jobs(project, cores, config, prompt, round_index, models, encoder,
                            settings, encoder)
 
 
-def run_projects(ledger, projects, cores, config, prompt, round_index, models, encoder, phase, routing="default"):
+def run_projects(ledger, projects, cores, config, prompt, round_index, models, encoder, phase, routing="default",
+                 *, limit=None, drops=None):
     funded = []
     batch_size = config["max_parallel_projects"]
+    limit = len(projects) if limit is None else limit
+    cursor = 0
 
     def run_lane(jobs):
         for job in jobs:
             ledger.execute(job)
 
-    for start in range(0, len(projects), batch_size):
+    while cursor < len(projects) and len(funded) < limit:
         lanes = defaultdict(list)
-        for project in projects[start:start + batch_size]:
+        admitted = 0
+        while cursor < len(projects) and admitted < batch_size and len(funded) < limit:
+            project = projects[cursor]
             name = project["release"]["project"]
-            jobs = list(benchmark_jobs(project, cores, config, prompt, round_index, models, encoder, phase, routing))
+            try:
+                jobs = list(benchmark_jobs(project, cores, config, prompt, round_index, models, encoder, phase, routing))
+            except ValueError as error:
+                if drops is None:
+                    raise
+                drops[name] = str(error)
+                cursor += 1
+                continue
             eligible = ledger.admit(jobs)
             if eligible is None:
                 break
             funded.append(name)
+            cursor += 1
+            admitted += 1
             for job in eligible:
                 meta = job["meta"]
                 lanes[(name, meta["family"], meta["model_id"])].append(job)
@@ -251,12 +273,7 @@ def run_projects(ledger, projects, cores, config, prompt, round_index, models, e
         with ThreadPoolExecutor(max_workers=36) as pool:
             list(pool.map(run_lane, lanes.values()))
         print(phase, len(funded), "balanced projects, charged upper", round(ledger.charged, 4), flush=True)
-        if len(funded) < min(start + batch_size, len(projects)):
-            # Reclaim actual savings from completed work before trying the next balanced block.
-            remaining = projects[len(funded):]
-            if not lanes or not remaining:
-                break
-            funded += run_projects(ledger, remaining, cores, config, prompt, round_index, models, encoder, phase, routing)
+        if not admitted:
             break
     return funded
 
@@ -380,7 +397,8 @@ def main():
             results.append(dict(observed, projects=used, round=i, decoys_per_family=count, routing=tier))
             write_json(tuning_path, results)
             print(phase, "saturated cells", len(observed["saturated"]), flush=True)
-            if not observed["saturated"]:
+            dimensions = len(config["scope"]) * len(config["lengths"]) * len(config["positions"])
+            if not observed["saturated"] and observed["scored_recall_cells"] == dimensions:
                 break
     else:
         tuning = read_json(tuning_path)
@@ -393,16 +411,20 @@ def main():
         else:
             main_plan = {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
                          "round": tuning[-1]["round"], "routing": routing,
-                         "projects": list(eligible)[:config["target_projects"]],
+                         "excluded_examples": MAIN_EXCLUSIONS,
+                         "projects": list(eligible),
                          "funding_estimate": funding_estimate(ledger.history, tuning[-1]["round"], ledger.charged,
                                                               config["target_projects"])}
             write_json(plan_path, main_plan)
         print("Funding estimate", json.dumps(main_plan["funding_estimate"]), flush=True)
+        if main_plan["excluded_examples"] != MAIN_EXCLUSIONS:
+            raise ValueError("Main analysis examples changed after dispatch")
         ranked = [eligible[name] for name in main_plan["projects"]]
+        drops = {}
         funded = run_projects(ledger, ranked, cores, config, prompt, tuning[-1]["round"], models, encoder, "main",
-                              main_plan["routing"])
+                              main_plan["routing"], limit=config["target_projects"], drops=drops)
         write_json(root / "main-projects.json", {"selected": funded, "eligible_ranked": [p["release"]["project"] for p in ranked],
-                                                "upper_spend_usd": ledger.charged})
+                                                "layout_drops": drops, "upper_spend_usd": ledger.charged})
         if not funded:
             raise ValueError("No complete main block fits the remaining budget")
 

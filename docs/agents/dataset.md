@@ -29,3 +29,9 @@ Original mechanical pilot workstream: `generate.py` instantiates the five parame
 OpenAI live pilot update: pilot-v2 adds the sixth family and requires both witnesses and independent source reviews. Supply the review manifest with validate --reviews. Each approved record must match both complete source trees and distinguish the reviewer from the author. Validation stores the review hash and the four rendered hashes separately.
 
 OpenAI replication update: pilot-v3 requires a separate model's automated source review. The run's approved verdicts carry both source hashes, reviewer_type=automated, the reviewer model, the provider receipt, the four scope decisions, and the rationale. The four repaired distractor modules and the SQL connection cleanup changed the source hashes, so pinned analyzers and runtime witnesses were rerun.
+
+## Long-context composition
+
+The 32K/64K study reuses three exact core pairs and their local analyzer/witness switches. Each experimental block draws a different background from a SHA-256-pinned package wheel. AST-normalized donor modules are source material only. The generator excludes tests, selected dynamic code and common SQL or file-opening calls in the donor modules. External imports are assumed to resolve in the donor environment. Target cores, supporting files and authored safe analogues are checked separately by an automated reviewer and bound to a bundle hash. The isolated core analyzer checks are not an analyzer certification of every background module.
+
+For each model, family, length and position the entries and labels are paired on the same background. The first core block stays at the start and the second moves near 15%, 50%, or 85% of the ordered code. The shorter donor selection is nested in the longer one. Provider input usage validates the two token bands. Pilot backgrounds are excluded from the main experiment.
