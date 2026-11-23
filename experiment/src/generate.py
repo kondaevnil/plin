@@ -87,6 +87,10 @@ def instantiate(template, family_prefix, index, encoder, config, rng):
     a_file = substitute(template["a_file"], mapping)
     b_file = substitute(template["b_file"], mapping)
     annotation = substitute_value(template["annotation"], mapping)
+    annotation["rule_id"] = template["rule_id"]
+    annotation["reference_analyzer"] = template["reference_analyzer"]
+    annotation["review_status"] = "pending"
+    annotation["provenance"] = {"kind": "parameterized_rule_grounded", "source_revision": "pilot-v1"}
     witness = substitute_value(template["witness"], mapping)
     task = {
         "task_id": f"{family_prefix}_p{index:02d}",
