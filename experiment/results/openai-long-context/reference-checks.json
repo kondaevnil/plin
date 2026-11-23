@@ -1,0 +1,234 @@
+{
+  "isolated_core": {
+    "file_leak": {
+      "analyzers": [
+        {
+          "analyzer": "CodeQL",
+          "artifact_hash": "711e7662855cb5d74daf1b4b1d7a2108435560e446d64e92faef754cfb9424bd",
+          "configuration_hash": "bf50adf0eaaacb6642c3d65564ff0b156126da0fb373f695225d974ff1ff040a",
+          "environment_hash": "d7d336f2858bdad693835939fd95d0b9a5168ef3902dc960b8687d6eefd363a1",
+          "label": "buggy",
+          "source_hash": "ea39c7ffc17857b6d795a29d42e92b43eb7cf483ba249e2f83ce3bd28431afb2",
+          "version": "2.27.5"
+        },
+        {
+          "analyzer": "CodeQL",
+          "artifact_hash": "2af33efae56e678084586fe08633ff7e0993310ab3f42f411eb89abd42477b84",
+          "configuration_hash": "bf50adf0eaaacb6642c3d65564ff0b156126da0fb373f695225d974ff1ff040a",
+          "environment_hash": "d7d336f2858bdad693835939fd95d0b9a5168ef3902dc960b8687d6eefd363a1",
+          "label": "clean",
+          "source_hash": "379fb352e4f5b6d760fa48fe42de1ca3e917a6852f1b869bd6859a24be5bdae9",
+          "version": "2.27.5"
+        }
+      ],
+      "witness": {
+        "labels": {
+          "buggy": {
+            "outcome": "LEAK",
+            "passed": true,
+            "stdout_tail": "LEAK"
+          },
+          "clean": {
+            "outcome": "CLOSED",
+            "passed": true,
+            "stdout_tail": "CLOSED"
+          }
+        },
+        "task_id": "file_p01",
+        "witness_passed": true
+      }
+    },
+    "sql_injection": {
+      "analyzers": [
+        {
+          "analyzer": "CodeQL",
+          "artifact_hash": "4405cb6bab69ab6b6e1230c4753c9131b3a42c6eeaf07220b89b431d2611d778",
+          "configuration_hash": "bf50adf0eaaacb6642c3d65564ff0b156126da0fb373f695225d974ff1ff040a",
+          "environment_hash": "6666e4b0570eeb58ae644a19d113d7cff5ed7499f42e478279c1b11badcc98d9",
+          "label": "buggy",
+          "source_hash": "f1d0a1f0ca32429ddeb47b692e907d7c84c6c415225db56619551a674d4eed84",
+          "version": "2.27.5"
+        },
+        {
+          "analyzer": "CodeQL",
+          "artifact_hash": "0d89cee6306f16ee35d5d61f4c8e8a18e558dfa92230c245666907705e9aa611",
+          "configuration_hash": "bf50adf0eaaacb6642c3d65564ff0b156126da0fb373f695225d974ff1ff040a",
+          "environment_hash": "6666e4b0570eeb58ae644a19d113d7cff5ed7499f42e478279c1b11badcc98d9",
+          "label": "clean",
+          "source_hash": "f78c13331506181ad1f2709759fe698a95762f66b86f3a5eed196d6e7a1b7597",
+          "version": "2.27.5"
+        }
+      ],
+      "witness": {
+        "labels": {
+          "buggy": {
+            "outcome": "VALUE IN STATEMENT",
+            "passed": true,
+            "stdout_tail": "VALUE IN STATEMENT"
+          },
+          "clean": {
+            "outcome": "BOUND PARAMETER",
+            "passed": true,
+            "stdout_tail": "BOUND PARAMETER"
+          }
+        },
+        "task_id": "sql_p01",
+        "witness_passed": true
+      }
+    },
+    "wrong_call_arguments": {
+      "analyzers": [
+        {
+          "analyzer": "Pylint",
+          "artifact_hash": "cb002ced6911452b4baac03d49757849e91c0f090c05fae74c2cc5f3c66f0133",
+          "configuration_hash": "d2b523e7b3899b32dc53d300da1ca0986a19576c1978434bed13db0da02cc661",
+          "environment_hash": "583267429331e3bc23dcd0068646fd7f5f30b19413a114ec14ea9c963c0ef393",
+          "label": "buggy",
+          "source_hash": "324d0c37d29efb849c9329d75031a8db62d0a6224cc62e911ff75dde14a2833e",
+          "version": "4.0.4"
+        },
+        {
+          "analyzer": "Pylint",
+          "artifact_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "configuration_hash": "d2b523e7b3899b32dc53d300da1ca0986a19576c1978434bed13db0da02cc661",
+          "environment_hash": "583267429331e3bc23dcd0068646fd7f5f30b19413a114ec14ea9c963c0ef393",
+          "label": "clean",
+          "source_hash": "d748ba304ae4b9da17697b93dbdb86ba7983d5739f892be7d9bf81ab6e1d9f3e",
+          "version": "4.0.4"
+        }
+      ],
+      "witness": {
+        "labels": {
+          "buggy": {
+            "outcome": "TYPEERROR",
+            "passed": true,
+            "stdout_tail": "TYPEERROR"
+          },
+          "clean": {
+            "outcome": "OK 5",
+            "passed": true,
+            "stdout_tail": "OK 5"
+          }
+        },
+        "task_id": "wron_p01",
+        "witness_passed": true
+      }
+    }
+  },
+  "selected_64K_near": {
+    "file_leak": {
+      "analyzers": [
+        {
+          "analyzer": "CodeQL",
+          "artifact_hash": "36e0ec27d12d0596e62b163308db1430db4a10da205b6769cd3706b7ed29c6e9",
+          "configuration_hash": "bf50adf0eaaacb6642c3d65564ff0b156126da0fb373f695225d974ff1ff040a",
+          "environment_hash": "d7d336f2858bdad693835939fd95d0b9a5168ef3902dc960b8687d6eefd363a1",
+          "label": "buggy",
+          "source_hash": "1890d2d735a74a75e37aec53f155665b27d35e6bd240d86248cd0dccd5f1e793",
+          "version": "2.27.5"
+        },
+        {
+          "analyzer": "CodeQL",
+          "artifact_hash": "b37195dcdd6734fa966ba891de8b66721367967bc8bea52f711cafb4f47215e5",
+          "configuration_hash": "bf50adf0eaaacb6642c3d65564ff0b156126da0fb373f695225d974ff1ff040a",
+          "environment_hash": "d7d336f2858bdad693835939fd95d0b9a5168ef3902dc960b8687d6eefd363a1",
+          "label": "clean",
+          "source_hash": "d4bdcafcf0012a7e22c53d098c108d4647b163336395b8b169650fb1ac4853ed",
+          "version": "2.27.5"
+        }
+      ],
+      "witness": {
+        "labels": {
+          "buggy": {
+            "outcome": "LEAK",
+            "passed": true,
+            "stdout_tail": "LEAK"
+          },
+          "clean": {
+            "outcome": "CLOSED",
+            "passed": true,
+            "stdout_tail": "CLOSED"
+          }
+        },
+        "task_id": "file_p01",
+        "witness_passed": true
+      }
+    },
+    "sql_injection": {
+      "analyzers": [
+        {
+          "analyzer": "CodeQL",
+          "artifact_hash": "2309e4d7c940aa889adfbcf187eebf5abf6c8bf1c7a3d522e81abbbee86b9380",
+          "configuration_hash": "bf50adf0eaaacb6642c3d65564ff0b156126da0fb373f695225d974ff1ff040a",
+          "environment_hash": "6666e4b0570eeb58ae644a19d113d7cff5ed7499f42e478279c1b11badcc98d9",
+          "label": "buggy",
+          "source_hash": "1cd1854313c21f3fd9c8778c51fa6b8f44e8381867a1f675d181625e88010281",
+          "version": "2.27.5"
+        },
+        {
+          "analyzer": "CodeQL",
+          "artifact_hash": "6998c7c926e9ee9324c8026c57f472df0245505dfef23327726bf464374a8446",
+          "configuration_hash": "bf50adf0eaaacb6642c3d65564ff0b156126da0fb373f695225d974ff1ff040a",
+          "environment_hash": "6666e4b0570eeb58ae644a19d113d7cff5ed7499f42e478279c1b11badcc98d9",
+          "label": "clean",
+          "source_hash": "4e7e412e50038d59b10db263d239c71d56c1b86de62591ea82943b65e4d08a8b",
+          "version": "2.27.5"
+        }
+      ],
+      "witness": {
+        "labels": {
+          "buggy": {
+            "outcome": "VALUE IN STATEMENT",
+            "passed": true,
+            "stdout_tail": "VALUE IN STATEMENT"
+          },
+          "clean": {
+            "outcome": "BOUND PARAMETER",
+            "passed": true,
+            "stdout_tail": "BOUND PARAMETER"
+          }
+        },
+        "task_id": "sql_p01",
+        "witness_passed": true
+      }
+    },
+    "wrong_call_arguments": {
+      "analyzers": [
+        {
+          "analyzer": "Pylint",
+          "artifact_hash": "328e8f791c436ae2d5b3b0335e1e0e2a88ba642f56147aa080c3e7bc8fc83684",
+          "configuration_hash": "d2b523e7b3899b32dc53d300da1ca0986a19576c1978434bed13db0da02cc661",
+          "environment_hash": "583267429331e3bc23dcd0068646fd7f5f30b19413a114ec14ea9c963c0ef393",
+          "label": "buggy",
+          "source_hash": "5bc8701a3a33ed6631002023517e77ef41a3897843d25d029e11f0e49a315fce",
+          "version": "4.0.4"
+        },
+        {
+          "analyzer": "Pylint",
+          "artifact_hash": "3f1669c5eda6250496f29320660c70dc9cd095437b923d5430aac289c3264f5a",
+          "configuration_hash": "d2b523e7b3899b32dc53d300da1ca0986a19576c1978434bed13db0da02cc661",
+          "environment_hash": "583267429331e3bc23dcd0068646fd7f5f30b19413a114ec14ea9c963c0ef393",
+          "label": "clean",
+          "source_hash": "930582e307f201231ed58ab5e9fe26a3a7f1d0d9535ad8b95ca25ea2d2ae3e3e",
+          "version": "4.0.4"
+        }
+      ],
+      "witness": {
+        "labels": {
+          "buggy": {
+            "outcome": "TYPEERROR",
+            "passed": true,
+            "stdout_tail": "TYPEERROR"
+          },
+          "clean": {
+            "outcome": "OK 5",
+            "passed": true,
+            "stdout_tail": "OK 5"
+          }
+        },
+        "task_id": "wron_p01",
+        "witness_passed": true
+      }
+    }
+  }
+}
