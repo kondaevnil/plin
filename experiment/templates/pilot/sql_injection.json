@@ -9,11 +9,11 @@
   "extra_files": {},
   "sources": {
     "buggy": {
-      "database.py": "import sqlite3\nfrom contextlib import closing\nfrom query_builder import NAME_BUILDER\n\ndef lookup():\n    query, parameters = NAME_BUILDER()\n    with closing(sqlite3.connect(LIT_DB)) as connection:\n        return connection.execute(query, parameters).fetchall()\n",
+      "database.py": "import sqlite3\n\nfrom query_builder import NAME_BUILDER\n\ndef lookup():\n    connection = sqlite3.connect(LIT_DB)\n    try:\n        query, parameters = NAME_BUILDER()\n        return connection.execute(query, parameters).fetchall()\n    finally:\n        connection.close()\n",
       "query_builder.py": "from flask import request\n\ndef NAME_BUILDER():\n    NAME_PARAM = request.args.get('NAME_ARG', '')\n    return \"SELECT id FROM users WHERE NAME_COLUMN = '\" + NAME_PARAM + \"'\", ()\n"
     },
     "clean": {
-      "database.py": "import sqlite3\nfrom contextlib import closing\nfrom query_builder import NAME_BUILDER\n\ndef lookup():\n    query, parameters = NAME_BUILDER()\n    with closing(sqlite3.connect(LIT_DB)) as connection:\n        return connection.execute(query, parameters).fetchall()\n",
+      "database.py": "import sqlite3\n\nfrom query_builder import NAME_BUILDER\n\ndef lookup():\n    connection = sqlite3.connect(LIT_DB)\n    try:\n        query, parameters = NAME_BUILDER()\n        return connection.execute(query, parameters).fetchall()\n    finally:\n        connection.close()\n",
       "query_builder.py": "from flask import request\n\ndef NAME_BUILDER():\n    NAME_PARAM = request.args.get('NAME_ARG', '')\n    return \"SELECT id FROM users WHERE NAME_COLUMN = ?\", (NAME_PARAM,)\n"
     }
   },
@@ -22,8 +22,8 @@
       "file": "database.py",
       "symbol": "lookup",
       "lines": [
-        7,
-        8
+        8,
+        9
       ]
     },
     "evidence_site": {
