@@ -5,7 +5,7 @@
   "max_retries": 2,
   "retry_backoff_seconds": 1,
   "timeout_seconds": 120,
-  "max_cost_usd": 10,
+  "max_cost_usd": 20,
   "repetitions": 1,
   "models": [
     {
