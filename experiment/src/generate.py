@@ -91,7 +91,7 @@ def instantiate(template, family_prefix, index, encoder, config, rng):
     annotation["rule_id"] = template["rule_id"]
     annotation["reference_analyzer"] = template["reference_analyzer"]
     annotation["review_status"] = "pending"
-    annotation["provenance"] = {"kind": "parameterized_rule_grounded", "source_revision": "pilot-v1"}
+    annotation["provenance"] = {"kind": "parameterized_rule_grounded", "source_revision": "pilot-v2"}
     witness = substitute_value(template["witness"], mapping)
     task = {
         "task_id": f"{family_prefix}_p{index:02d}",
@@ -106,7 +106,7 @@ def instantiate(template, family_prefix, index, encoder, config, rng):
         "b_block_id": b_file,
         "annotation": annotation,
         "witness": witness,
-        "dataset_version": "pilot-v1",
+        "dataset_version": "pilot-v2",
         "source_revision": stable_hash(sources),
     }
     return task
@@ -150,7 +150,7 @@ def generate_tasks(config=None):
                 for path, source in files.items():
                     ast.parse(source, filename=path)
             task = {**template, "sources": sources, "blocks": blocks, "split": "smoke"}
-            task["dataset_version"] = "candidates-v1"
+            task["dataset_version"] = "candidates-v2"
             task["candidate_only_reasons"] = ["Repetitive synthetic distractors must be replaced and reviewed before research inference"]
             task["source_revision"] = stable_hash(sources)
             tasks.append(task)
@@ -170,6 +170,8 @@ def generate_tasks(config=None):
             for index in range(1, per_family + 1):
                 rng = random.Random(f"{config.get('seed', 42)}:{template['template_id']}:{index}")
                 tasks.append(instantiate(template, family_prefix, index, encoder, config, rng))
+        if config.get("task_count", len(tasks)) != len(tasks):
+            raise ValueError("Pilot task_count must match the templates and tasks_per_family")
         return tasks
     raise ValueError("Only smoke and pilot stages are implemented; main requires additional independent lineages")
 

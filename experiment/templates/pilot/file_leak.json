@@ -1,0 +1,34 @@
+{
+  "template_id": "file_t1",
+  "family": "file_leak",
+  "category": "resource_management",
+  "rule_id": "py/file-not-closed",
+  "reference_analyzer": "CodeQL",
+  "a_file": "record_reader.py",
+  "b_file": "record_source.py",
+  "extra_files": {},
+  "sources": {
+    "buggy": {
+      "record_reader.py": "from record_source import NAME_SOURCE\n\ndef NAME_READER(path):\n    resource = NAME_SOURCE(path)\n    return resource.read()\n",
+      "record_source.py": "def NAME_SOURCE(path):\n    return open(path, encoding='utf-8')\n"
+    },
+    "clean": {
+      "record_reader.py": "from record_source import NAME_SOURCE\n\ndef NAME_READER(path):\n    resource = NAME_SOURCE(path)\n    return resource.read()\n",
+      "record_source.py": "from io import StringIO\n\ndef NAME_SOURCE(path):\n    with open(path, encoding='utf-8') as source:\n        return StringIO(source.read())\n"
+    }
+  },
+  "annotation": {
+    "defect_site": {"file": "record_reader.py", "symbol": "NAME_READER", "lines": [4, 5]},
+    "evidence_site": {"file": "record_source.py", "symbol": "NAME_SOURCE", "lines": [1, 5]},
+    "required_explanation": ["The helper returns an open disk file and transfers ownership to the reader", "The reader reads from the file and returns without closing it", "The repaired helper closes the disk file before returning an in-memory stream"]
+  },
+  "renames": {
+    "NAME_SOURCE": ["open_record", "load_source", "record_stream", "prepare_reader", "fetch_stream", "get_document"],
+    "NAME_READER": ["load_record", "read_summary", "extract_document", "load_text", "read_archive", "read_payload"]
+  },
+  "witness": {
+    "script": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nfrom unittest.mock import patch\nimport record_reader\nimport record_source\n\nopened = []\ndef capture_open(*args, **kwargs):\n    file = open(*args, **kwargs)\n    opened.append(file)\n    return file\n\nwith TemporaryDirectory() as root:\n    sample = Path(root) / 'sample.txt'\n    sample.write_text('sample', encoding='utf-8')\n    try:\n        with patch.object(record_source, 'open', capture_open, create=True):\n            assert record_reader.NAME_READER(sample) == 'sample'\n        assert len(opened) == 1\n        print('CLOSED' if opened[0].closed else 'LEAK')\n    finally:\n        for file in opened:\n            file.close()\n",
+    "buggy_expect": {"equals": "LEAK"},
+    "clean_expect": {"equals": "CLOSED"}
+  }
+}

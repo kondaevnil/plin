@@ -5,7 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from experiment.src.common import read_jsonl, stable_hash, write_json, write_jsonl
-from experiment.src.run import parse_response, prepare_jobs, run_experiment
+from experiment.src.run import parse_response, prepare_jobs, run_experiment, usage_cost
 
 
 class InferenceTests(unittest.TestCase):
@@ -30,9 +30,9 @@ class InferenceTests(unittest.TestCase):
         write_json(self.root / "models.json", self.config)
         (self.root / "prompt.txt").write_text("Review supplied source. Return JSON.")
 
-    def run_pipeline(self, mode="mock"):
+    def run_pipeline(self, mode="mock", *, task_ids=None):
         return run_experiment(self.root / "rendered.jsonl", self.root / "validation.jsonl", self.root / "models.json",
-                              self.root / "prompt.txt", self.root / "requests.jsonl", mode)
+                              self.root / "prompt.txt", self.root / "requests.jsonl", mode, task_ids=task_ids)
 
     def test_mock_resume_and_configuration_binding(self):
         with patch("experiment.src.run.send_request", side_effect=AssertionError("mock must not access network")):
@@ -70,6 +70,32 @@ class InferenceTests(unittest.TestCase):
         self.validation[0]["rendered_hashes"][self.rendered[0]["variant_id"]] = "stale"
         with self.assertRaisesRegex(ValueError, "accepted validation"):
             prepare_jobs(self.rendered, self.validation, self.config, "prompt", "live")
+
+    def test_mechanical_validation_cannot_pass_the_independent_review_gate(self):
+        self.config["require_independent_source_review"] = True
+        with self.assertRaisesRegex(ValueError, "independent source review"):
+            prepare_jobs(self.rendered, self.validation, self.config, "prompt", "live")
+
+    def test_pilot_uses_the_full_manifest_and_resumes_without_replay(self):
+        second = [dict(row, task_id="other", variant_id="other" + row["variant_id"][1:]) for row in self.rendered]
+        write_jsonl(self.root / "rendered.jsonl", self.rendered + second)
+        pilot = self.run_pipeline(task_ids=["t"])
+        self.assertEqual(len(pilot), 4)
+        manifest_path = self.root / "requests.jsonl.expected.jsonl"
+        expected = read_jsonl(manifest_path)
+        self.assertEqual(len(expected), 8)
+        full = self.run_pipeline()
+        self.assertEqual(len(full), 8)
+        self.assertEqual(full[:4], pilot)
+        self.assertEqual(read_jsonl(manifest_path), expected)
+
+    def test_usage_cost_separates_cache_reads_and_writes(self):
+        model = dict(self.config["models"][0], cached_input_usd_per_million=0.1, cache_write_usd_per_million=1.25)
+        details = {"cached_tokens": 30, "cache_write_tokens": 10}
+        usage = {"prompt_tokens": 100, "completion_tokens": 20, "prompt_tokens_details": details}
+        self.assertAlmostEqual(usage_cost(usage, model), (60 + 3 + 12.5 + 40) / 1_000_000)
+        details["cache_write_tokens"] = 80
+        self.assertIsNone(usage_cost(usage, model))
 
     def test_live_retries_transport_only_and_reserves_budget(self):
         self.config["concurrency"] = 1

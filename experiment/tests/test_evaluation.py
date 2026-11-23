@@ -1,6 +1,6 @@
 import unittest
 
-from experiment.src.analyze import analyze, paired
+from experiment.src.analyze import adjust_paired_tests, analyze, paired
 from experiment.src.report import render_report
 from experiment.src.score import score_requests
 
@@ -20,6 +20,32 @@ def review(row, detected=True, strict=True, fp=False, reviewer="r1"):
 
 
 class EvaluationTests(unittest.TestCase):
+    def test_holm_accounts_for_planned_tests_without_pooling_modes(self):
+        def group(mode, probabilities):
+            return {"mode": mode, "comparisons": {index: {"mcnemar_exact_p_exploratory": p}
+                                                for index, p in enumerate(probabilities)}}
+
+        live = group("live", [0.04, 0.01, 0.015, None])
+        mock = group("mock", [0.001])
+        adjust_paired_tests([live, mock])
+        self.assertEqual([item["holm_adjusted_p"] for item in live["comparisons"].values()],
+                         [0.08, 0.04, 0.045, None])
+        self.assertEqual([item["significant_at_0_05"] for item in live["comparisons"].values()],
+                         [False, True, True, None])
+        self.assertEqual(mock["comparisons"][0]["holm_adjusted_p"], 0.001)
+
+    def test_per_family_analysis_keeps_task_pairs_in_their_cells(self):
+        near = request()
+        far = request(condition="far")
+        other = dict(request("t2"), family="another_family")
+        rows = [near, far, other]
+        responses = score_requests(rows, [review(row) for row in rows])
+        result = analyze(responses, bootstrap=8, by_family=True)
+        groups = {group["family"]: group for group in result["groups"]}
+        self.assertEqual(groups["wrong_arguments"]["comparisons"]["strict"]["complete_pairs"], 1)
+        self.assertEqual(groups["another_family"]["comparisons"]["strict"]["complete_pairs"], 0)
+        self.assertEqual(groups["wrong_arguments"]["comparisons"]["strict"]["hierarchical_bootstrap_95_ci"], [0, 0])
+
     def test_pending_is_unavailable_and_report_regenerates(self):
         rows = score_requests([request()], [])
         result = analyze(rows, bootstrap=5)

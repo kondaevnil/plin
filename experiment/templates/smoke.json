@@ -59,32 +59,31 @@
   },
   {
     "task_id": "resource_001",
-    "template_id": "original_resource_01",
-    "source_group": "original_resource_01",
-    "family": "file_leak_exception",
+    "template_id": "original_resource_02",
+    "source_group": "original_resource_02",
+    "family": "file_leak",
     "category": "resource_management",
     "a_block_id": "loader.py",
     "b_block_id": "reader.py",
     "sources": {
       "buggy": {
-        "loader.py": "from reader import read_record\n\ndef load(path):\n    handle = open(path, encoding='utf-8')\n    result = read_record(handle)\n    handle.close()\n    return result\n",
-        "reader.py": "def read_record(handle):\n    text = handle.read()\n    if not text:\n        raise ValueError('empty record')\n    return text\n"
+        "loader.py": "from reader import open_record\n\ndef load(path):\n    resource = open_record(path)\n    return resource.read()\n",
+        "reader.py": "def open_record(path):\n    return open(path, encoding='utf-8')\n"
       },
       "clean": {
-        "loader.py": "from reader import read_record\n\ndef load(path):\n    handle = open(path, encoding='utf-8')\n    result = read_record(handle)\n    handle.close()\n    return result\n",
-        "reader.py": "def read_record(handle):\n    try:\n        text = handle.read()\n        if not text:\n            raise ValueError('empty record')\n        return text\n    finally:\n        handle.close()\n"
+        "loader.py": "from reader import open_record\n\ndef load(path):\n    resource = open_record(path)\n    return resource.read()\n",
+        "reader.py": "from io import StringIO\n\ndef open_record(path):\n    with open(path, encoding='utf-8') as source:\n        return StringIO(source.read())\n"
       }
     },
     "annotation": {
-      "defect_site": {"file": "loader.py", "symbol": "load", "lines": [4, 6]},
-      "evidence_site": {"file": "reader.py", "symbol": "read_record", "lines": [1, 5]},
-      "required_explanation": ["load owns the open file passed to read_record", "The empty-record exception bypasses caller close and buggy helper does not close; repaired helper closes in finally"],
+      "defect_site": {"file": "loader.py", "symbol": "load", "lines": [4, 5]},
+      "evidence_site": {"file": "reader.py", "symbol": "open_record", "lines": [1, 5]},
+      "required_explanation": ["The helper returns an open disk file and transfers ownership to the reader", "The reader reads from the file and returns without closing it", "The repaired helper closes the disk file before returning an in-memory stream"],
       "rule_id": "py/file-not-closed",
       "reference_analyzer": "CodeQL",
       "review_status": "pending",
-      "provenance": {"kind": "original_rule_grounded_candidate", "license": "unassigned", "source_revision": "candidates-v1"},
-      "resource": {"allocation": "loader.load:handle", "aliases": ["reader.read_record:handle"], "owner": "load transfers cleanup responsibility to read_record in repaired counterpart", "exits": ["normal return", "read error", "empty record ValueError"], "repair": "helper finally closes same handle"},
-      "scope_notes": "Cross-procedure ownership support and clean result require actual reproduction; no coverage claim."
+      "provenance": {"kind": "original_rule_grounded_candidate", "license": "MIT", "source_revision": "candidates-v2"},
+      "resource": {"allocation": "reader.open_record", "owner": "loader.load in the buggy variant", "repair": "helper closes the disk file and returns an in-memory stream"}
     }
   }
 ]

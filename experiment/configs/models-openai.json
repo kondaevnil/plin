@@ -1,46 +1,56 @@
 {
   "seed": 42,
-  "concurrency": 2,
-  "requests_per_minute": 60,
+  "concurrency": 8,
+  "requests_per_minute": 180,
   "max_retries": 2,
   "retry_backoff_seconds": 1,
   "timeout_seconds": 120,
-  "max_cost_usd": 25,
+  "max_cost_usd": 100,
+  "prior_spend_usd": 0.0000651,
+  "require_independent_source_review": true,
   "repetitions": 1,
   "models": [
     {
-      "model_id": "gpt-4.1",
+      "model_id": "gpt-6-sol",
       "endpoint": "https://api.openai.com/v1/chat/completions",
       "api_key_env": "OPENAI_API_KEY",
-      "verified": false,
-      "verified_at": null,
+      "verified": true,
+      "verified_at": "2026-11-23",
       "input_usd_per_million": 2.0,
-      "output_usd_per_million": 8.0,
-      "pricing_note": "PARTNER TODO: verify current model id and prices on platform.openai.com before setting verified=true; adjust settings if the chosen model requires max_completion_tokens instead of max_tokens",
+      "output_usd_per_million": 10.0,
+      "cached_input_usd_per_million": 0.20,
+      "cache_write_usd_per_million": 2.50,
+      "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6-sol",
+      "verification_note": "Replaces unavailable gpt-4.1 as the full-size model. Chat Completions verified; provider returned this alias and no dated revision. Local input tokens are estimated with o200k_base.",
       "settings": {
-        "max_tokens": 2048,
+        "max_completion_tokens": 2048,
+        "reasoning_effort": "none",
         "temperature": 0
       },
       "tokenizer": {
-        "encoding": "cl100k_base",
+        "encoding": "o200k_base",
         "revision": "tiktoken==0.12.0"
       }
     },
     {
-      "model_id": "gpt-4.1-mini",
+      "model_id": "gpt-6-luna",
       "endpoint": "https://api.openai.com/v1/chat/completions",
       "api_key_env": "OPENAI_API_KEY",
-      "verified": false,
-      "verified_at": null,
-      "input_usd_per_million": 0.4,
-      "output_usd_per_million": 1.6,
-      "pricing_note": "PARTNER TODO: verify current model id and prices before setting verified=true",
+      "verified": true,
+      "verified_at": "2026-11-23",
+      "input_usd_per_million": 0.10,
+      "output_usd_per_million": 0.50,
+      "cached_input_usd_per_million": 0.01,
+      "cache_write_usd_per_million": 0.125,
+      "pricing_source": "https://developers.openai.com/api/docs/models/gpt-6-luna",
+      "verification_note": "Replaces unavailable gpt-4.1-mini as the smaller model. Chat Completions verified; provider returned this alias and no dated revision. Local input tokens are estimated with o200k_base.",
       "settings": {
-        "max_tokens": 2048,
+        "max_completion_tokens": 2048,
+        "reasoning_effort": "none",
         "temperature": 0
       },
       "tokenizer": {
-        "encoding": "cl100k_base",
+        "encoding": "o200k_base",
         "revision": "tiktoken==0.12.0"
       }
     }

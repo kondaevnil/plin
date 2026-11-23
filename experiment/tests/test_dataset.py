@@ -6,7 +6,7 @@ import unittest
 from experiment.src.common import stable_hash, write_json
 from experiment.src.generate import generate_tasks
 from experiment.src.serialize import layout_valid, serialize_tasks
-from experiment.src.validate import analyzer_verified, validate_tasks
+from experiment.src.validate import analyzer_verified, approved_review, validate_tasks
 
 
 class DatasetTests(unittest.TestCase):
@@ -48,13 +48,26 @@ class DatasetTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "smoke and pilot"):
             generate_tasks({"stage": "main", "task_count": 400})
 
+    def test_independent_review_binds_both_source_hashes(self):
+        task = self.tasks[0]
+        hashes = {label: stable_hash(sources) for label, sources in task["sources"].items()}
+        review = {"task_id": task["task_id"], "source_hashes": hashes, "decision": "approved",
+                  "reviewer": "Independent reviewer", "author": "Source author", "evidence_necessary": True,
+                  "clean_scoped_review": True, "justification": "Reviewed the defect and repaired source."}
+        self.assertEqual(approved_review(task["task_id"], hashes, [review]), review)
+        for changes in ({"author": " independent REVIEWER "}, {"source_hashes": {**hashes, "clean": "stale"}},
+                        {"justification": " "}, {"evidence_necessary": False}):
+            with self.subTest(changes=changes):
+                self.assertIsNone(approved_review(task["task_id"], hashes, [{**review, **changes}]))
+        self.assertIsNone(approved_review(task["task_id"], hashes, [review, review]))
+
     def test_pilot_quartets_instantiate_with_witnesses(self):
         from experiment.src.witness import run_witness
         config = {"stage": "pilot", "tasks_per_family": 1, "seed": 42, "target_tokens": 1200}
         tasks = generate_tasks(config)
-        self.assertEqual(len(tasks), 5)
+        self.assertEqual(len(tasks), 6)
         families = {task["family"] for task in tasks}
-        self.assertEqual(len(families), 5)
+        self.assertEqual(len(families), 6)
         for task in tasks:
             self.assertTrue(task["task_id"].endswith("_p01"))
             buggy, clean = task["sources"]["buggy"], task["sources"]["clean"]
