@@ -196,8 +196,11 @@ def run_experiment(rendered_path, validation_path, models_path, prompt_path, out
             raise ValueError("Expected-request manifest belongs to a different plan")
     else:
         write_jsonl(expected_path, expected)
-        with expected_path.open("rb") as stream:
-            os.fsync(stream.fileno())
+        descriptor = os.open(expected_path, os.O_RDWR)
+        try:
+            os.fsync(descriptor)
+        finally:
+            os.close(descriptor)
     lock = threading.Lock()
     next_start = [0.0]
 
