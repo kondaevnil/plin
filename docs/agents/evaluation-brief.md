@@ -15,30 +15,46 @@ Take the accepted pilot dataset through live inference, mechanical scoring, anal
 
 ## Step 1 — verify models and freeze the budget
 
-- Pick two model families (exact product IDs, e.g. one OpenAI and one Google/Anthropic model). Record for each: exact `model_id` sent to the API, HTTPS endpoint, context window (contexts are ~8k reference tokens; confirm the native tokenizer fit plus 2,048 output), `input_usd_per_million`, `output_usd_per_million`, `tokenizer {encoding, revision}` matching installed tiktoken, `settings` (exactly one of `max_tokens`/`max_completion_tokens` plus supported decoding fields; omit unsupported ones — omission records provider defaults).
-- Set `"verified": true`, `"verified_at": "<date>"` only after a human has checked access, pricing, and terms. API keys go in environment variables named by `api_key_env`; never in files.
-- Raise `max_cost_usd` to a real ceiling. Worst-case preflight: the runner reserves `native_input + 256 framing + output cap` per attempt for all attempts of all requests (480 requests at repetitions=1; expect roughly 480 x ~10k input + 480 x 2k output tokens — compute the actual ceiling from the runner's own preflight message and have the human approve it).
+Two provider configs exist so each partner runs their own half without the other's key: `configs/models-glm.json` (glm-4.6 + glm-4.7-flash, key in `ZAI_API_KEY`) and `configs/models-openai.json` (gpt-4.1 + gpt-4.1-mini, key in `OPENAI_API_KEY`). Both share the same dataset, so analyses merge afterwards.
+
+- Each runner owner: confirm exact model IDs and current per-million prices, fix any `PARTNER TODO` notes, then set `"verified": true`, `"verified_at": "<date>"` — a human attestation, not a formality. API keys go in environment variables named by `api_key_env`; never in files.
+- GLM entries set `"thinking": {"type": "disabled"}` — GLM-4.6 reasons by default and thinking tokens would consume the 2,048 output cap before the JSON answer; this setting is whitelisted and validated by `run.prepare_jobs`.
+- The free flash model carries a nominal 0.001 price (the preflight requires positive prices); actual cost is $0 — note this when reconciling spend.
+- Set a real `max_cost_usd` per config. Worst-case preflight: the runner reserves `native_input + 256 framing + output cap` per attempt for all attempts of all requests (240 requests per config; expect roughly 240 x ~10k input + 240 x 2k output tokens — read the numbers off the runner's own preflight rejection if the ceiling bites).
 - Decide the fenced-JSON policy BEFORE the first call: `run.parse_response` accepts only bare JSON; models frequently wrap in ```json fences. If you enable fence stripping, change `parse_response` with a test, record it in `DEVIATIONS.md`, and note that it changes the run hash (new output directory). Otherwise invalid outputs are counted, never retried.
 
-## Step 2 — run live inference
+## Step 2 — run live inference (per partner)
 
 ```sh
-$env:EXPERIMENT_API_KEY="<key>"  # or the per-model env vars configured in models.json
-python -m experiment.src.run --mode live --rendered experiment/runs/pilot-v1/rendered.jsonl --validation experiment/runs/pilot-v1/validation.jsonl --models experiment/configs/models.json --prompt experiment/prompts/review_v1.txt --output experiment/runs/pilot-live/requests.jsonl
+$env:ZAI_API_KEY="<key>"   # GLM partner
+python -m experiment.src.run --mode live --rendered experiment/runs/pilot-v1/rendered.jsonl --validation experiment/runs/pilot-v1/validation.jsonl --models experiment/configs/models-glm.json --prompt experiment/prompts/review_v1.txt --output experiment/runs/pilot-live-glm/requests.jsonl
 ```
 
-- Live mode refuses to start unless every rendered context hash is bound to an accepted validation row and each model is verified — do not weaken these checks.
-- Changing models.json, the prompt, the dataset, or mode changes the run hash; a live run therefore needs its own output path (`pilot-live/`). Never overwrite the mock run's artifacts.
+```sh
+$env:OPENAI_API_KEY="<key>"   # OpenAI partner
+python -m experiment.src.run --mode live --rendered experiment/runs/pilot-v1/rendered.jsonl --validation experiment/runs/pilot-v1/validation.jsonl --models experiment/configs/models-openai.json --prompt experiment/prompts/review_v1.txt --output experiment/runs/pilot-live-openai/requests.jsonl
+```
+
+- Each config is a separate run hash: separate output directories (`pilot-live-glm/`, `pilot-live-openai/`), each with its own expected-manifest, intent journal, and attempts preserved together. The mock run under `pilot-v1/` is never touched.
 - The runner journals an intent before every attempt, fsyncs outcomes, retries only transport failures (429/5xx/timeouts) with unchanged payloads, and blocks resumption while any intent is unresolved (a crash mid-request requires reconciling provider billing before restarting; never delete intents).
 - Monitor once mid-run: transport failure rate, `finish_reason` distribution (`length` means the 2,048 cap truncated JSON — that is data, do not retune mid-run), latency, and spend vs the ceiling. Abort above the ceiling; resume is safe.
 
-## Step 3 — mechanical scoring and analysis
+## Step 3 — mechanical scoring and analysis (merged)
+
+Score each half with its own expected manifest, then concatenate the scored files before analysis — both halves share the same dataset hash, and analysis groups by model:
 
 ```sh
-python -m experiment.src.mechanical_review --requests experiment/runs/pilot-live/requests.jsonl --tasks experiment/runs/pilot-v1/tasks.jsonl --output experiment/runs/pilot-live/adjudications.jsonl
-python -m experiment.src.score --requests experiment/runs/pilot-live/requests.jsonl --adjudications experiment/runs/pilot-live/adjudications.jsonl --expected experiment/runs/pilot-live/requests.jsonl.expected.jsonl --output experiment/runs/pilot-live/scored.jsonl --review-queue experiment/runs/pilot-live/review_queue.jsonl
-python -m experiment.src.analyze --scored experiment/runs/pilot-live/scored.jsonl --output experiment/runs/pilot-live/analysis.json
-python -m experiment.src.report --analysis experiment/runs/pilot-live/analysis.json --tasks experiment/runs/pilot-v1/tasks.jsonl --rendered experiment/runs/pilot-v1/rendered.jsonl --validation experiment/runs/pilot-v1/validation.jsonl --output experiment/runs/pilot-live/report.md
+python -m experiment.src.mechanical_review --requests experiment/runs/pilot-live-glm/requests.jsonl --tasks experiment/runs/pilot-v1/tasks.jsonl --output experiment/runs/pilot-live-glm/adjudications.jsonl
+python -m experiment.src.score --requests experiment/runs/pilot-live-glm/requests.jsonl --adjudications experiment/runs/pilot-live-glm/adjudications.jsonl --expected experiment/runs/pilot-live-glm/requests.jsonl.expected.jsonl --output experiment/runs/pilot-live-glm/scored.jsonl
+python -m experiment.src.mechanical_review --requests experiment/runs/pilot-live-openai/requests.jsonl --tasks experiment/runs/pilot-v1/tasks.jsonl --output experiment/runs/pilot-live-openai/adjudications.jsonl
+python -m experiment.src.score --requests experiment/runs/pilot-live-openai/requests.jsonl --adjudications experiment/runs/pilot-live-openai/adjudications.jsonl --expected experiment/runs/pilot-live-openai/requests.jsonl.expected.jsonl --output experiment/runs/pilot-live-openai/scored.jsonl
+```
+
+Concatenate (order does not matter; IDs are hash-bound per run):
+```sh
+Get-Content experiment/runs/pilot-live-glm/scored.jsonl, experiment/runs/pilot-live-openai/scored.jsonl | Set-Content experiment/runs/pilot-live-merged/scored.jsonl
+python -m experiment.src.analyze --scored experiment/runs/pilot-live-merged/scored.jsonl --output experiment/runs/pilot-live-merged/analysis.json
+python -m experiment.src.report --analysis experiment/runs/pilot-live-merged/analysis.json --tasks experiment/runs/pilot-v1/tasks.jsonl --rendered experiment/runs/pilot-v1/rendered.jsonl --validation experiment/runs/pilot-v1/validation.jsonl --output experiment/runs/pilot-live-merged/report.md
 ```
 
 - `mechanical_review` adjudicates parse-ok rows only; invalid and missing responses stay pending and are excluded from usable outcomes but reported as invalid-output/missing counts. Never synthesize adjudications for them.

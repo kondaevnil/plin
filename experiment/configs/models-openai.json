@@ -1,0 +1,48 @@
+{
+  "seed": 42,
+  "concurrency": 2,
+  "requests_per_minute": 60,
+  "max_retries": 2,
+  "retry_backoff_seconds": 1,
+  "timeout_seconds": 120,
+  "max_cost_usd": 25,
+  "repetitions": 1,
+  "models": [
+    {
+      "model_id": "gpt-4.1",
+      "endpoint": "https://api.openai.com/v1/chat/completions",
+      "api_key_env": "OPENAI_API_KEY",
+      "verified": false,
+      "verified_at": null,
+      "input_usd_per_million": 2.0,
+      "output_usd_per_million": 8.0,
+      "pricing_note": "PARTNER TODO: verify current model id and prices on platform.openai.com before setting verified=true; adjust settings if the chosen model requires max_completion_tokens instead of max_tokens",
+      "settings": {
+        "max_tokens": 2048,
+        "temperature": 0
+      },
+      "tokenizer": {
+        "encoding": "cl100k_base",
+        "revision": "tiktoken==0.12.0"
+      }
+    },
+    {
+      "model_id": "gpt-4.1-mini",
+      "endpoint": "https://api.openai.com/v1/chat/completions",
+      "api_key_env": "OPENAI_API_KEY",
+      "verified": false,
+      "verified_at": null,
+      "input_usd_per_million": 0.4,
+      "output_usd_per_million": 1.6,
+      "pricing_note": "PARTNER TODO: verify current model id and prices before setting verified=true",
+      "settings": {
+        "max_tokens": 2048,
+        "temperature": 0
+      },
+      "tokenizer": {
+        "encoding": "cl100k_base",
+        "revision": "tiktoken==0.12.0"
+      }
+    }
+  ]
+}

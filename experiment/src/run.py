@@ -111,9 +111,12 @@ def prepare_jobs(rendered, validation, config, prompt, mode):
     jobs = []
     for model in models:
         settings = model["settings"]
-        allowed = {"max_tokens", "max_completion_tokens", "temperature", "top_p", "seed", "reasoning_effort"}
+        allowed = {"max_tokens", "max_completion_tokens", "temperature", "top_p", "seed", "reasoning_effort", "thinking"}
         if set(settings) - allowed or ("max_tokens" in settings) == ("max_completion_tokens" in settings):
             raise ValueError("Settings require one output cap and only supported decoding fields")
+        thinking = settings.get("thinking")
+        if thinking is not None and (not isinstance(thinking, dict) or thinking.get("type") not in {"enabled", "disabled"}):
+            raise ValueError("thinking must be an object with type enabled or disabled")
         output_tokens = settings.get("max_tokens", settings.get("max_completion_tokens"))
         if type(output_tokens) is not int or output_tokens < 1:
             raise ValueError("Output token cap must be a positive integer")

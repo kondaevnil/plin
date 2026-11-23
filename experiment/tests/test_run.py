@@ -57,6 +57,13 @@ class InferenceTests(unittest.TestCase):
             self.assertIsNone(parse_response(json.dumps({"bugs": [{**bug, **change}]})))
         self.assertIsNone(parse_response('```json\n{"bugs": []}\n```'))
 
+    def test_thinking_setting_is_validated(self):
+        self.config["models"][0]["settings"]["thinking"] = {"type": "disabled"}
+        self.assertEqual(len(prepare_jobs(self.rendered, [], self.config, "prompt", "mock")), 4)
+        self.config["models"][0]["settings"]["thinking"] = {"type": "on"}
+        with self.assertRaisesRegex(ValueError, "thinking"):
+            prepare_jobs(self.rendered, [], self.config, "prompt", "mock")
+
     def test_live_requires_matching_accepted_contexts(self):
         with self.assertRaisesRegex(ValueError, "accepted validation"):
             prepare_jobs(self.rendered, [], self.config, "prompt", "live")
