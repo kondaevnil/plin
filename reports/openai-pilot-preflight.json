@@ -1,0 +1,119 @@
+{
+  "type": "offline planning estimate, no provider usage measured",
+  "checked_on": "2026-11-23",
+  "revision": "8dd8616462dfdb46dd7557f752d05224084a2df2",
+  "input_file_sha256": {
+    "experiment/configs/pilot.json": "78ff4df5faecd1dc50f5daee35fbb12ec32edec907b325ee4829057f43ba0c81",
+    "experiment/configs/models-openai.json": "a18784c3533c3c828a16c716d22de663d429ffa467b666e3180ac514733562a3",
+    "experiment/prompts/review_v1.txt": "d389bf0120ffb5e442db485caf47597237799e0fc89d59740c3e4ac6c29005e8"
+  },
+  "dataset_seed": 42,
+  "request_order_seed": 42,
+  "tiktoken_version": "0.12.0",
+  "render_hash": "1ac1bc6de9b26583ee862031077e88d5bc8ea04c3325f117e17780de2398e158",
+  "rendered_contexts": 240,
+  "rendered_contexts_by_family": {
+    "command_injection": 48,
+    "incompatible_override": 48,
+    "path_injection": 48,
+    "sql_injection": 48,
+    "wrong_call_arguments": 48
+  },
+  "reference_code_tokens_min": 7766,
+  "reference_code_tokens_max": 7848,
+  "framing_allowance_tokens_per_attempt": 256,
+  "max_attempts": 3,
+  "configured_ceiling_usd": 25,
+  "user_ceiling_usd": 100,
+  "models": [
+    {
+      "model_id": "gpt-4.1",
+      "logical_requests": 240,
+      "documented_input_usd_per_million": 2.0,
+      "documented_output_usd_per_million": 8.0,
+      "configured_tokenizer": "cl100k_base",
+      "native_tokenizer": "o200k_base",
+      "native_input_tokens_min": 8107,
+      "native_input_tokens_max": 8189,
+      "framed_input_tokens_one_attempt_each": 2018410,
+      "output_cap_tokens_one_attempt_each": 491520,
+      "reserve_one_attempt_each_usd": 7.96898,
+      "reserve_all_attempts_usd": 23.90694
+    },
+    {
+      "model_id": "gpt-4.1-mini",
+      "logical_requests": 240,
+      "documented_input_usd_per_million": 0.4,
+      "documented_output_usd_per_million": 1.6,
+      "configured_tokenizer": "cl100k_base",
+      "native_tokenizer": "o200k_base",
+      "native_input_tokens_min": 8107,
+      "native_input_tokens_max": 8189,
+      "framed_input_tokens_one_attempt_each": 2018410,
+      "output_cap_tokens_one_attempt_each": 491520,
+      "reserve_one_attempt_each_usd": 1.593796,
+      "reserve_all_attempts_usd": 4.781388
+    }
+  ],
+  "total_reserve_one_attempt_each_usd": 9.562776,
+  "total_reserve_all_attempts_usd": 28.688328,
+  "live_generation_requests": 0,
+  "actual_generation_spend_usd": 0,
+  "metadata_http_status": {
+    "gpt-4.1": 404,
+    "gpt-4.1-mini": 404,
+    "gpt-4.1-2025-04-14": 404,
+    "gpt-4.1-mini-2025-04-14": 404
+  },
+  "actual_live_samples_per_cell": 0,
+  "smoke": {
+    "status": "smoke_offline",
+    "stage_config": {
+      "a_anchor": 0.875,
+      "far_distance": [
+        0.65,
+        0.8
+      ],
+      "length_tolerance": 0.005,
+      "near_distance": [
+        0.05,
+        0.125
+      ],
+      "seed": 42,
+      "stage": "smoke",
+      "target_tokens": 8000,
+      "task_count": 3,
+      "tokenizer": "cl100k_base",
+      "tokenizer_version": "0.12.0"
+    },
+    "analysis_seed": 20261111,
+    "tasks": 3,
+    "accepted_tasks": 0,
+    "contexts": 12,
+    "mock_attempts": 24,
+    "scored": 24,
+    "reference_analyzer_switch_by_task": {
+      "sql_001": true,
+      "call_001": true,
+      "resource_001": false
+    },
+    "codeql_cli": "2.27.5",
+    "codeql_python_queries": "1.9.1",
+    "codeql_query_pack_revision": "ceeaafac4e629e0e39de04d40c719d7d18b4b612",
+    "codeql_osx64_bundle_sha256": "c671dd6956a604a189aa43827c54d2cff974b7dfcb10290a7ced4d3e3f52fade",
+    "pylint": "4.0.4",
+    "manifest_sha256": "3be573323f8db4ee1e05f4d799bf155b77ef7b6df79ca8a1f5db9a2359fb62b3",
+    "stable_on_resume_sha256": {
+      "requests.jsonl": "ca6a6c6cb51bce9efaba66ddb187a15e65825ab28d2524bca090805d4cc113b2",
+      "requests.jsonl.intents.jsonl": "9eed4f90ab78613a01c064d8899abfcd4dde4e5e8a702135bb22572bed4175d3",
+      "requests.jsonl.expected.jsonl": "8c50447ff61750b4de42d575a2fbd5d085d16e3e5c6f42e2d7b800be7b16d904"
+    },
+    "revision": "d21f79bb2399d9e1dbd403fc77c588f8febc0bda"
+  },
+  "local_tests": {
+    "pr_1_passed": 23,
+    "pr_9_passed": 28,
+    "report_branch_passed": 30
+  },
+  "synced_main_revision": "a5b4ffd0f9f933731261722339d20fd9369de022"
+}
