@@ -90,7 +90,7 @@ def send_request(model, payload, timeout):
         choice = envelope["choices"][0]
         return {"raw_response": choice["message"]["content"], "finish_reason": choice.get("finish_reason"),
                 "usage": envelope.get("usage", {}), "provider_request_id": request_id or envelope.get("id"),
-                "resolved_model_id": envelope.get("model")}
+                "resolved_model_id": envelope.get("model"), "service_tier": envelope.get("service_tier")}
     except (json.JSONDecodeError, KeyError, IndexError, TypeError):
         return {"raw_response": text, "finish_reason": None, "usage": {}, "provider_request_id": request_id,
                 "envelope_error": True}

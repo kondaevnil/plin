@@ -70,6 +70,9 @@ class Ledger:
             request_id = row["request_id"]
             self.attempt_count[request_id] = max(row["attempt"], self.attempt_count[request_id])
         self.charged = sum(row["usage_cost_usd"] for row in read_json(root / "access.json"))
+        if (root / "flex-check.json").exists():
+            self.charged += sum(row["cost_usd"] if row["cost_usd"] is not None else 0.05
+                                for row in read_json(root / "flex-check.json"))
         self.charged += sum(row["reserved_usd"] if row["cost_usd"] is None else row["cost_usd"] for row in self.history)
         self.reserved = 0
         self.lock = threading.Lock()
@@ -117,9 +120,11 @@ class Ledger:
                     raise RuntimeError("Further API dispatch stopped after an accounting anomaly")
                 append_durable(self.intents, dict(meta, attempt=number, reserved_usd=bound))
             start = time.monotonic()
-            result = send_request(model, job["payload"], 180)
+            result = send_request(model, job["payload"], 900 if job["payload"].get("service_tier") == "flex" else 180)
             duration = time.monotonic() - start
             cost = usage_cost(result.get("usage"), model)
+            if cost is not None and result.get("service_tier") == "flex":
+                cost *= 0.5
             if cost is None and result.get("error") in {"HTTP 400", "HTTP 401", "HTTP 403", "HTTP 404", "HTTP 429"}:
                 cost = 0.0
             reported = result.get("usage", {})
@@ -208,16 +213,19 @@ def approved_projects(root, projects, model_id):
             and review.get("source_hash") == project["content_hash"] and review.get("provider_request_id")]
 
 
-def benchmark_jobs(project, cores, config, prompt, round_index, models, encoder, phase):
+def benchmark_jobs(project, cores, config, prompt, round_index, models, encoder, phase, routing):
     for row in contexts(project, cores, config, prompt, round_index, encoder):
         content = row.pop("context")
         for model in models:
+            settings = dict(model["settings"])
+            if routing == "flex":
+                settings["service_tier"] = "flex"
             yield make_job(dict(row, phase=phase, round=round_index), model,
                            [{"role": "system", "content": prompt}, {"role": "user", "content": content}],
-                           model["settings"], encoder)
+                           settings, encoder)
 
 
-def run_projects(ledger, projects, cores, config, prompt, round_index, models, encoder, phase):
+def run_projects(ledger, projects, cores, config, prompt, round_index, models, encoder, phase, routing="default"):
     funded = []
     batch_size = config["max_parallel_projects"]
 
@@ -229,7 +237,7 @@ def run_projects(ledger, projects, cores, config, prompt, round_index, models, e
         lanes = defaultdict(list)
         for project in projects[start:start + batch_size]:
             name = project["release"]["project"]
-            jobs = list(benchmark_jobs(project, cores, config, prompt, round_index, models, encoder, phase))
+            jobs = list(benchmark_jobs(project, cores, config, prompt, round_index, models, encoder, phase, routing))
             eligible = ledger.admit(jobs)
             if eligible is None:
                 break
@@ -248,7 +256,7 @@ def run_projects(ledger, projects, cores, config, prompt, round_index, models, e
             remaining = projects[len(funded):]
             if not lanes or not remaining:
                 break
-            funded += run_projects(ledger, remaining, cores, config, prompt, round_index, models, encoder, phase)
+            funded += run_projects(ledger, remaining, cores, config, prompt, round_index, models, encoder, phase, routing)
             break
     return funded
 
@@ -279,10 +287,33 @@ def tuning_result(rows, cores, phase, model_ids):
             "scored_recall_cells": sum(all(model in results for model in model_ids) for results in groups.values())}
 
 
+def funding_estimate(rows, tuning_round, prior, requested):
+    paid = [row for row in rows if row["phase"] == f"pilot-{tuning_round}"]
+    n = len({row["project"] for row in paid})
+    if not n:
+        raise ValueError("No measured pilot usage for a main-run estimate")
+    by_model = defaultdict(Counter)
+    for row in paid:
+        usage = row.get("usage", {})
+        details = usage.get("prompt_tokens_details", {})
+        by_model[row["model_id"]].update({
+            "attempts": 1, "input_tokens": usage.get("prompt_tokens", 0),
+            "cached_input_tokens": details.get("cached_tokens", 0),
+            "cache_write_tokens": details.get("cache_write_tokens", 0),
+            "output_tokens": usage.get("completion_tokens", 0),
+            "charged_usd": row["reserved_usd"] if row["cost_usd"] is None else row["cost_usd"],
+        })
+    mean = sum(value["charged_usd"] for value in by_model.values()) / n
+    return {"pilot_projects": n, "measured_usage": dict(by_model), "prior_charged_upper_usd": prior,
+            "requested_main_projects": requested, "projected_total_usd": prior + mean * requested,
+            "measured_usd_per_project": mean}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--phase", choices=("audit", "pilot", "main"), required=True)
+    parser.add_argument("--extend", action="store_true", help="Audit additional frozen backgrounds after tuning")
     args = parser.parse_args()
     root = args.root
     config = read_json("experiment/configs/long-context-openai.json")
@@ -306,9 +337,21 @@ def main():
     manifest = root / "locked-config.json"
     if manifest.exists():
         prior = read_json(manifest)
-        prior.pop("commit")
+        base_commit = prior.pop("commit")
+        prior.pop("extensions", None)
         if prior != header:
-            raise ValueError("Experiment inputs differ from the saved manifest")
+            old_projects = prior.pop("project_hashes")
+            new_projects = header["project_hashes"]
+            extension_ok = (args.extend and args.phase == "audit" and (root / "tuning.json").exists()
+                            and all(new_projects.get(name) == digest for name, digest in old_projects.items())
+                            and prior == {key: value for key, value in header.items() if key != "project_hashes"})
+            if not extension_ok:
+                raise ValueError("Experiment inputs differ from the saved manifest")
+            extensions = read_json(manifest).get("extensions", [])
+            revisions = {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                         "project_hashes": {name: digest for name, digest in new_projects.items()
+                                             if name not in old_projects}}
+            write_json(manifest, dict(header, commit=base_commit, extensions=[*extensions, revisions]))
     else:
         write_json(manifest, dict(header, commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()))
     ledger = Ledger(root, config)
@@ -319,6 +362,9 @@ def main():
     random.Random(config["seed"]).shuffle(candidates)
     size = config["minimum_pilot_projects"]
     tuning_path = root / "tuning.json"
+    proven_flex = {row["model_id"] for row in read_json(root / "flex-check.json")
+                   if row.get("service_tier") == "flex" and row.get("status") == 200} if (root / "flex-check.json").exists() else set()
+    routing = "flex" if proven_flex == {model["model_id"] for model in models} else "default"
     if args.phase == "pilot":
         results = []
         for i, count in enumerate(config["decoys_per_family_by_round"]):
@@ -326,11 +372,12 @@ def main():
             held_out = candidates[i * size:(i + 1) * size]
             if len(held_out) != size:
                 raise ValueError("Insufficient verified projects to tune all cells")
-            used = run_projects(ledger, held_out, cores, config, prompt, i, models, encoder, phase)
+            tier = routing if i else "default"
+            used = run_projects(ledger, held_out, cores, config, prompt, i, models, encoder, phase, tier)
             if len(used) != size:
                 raise ValueError("Insufficient reserve for a balanced tuning block")
             observed = tuning_result(ledger.history, cores, phase, [model["model_id"] for model in models])
-            results.append(dict(observed, projects=used, round=i, decoys_per_family=count))
+            results.append(dict(observed, projects=used, round=i, decoys_per_family=count, routing=tier))
             write_json(tuning_path, results)
             print(phase, "saturated cells", len(observed["saturated"]), flush=True)
             if not observed["saturated"]:
@@ -338,8 +385,22 @@ def main():
     else:
         tuning = read_json(tuning_path)
         ruled_out = {project for row in tuning for project in row["projects"]}
-        ranked = [project for project in candidates if project["release"]["project"] not in ruled_out][:config["target_projects"]]
-        funded = run_projects(ledger, ranked, cores, config, prompt, tuning[-1]["round"], models, encoder, "main")
+        eligible = {project["release"]["project"]: project for project in candidates
+                    if project["release"]["project"] not in ruled_out}
+        plan_path = root / "main-plan.json"
+        if plan_path.exists():
+            main_plan = read_json(plan_path)
+        else:
+            main_plan = {"commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                         "round": tuning[-1]["round"], "routing": routing,
+                         "projects": list(eligible)[:config["target_projects"]],
+                         "funding_estimate": funding_estimate(ledger.history, tuning[-1]["round"], ledger.charged,
+                                                              config["target_projects"])}
+            write_json(plan_path, main_plan)
+        print("Funding estimate", json.dumps(main_plan["funding_estimate"]), flush=True)
+        ranked = [eligible[name] for name in main_plan["projects"]]
+        funded = run_projects(ledger, ranked, cores, config, prompt, tuning[-1]["round"], models, encoder, "main",
+                              main_plan["routing"])
         write_json(root / "main-projects.json", {"selected": funded, "eligible_ranked": [p["release"]["project"] for p in ranked],
                                                 "upper_spend_usd": ledger.charged})
         if not funded:

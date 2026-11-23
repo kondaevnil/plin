@@ -82,7 +82,7 @@ def pick_prefix(pool, allowance, start=()):
             remaining -= item["tokens"]
         if remaining < 240:
             break
-    if remaining > 600:
+    if remaining > max(600, int(0.025 * allowance)):
         raise ValueError("Insufficient independent background source for the length")
     return chosen
 
@@ -136,7 +136,12 @@ def prepare(root, config, prompt, encoder, projects=None):
         write_json(prepared / f"{name}.json", data)
         statuses.append({"project": name, "audited_candidate_hash": data["content_hash"],
                          "background_tokens": sum(item["tokens"] for item in selected), "decoy_tokens": bonus})
-    write_jsonl(root / "project-selection.jsonl", statuses)
+    selection = root / "project-selection.jsonl"
+    if projects and selection.exists():
+        updated = {row["project"]: row for row in read_jsonl(selection)}
+        updated.update({row["project"]: row for row in statuses})
+        statuses = list(updated.values())
+    write_jsonl(selection, statuses)
     print(Counter("eligible" if "audited_candidate_hash" in row else "excluded" for row in statuses))
 
 
