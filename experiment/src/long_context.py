@@ -8,6 +8,7 @@ import re
 import tiktoken
 
 from .common import read_json, read_jsonl, stable_hash, write_json, write_jsonl
+from .generate import generate_tasks
 from .serialize import format_block
 from .validate import analyzer_verified
 
@@ -63,6 +64,20 @@ def core_evidence(root, config):
         if any(set(files) != {task["a_block_id"], task["b_block_id"]} for files in task["sources"].values()):
             raise ValueError("A core must contain exactly the entry module and moving evidence")
     return by_family
+
+
+def build_cores(scope):
+    cores = []
+    for task in generate_tasks({"stage": "pilot", "seed": 42, "target_tokens": 1200, "tasks_per_family": 1}):
+        if task["family"] not in scope:
+            continue
+        selected = {task["a_block_id"], task["b_block_id"]}
+        for label in task["sources"]:
+            task["sources"][label] = {name: source for name, source in task["sources"][label].items() if name in selected}
+            task["blocks"][label] = [item for item in task["blocks"][label] if item["file"] in selected]
+        task["source_revision"] = stable_hash(task["sources"])
+        cores.append(task)
+    return cores
 
 
 def eligible_blocks(project):
@@ -178,10 +193,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--config", type=Path, default=Path("experiment/configs/long-context-openai.json"))
+    parser.add_argument("--make-cores", action="store_true", help="Write the three core pairs before analyzer verification")
     parser.add_argument("projects", nargs="*")
     args = parser.parse_args()
-    prompt = PROMPT_HEADER + Path("experiment/prompts/review_v1.txt").read_text(encoding="utf-8")
-    prepare(args.root, read_json(args.config), prompt, tiktoken.get_encoding("o200k_base"), args.projects)
+    config = read_json(args.config)
+    if args.make_cores:
+        args.root.mkdir(parents=True, exist_ok=True)
+        target = args.root / "core-tasks.jsonl"
+        cores = build_cores(config["scope"])
+        if target.exists() and read_jsonl(target) != cores:
+            raise ValueError("Core source already exists with another revision")
+        write_jsonl(target, cores)
+    else:
+        prompt = PROMPT_HEADER + Path("experiment/prompts/review_v1.txt").read_text(encoding="utf-8")
+        prepare(args.root, config, prompt, tiktoken.get_encoding("o200k_base"), args.projects)
 
 
 if __name__ == "__main__":
