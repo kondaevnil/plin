@@ -23,6 +23,10 @@ The first tokenizer use downloads the `cl100k_base` vocabulary to the standard t
 
 `experiment/configs/pilot.json` and `main.json` record planned allocations; generation rejects these stages until independently designed, analyzer-verified templates exist. JSON replaces the protocol's proposed YAML configuration format to avoid a configuration dependency.
 
+## Results
+
+- **GLM pilot half (Nov 2026)**: first live evaluation — glm-4.6 + glm-4.5-air over 60 accepted quartets, 480 requests, $2.40. Ordinary recall at ceiling for both models (glm-4.6 100% near and far; glm-4.5-air 97% near / 100% far); no detectable distance effect at 8k tokens; the strict-proxy hint on air (−7 pp, 2 discordant pairs, p=0.5) is underpowered. Artifacts and the full outcome report: [experiment/results/glm-pilot/](experiment/results/glm-pilot/report.md). Endpoint: `docs/agents/evaluation-brief.md` governs the OpenAI half and merged analysis.
+
 ## Scientific gates
 
 Candidate validation records rejection reasons instead of claiming dataset acceptance. Live inference requires accepted validation bound to the exact context hashes, reproduced pinned analyzer results, independent source review, and verified model configuration. See [dataset notes](docs/agents/dataset.md) for analyzer/review artifact formats and [inference notes](docs/agents/inference.md) for live preflight and resume behavior. API keys stay in environment variables.
