@@ -16,7 +16,7 @@
       "verified_at": null,
       "input_usd_per_million": 0.001,
       "output_usd_per_million": 0.001,
-      "pricing_note": "free tier on the OpenCode Zen gateway; nominal positive price kept only for the >0 preflight check",
+      "pricing_note": "free tier on the OpenCode Zen gateway; PROBED 2026-11-24: gateway requires a browser-like User-Agent (Cloudflare 1010 otherwise), then returns 429 FreeUsageLimitError when the account's free quota is exhausted; beam-free is region-blocked (403). A 240-request batch needs OpenCode Go or a fresh account with quota; nominal positive price kept only for the >0 preflight check",
       "settings": {
         "max_tokens": 4096,
         "temperature": 0
@@ -34,7 +34,7 @@
       "verified_at": null,
       "input_usd_per_million": 0.001,
       "output_usd_per_million": 0.001,
-      "pricing_note": "free tier on the OpenCode Zen gateway; nominal positive price kept only for the >0 preflight check",
+      "pricing_note": "free tier on the OpenCode Zen gateway; PROBED 2026-11-24: gateway requires a browser-like User-Agent (Cloudflare 1010 otherwise), then returns 429 FreeUsageLimitError when the account's free quota is exhausted; beam-free is region-blocked (403). A 240-request batch needs OpenCode Go or a fresh account with quota; nominal positive price kept only for the >0 preflight check",
       "settings": {
         "max_tokens": 4096,
         "temperature": 0
@@ -52,7 +52,7 @@
       "verified_at": null,
       "input_usd_per_million": 0.001,
       "output_usd_per_million": 0.001,
-      "pricing_note": "free tier on the OpenCode Zen gateway; nominal positive price kept only for the >0 preflight check",
+      "pricing_note": "free tier on the OpenCode Zen gateway; PROBED 2026-11-24: gateway requires a browser-like User-Agent (Cloudflare 1010 otherwise), then returns 429 FreeUsageLimitError when the account's free quota is exhausted; beam-free is region-blocked (403). A 240-request batch needs OpenCode Go or a fresh account with quota; nominal positive price kept only for the >0 preflight check",
       "settings": {
         "max_tokens": 4096,
         "temperature": 0

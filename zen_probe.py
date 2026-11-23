@@ -26,7 +26,9 @@ for model in models:
                "max_tokens": 4096, "temperature": 0}
     body = json.dumps(payload).encode()
     request = urllib.request.Request(URL, data=body, headers={
-        "Authorization": "Bearer " + KEY, "Content-Type": "application/json"})
+        "Authorization": "Bearer " + KEY, "Content-Type": "application/json",
+        "User-Agent": "evidence-relocation-experiment/0.1 (research script)",
+        "Accept": "application/json"})
     try:
         with urllib.request.urlopen(request, timeout=180) as response:
             data = json.loads(response.read().decode("utf-8", "replace"))
