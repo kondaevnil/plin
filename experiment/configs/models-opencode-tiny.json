@@ -1,0 +1,30 @@
+{
+  "seed": 42,
+  "concurrency": 4,
+  "requests_per_minute": 60,
+  "max_retries": 2,
+  "retry_backoff_seconds": 1,
+  "timeout_seconds": 180,
+  "max_cost_usd": 5,
+  "repetitions": 1,
+  "models": [
+    {
+      "model_id": "gpt-5.4-nano",
+      "endpoint": "https://opencode.ai/zen/v1/chat/completions",
+      "api_key_env": "OPENCODE_API_KEY",
+      "verified": true,
+      "verified_at": "2026-11-24",
+      "input_usd_per_million": 0.2,
+      "output_usd_per_million": 1.25,
+      "pricing_note": "OpenCode Zen gateway rate; probe-verified 2026-11-24 (200, valid JSON on a far context, ~$0.003); delegated attestation at owner request; muse-ember-1.0 is region-blocked and qwen3.8-flash timed out on this account, so nano runs alone",
+      "settings": {
+        "max_tokens": 4096,
+        "temperature": 0
+      },
+      "tokenizer": {
+        "encoding": "cl100k_base",
+        "revision": "tiktoken==0.12.0"
+      }
+    }
+  ]
+}
