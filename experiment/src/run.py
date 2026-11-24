@@ -75,7 +75,8 @@ def send_request(model, payload, timeout):
     body = json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()
     request = urllib.request.Request(
         model["endpoint"], data=body,
-        headers={"Authorization": "Bearer " + os.environ[model["api_key_env"]], "Content-Type": "application/json"},
+        headers={"Authorization": "Bearer " + os.environ[model["api_key_env"]], "Content-Type": "application/json",
+                 "User-Agent": "evidence-relocation-experiment/0.1", "Accept": "application/json"},
     )
     try:
         with urllib.request.build_opener(NoRedirect).open(request, timeout=timeout) as response:
