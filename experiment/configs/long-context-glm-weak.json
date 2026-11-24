@@ -1,0 +1,15 @@
+{
+  "seed": 20261123,
+  "lengths": [32768, 65536],
+  "length_tolerance": 0.03,
+  "positions": {"near": 0.15, "middle": 0.50, "far": 0.85},
+  "position_tolerance": 0.045,
+  "decoys_per_family_by_round": [3, 6, 12, 18],
+  "target_projects": 30,
+  "budget_usd": 15,
+  "max_retries": 4,
+  "requests_per_minute": 60,
+  "max_parallel_projects": 6,
+  "minimum_pilot_projects": 2,
+  "scope": ["sql_injection", "wrong_call_arguments", "file_leak"]
+}

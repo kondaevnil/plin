@@ -336,11 +336,14 @@ def main():
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--phase", choices=("audit", "pilot", "main"), required=True)
     parser.add_argument("--extend", action="store_true", help="Audit additional frozen backgrounds after tuning")
+    parser.add_argument("--config", type=Path, default=Path("experiment/configs/long-context-openai.json"))
+    parser.add_argument("--models", type=Path, default=Path("experiment/configs/models-openai.json"))
+    parser.add_argument("--reviewer", type=Path, default=Path("experiment/configs/source-review-openai.json"))
     args = parser.parse_args()
     root = args.root
-    config = read_json("experiment/configs/long-context-openai.json")
-    models = read_json("experiment/configs/models-openai.json")["models"]
-    reviewer = read_json("experiment/configs/source-review-openai.json")
+    config = read_json(args.config)
+    models = read_json(args.models)["models"]
+    reviewer = read_json(args.reviewer)
     encoder = tiktoken.get_encoding("o200k_base")
     if len({reviewer["model_id"], *(model["model_id"] for model in models)}) != 3:
         raise ValueError("The source reviewer must be distinct from both models")

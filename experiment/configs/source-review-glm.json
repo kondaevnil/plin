@@ -1,0 +1,9 @@
+{
+  "model_id": "glm-4.6",
+  "endpoint": "https://api.z.ai/api/paas/v4/chat/completions",
+  "api_key_env": "ZAI_API_KEY",
+  "input_usd_per_million": 0.60,
+  "cached_input_usd_per_million": 0.11,
+  "output_usd_per_million": 2.20,
+  "pricing_source": "https://docs.z.ai/guides/overview/pricing"
+}
