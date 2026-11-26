@@ -32,6 +32,10 @@ The pilot config builds 72 candidate tasks across six families, including a file
 
 Use the frozen configuration and wheel pins in the provenance artifact to replay the corpus. Run `long_context_corpus --pins <provenance.json>` to collect the source-only backgrounds and `long_context --make-cores` to rebuild the target pairs. Run the pinned reference analyzers and runtime witnesses, then `long_context` again to prepare the backgrounds. The paid `long_context_run` phases are `audit`, `pilot`, and `main`. `long_context_analysis --adjudications` recomputes metrics and tests from the original journals and explicit verdicts without new API calls. The [outcome notes](experiment/results/openai-long-context/README.md) give the rubric and replay command. The [dataset notes](docs/agents/dataset.md) describe corpus replay. The [inference notes](docs/agents/inference.md) describe the budget and restart procedure.
 
+## Repository snapshot pilot
+
+Use the [repository pilot runbook](experiment/repository-pilot/RUNBOOK.md) to rebuild the frozen Toolz corpus, compare file order and whole-file chunking, and replay adjudicated outcomes. The offline fixture requires no model credentials.
+
 ## Scientific gates
 
 Candidate validation records rejection reasons instead of claiming dataset acceptance. Live inference requires accepted validation bound to the exact context hashes, reproduced pinned analyzer results, the configured independent or automated source-review policy, and verified model configuration. See [dataset notes](docs/agents/dataset.md) for analyzer/review artifact formats and [inference notes](docs/agents/inference.md) for live preflight and resume behavior. API keys stay in environment variables.

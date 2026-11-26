@@ -1,0 +1,7 @@
+{
+  "url": "https://github.com/pytoolz/toolz.git",
+  "browse_url": "https://github.com/pytoolz/toolz",
+  "commit": "85326bd35bd9bdda25287fffc3f0dff3fea30ab4",
+  "roots": ["toolz"],
+  "exclude": ["toolz/tests", "toolz/sandbox/tests"]
+}

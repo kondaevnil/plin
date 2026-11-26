@@ -1,0 +1,101 @@
+{
+  "files": [
+    {
+      "bytes": 284,
+      "lines": 20,
+      "path": "toolz/__init__.py",
+      "sha256": "4d839bcfdeead8dde9078d68f9a40434ceca05721da571781c62642ed7111771"
+    },
+    {
+      "bytes": 20483,
+      "lines": 780,
+      "path": "toolz/_signatures.py",
+      "sha256": "66988ddb19d4f05ba557ebd4df3b016d92beb65dfd628dd2f1add42a7fddbced"
+    },
+    {
+      "bytes": 74,
+      "lines": 5,
+      "path": "toolz/compatibility.py",
+      "sha256": "6d99383c2805f9c6cf6e75784a7cafe5b8139de1f65ccf7db4516d4f06f15635"
+    },
+    {
+      "bytes": 2688,
+      "lines": 103,
+      "path": "toolz/curried/__init__.py",
+      "sha256": "a7d7ab892e4a4e8348a520eb2bce8d076076151100de6efc7e49dbdc3af14ddb"
+    },
+    {
+      "bytes": 337,
+      "lines": 18,
+      "path": "toolz/curried/exceptions.py",
+      "sha256": "df543d23e468f88300dde46e0c2e704905d0058969771a279c9af8169d21aae2"
+    },
+    {
+      "bytes": 490,
+      "lines": 23,
+      "path": "toolz/curried/operator.py",
+      "sha256": "eda49c60d6d4b232547c379b767cf04d9ccf89bf8cb66a2e12e0d32206cc315f"
+    },
+    {
+      "bytes": 8855,
+      "lines": 335,
+      "path": "toolz/dicttoolz.py",
+      "sha256": "8a3a815fea7be3cefc99234dd69fa84d1add875d9ea5d5fc4ca2314d76e35d2c"
+    },
+    {
+      "bytes": 29839,
+      "lines": 1038,
+      "path": "toolz/functoolz.py",
+      "sha256": "131464689c1cea067cb725c03432a786304ec142a6c2f2211902a8fe729df563"
+    },
+    {
+      "bytes": 27605,
+      "lines": 1055,
+      "path": "toolz/itertoolz.py",
+      "sha256": "a7bce48b8756a7e783eeecb74262f7aaee809d76ca46a4f407ceeba675ec1b6e"
+    },
+    {
+      "bytes": 1256,
+      "lines": 46,
+      "path": "toolz/recipes.py",
+      "sha256": "aff8fbd35520dbfa0ee1b1ee9e8cb5c62ce4d0dfa6f5007039bc8221326e1742"
+    },
+    {
+      "bytes": 68,
+      "lines": 2,
+      "path": "toolz/sandbox/__init__.py",
+      "sha256": "cac01821a1913a96cdcb6fa56047a255f9490aa10e5fd31620700847d05ce800"
+    },
+    {
+      "bytes": 4336,
+      "lines": 133,
+      "path": "toolz/sandbox/core.py",
+      "sha256": "6ea6195df8f83b54cd78f08f12bab59b3142cdcffe88ec41b36f12910ff2d2fb"
+    },
+    {
+      "bytes": 2787,
+      "lines": 75,
+      "path": "toolz/sandbox/parallel.py",
+      "sha256": "e5cfdab34347b3ce68b3d9537a3f5021408c0b93169525ef99060597db816fb1"
+    },
+    {
+      "bytes": 139,
+      "lines": 9,
+      "path": "toolz/utils.py",
+      "sha256": "24b957b7cc7f26a4957af98b64f9ede5b649b1d28c0498096f923095c7ce9ec7"
+    }
+  ],
+  "revision": 1,
+  "snapshot": {
+    "browse_url": "https://github.com/pytoolz/toolz",
+    "commit": "85326bd35bd9bdda25287fffc3f0dff3fea30ab4",
+    "exclude": [
+      "toolz/tests",
+      "toolz/sandbox/tests"
+    ],
+    "roots": [
+      "toolz"
+    ],
+    "url": "https://github.com/pytoolz/toolz.git"
+  }
+}

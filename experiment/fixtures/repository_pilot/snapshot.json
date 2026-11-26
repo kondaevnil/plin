@@ -1,0 +1,9 @@
+{
+  "url": "local fixture",
+  "browse_url": "https://example.invalid/repository-pilot-fixture",
+  "commit": "e795c9ddf561357e549fe10f14cecf9f479a7128",
+  "roots": [
+    "src/demo"
+  ],
+  "exclude": []
+}

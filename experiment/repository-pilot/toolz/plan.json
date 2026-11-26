@@ -1,0 +1,289 @@
+{
+  "comparison_reserve_usd": 1.028775,
+  "config": {
+    "chunk_input_tokens": 11000,
+    "dispatch_seed": 19,
+    "external_estimates": {
+      "audit": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "requests": 0
+      },
+      "judging": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "requests": 0
+      }
+    },
+    "external_reserves_usd": {
+      "audit": 0,
+      "judging": 0
+    },
+    "input_headroom_tokens": 1024,
+    "max_attempts": 2,
+    "model": {
+      "api_key_env": "OPENAI_API_KEY",
+      "cached_input_usd_per_million": 0.25,
+      "context_window": 1050000,
+      "endpoint": "https://api.openai.com/v1/chat/completions",
+      "id": "gpt-5.4-2026-03-05",
+      "input_usd_per_million": 2.5,
+      "max_input_tokens": 60000,
+      "max_output_tokens": 128000,
+      "output_usd_per_million": 15,
+      "requests_per_minute": 30,
+      "settings": {
+        "reasoning_effort": "none"
+      },
+      "timeout_seconds": 180,
+      "tokenizer": "o200k_base"
+    },
+    "order_seeds": [
+      71,
+      93
+    ],
+    "output_tokens": 2048
+  },
+  "config_hash": "047d3aad922eb773ea5aa6c9b12f7888f6dad5fcb580bc2d754f79f8826d5967",
+  "corpus_hash": "bf0e7ada8ced099b6742f7c9814f83a96d0f3692b7fb0d1b3e0f42224b5bb6b4",
+  "estimates": {
+    "A": {
+      "input_tokens": 27110,
+      "one_attempt_usd": 0.101055,
+      "output_tokens": 2048,
+      "requests": 1
+    },
+    "A2": {
+      "input_token_delta_from_A": 0,
+      "input_tokens": 27110,
+      "one_attempt_usd": 0.101055,
+      "output_tokens": 2048,
+      "requests": 1
+    },
+    "B1": {
+      "input_token_delta_from_A": 0,
+      "input_tokens": 27110,
+      "one_attempt_usd": 0.101055,
+      "output_tokens": 2048,
+      "requests": 1
+    },
+    "B2": {
+      "input_token_delta_from_A": 0,
+      "input_tokens": 27110,
+      "one_attempt_usd": 0.101055,
+      "output_tokens": 2048,
+      "requests": 1
+    },
+    "C": {
+      "input_tokens": 27683,
+      "one_attempt_usd": 0.1101675,
+      "output_tokens": 2048,
+      "requests": 4
+    }
+  },
+  "phases": {
+    "audit": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "requests": 0,
+      "reserve_usd": 0
+    },
+    "detector": {
+      "all_attempts_usd": 1.028775,
+      "input_tokens": 136123,
+      "output_tokens": 10240,
+      "requests": 8
+    },
+    "judging": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "requests": 0,
+      "reserve_usd": 0
+    }
+  },
+  "plan_hash": "42b975e6249a856efbc7e34859a287eb25e83a3c17ed840fbc7cc8c1c73f0d6d",
+  "prompt_hash": "18e4bf995e9cd333b7f671b3d42b763fd35b6c54bf9122379ed598bfaa099e97",
+  "requests": [
+    {
+      "chunk": 0,
+      "code_tokens": 26919,
+      "condition": "B1",
+      "files": [
+        "toolz/functoolz.py",
+        "toolz/recipes.py",
+        "toolz/sandbox/__init__.py",
+        "toolz/sandbox/parallel.py",
+        "toolz/_signatures.py",
+        "toolz/__init__.py",
+        "toolz/curried/operator.py",
+        "toolz/sandbox/core.py",
+        "toolz/curried/__init__.py",
+        "toolz/itertoolz.py",
+        "toolz/curried/exceptions.py",
+        "toolz/compatibility.py",
+        "toolz/dicttoolz.py",
+        "toolz/utils.py"
+      ],
+      "input_bound": 28134,
+      "input_tokens": 27110,
+      "output_tokens": 2048,
+      "payload_hash": "f9159683424c142ed98856546b02db3c141b802fae8715b79dc4601dee2f073e",
+      "request_id": "e5cee1248847d28ce401e92143c9654961f6a398b7d005aca5ad739308f7a5fe",
+      "reserve_usd": 0.101055
+    },
+    {
+      "chunk": 0,
+      "code_tokens": 26919,
+      "condition": "A",
+      "files": [
+        "toolz/__init__.py",
+        "toolz/_signatures.py",
+        "toolz/compatibility.py",
+        "toolz/curried/__init__.py",
+        "toolz/curried/exceptions.py",
+        "toolz/curried/operator.py",
+        "toolz/dicttoolz.py",
+        "toolz/functoolz.py",
+        "toolz/itertoolz.py",
+        "toolz/recipes.py",
+        "toolz/sandbox/__init__.py",
+        "toolz/sandbox/core.py",
+        "toolz/sandbox/parallel.py",
+        "toolz/utils.py"
+      ],
+      "input_bound": 28134,
+      "input_tokens": 27110,
+      "output_tokens": 2048,
+      "payload_hash": "25b319e19502ba8ade5f2570628756e3af12d561831d2c4a963e55f0e74a5554",
+      "request_id": "4ed6545b2817ac32317aca7ee2cfa6f4c4dc1ebfb79583a47ccc93ea9f281f70",
+      "reserve_usd": 0.101055
+    },
+    {
+      "chunk": 0,
+      "code_tokens": 9272,
+      "condition": "C",
+      "files": [
+        "toolz/__init__.py",
+        "toolz/_signatures.py",
+        "toolz/compatibility.py",
+        "toolz/curried/__init__.py",
+        "toolz/curried/exceptions.py",
+        "toolz/curried/operator.py",
+        "toolz/dicttoolz.py"
+      ],
+      "input_bound": 10487,
+      "input_tokens": 9463,
+      "output_tokens": 512,
+      "payload_hash": "08c52d7e8fe0f16a0df294f3a12901dc33004fbf2bc373e0a62ec1d665ba683f",
+      "request_id": "f5fea403089a18d0be92393a5cb69ecc3ada2a6ba52b78f2bbdca23f51a96be3",
+      "reserve_usd": 0.0338975
+    },
+    {
+      "chunk": 2,
+      "code_tokens": 9460,
+      "condition": "C",
+      "files": [
+        "toolz/itertoolz.py",
+        "toolz/recipes.py",
+        "toolz/sandbox/__init__.py",
+        "toolz/sandbox/core.py"
+      ],
+      "input_bound": 10675,
+      "input_tokens": 9651,
+      "output_tokens": 512,
+      "payload_hash": "d9a3ee7aa56ec1189050626ef3cfd917158fde3f551fa0c5292d378dd69d98c2",
+      "request_id": "eff6797ab62265e6111fe1fff160ccca0dcd0cd70bab2dcd8f78077340a695c9",
+      "reserve_usd": 0.0343675
+    },
+    {
+      "chunk": 0,
+      "code_tokens": 26919,
+      "condition": "A2",
+      "files": [
+        "toolz/__init__.py",
+        "toolz/_signatures.py",
+        "toolz/compatibility.py",
+        "toolz/curried/__init__.py",
+        "toolz/curried/exceptions.py",
+        "toolz/curried/operator.py",
+        "toolz/dicttoolz.py",
+        "toolz/functoolz.py",
+        "toolz/itertoolz.py",
+        "toolz/recipes.py",
+        "toolz/sandbox/__init__.py",
+        "toolz/sandbox/core.py",
+        "toolz/sandbox/parallel.py",
+        "toolz/utils.py"
+      ],
+      "input_bound": 28134,
+      "input_tokens": 27110,
+      "output_tokens": 2048,
+      "payload_hash": "25b319e19502ba8ade5f2570628756e3af12d561831d2c4a963e55f0e74a5554",
+      "request_id": "b98f354f6fdc67b2f72fe63c355b2b84aebc4455ef01e7aae35984cafca4badd",
+      "reserve_usd": 0.101055
+    },
+    {
+      "chunk": 0,
+      "code_tokens": 26919,
+      "condition": "B2",
+      "files": [
+        "toolz/sandbox/__init__.py",
+        "toolz/dicttoolz.py",
+        "toolz/curried/operator.py",
+        "toolz/__init__.py",
+        "toolz/compatibility.py",
+        "toolz/sandbox/parallel.py",
+        "toolz/itertoolz.py",
+        "toolz/_signatures.py",
+        "toolz/curried/__init__.py",
+        "toolz/recipes.py",
+        "toolz/utils.py",
+        "toolz/curried/exceptions.py",
+        "toolz/sandbox/core.py",
+        "toolz/functoolz.py"
+      ],
+      "input_bound": 28134,
+      "input_tokens": 27110,
+      "output_tokens": 2048,
+      "payload_hash": "e80d2f462802d1d64a5f0c3fad80c2e7e74a72eed22ad62c412fdf6f1763a5b8",
+      "request_id": "1c5a0acadc7fb0d29fa5a8bae3c1c443615cc5e6d9ca7798985091cbac9a93d0",
+      "reserve_usd": 0.101055
+    },
+    {
+      "chunk": 3,
+      "code_tokens": 713,
+      "condition": "C",
+      "files": [
+        "toolz/sandbox/parallel.py",
+        "toolz/utils.py"
+      ],
+      "input_bound": 1928,
+      "input_tokens": 904,
+      "output_tokens": 512,
+      "payload_hash": "ac8c5e68e525cdb8bef9bfe0517007c936f9c13110e02f9f97193509162738e5",
+      "request_id": "7f04838fbe9995dcbd1b3c792172d1876f2454427cb03d3ecbb83d9d79711aac",
+      "reserve_usd": 0.0125
+    },
+    {
+      "chunk": 1,
+      "code_tokens": 7474,
+      "condition": "C",
+      "files": [
+        "toolz/functoolz.py"
+      ],
+      "input_bound": 8689,
+      "input_tokens": 7665,
+      "output_tokens": 512,
+      "payload_hash": "28dadd4764ba92426524ae1ae4db1e326e88883934f06155ca2a8f584ee2420a",
+      "request_id": "5886dce8b6480afdcbb4396a0ff52af9cec3fba644c0bf2398c4ecbdf549e7bd",
+      "reserve_usd": 0.0294025
+    }
+  ],
+  "revision": 1,
+  "tokenizer": {
+    "encoding": "o200k_base",
+    "package": "tiktoken",
+    "version": "0.12.0",
+    "vocabulary_hash": "3feadeeb2f7d9227775f8dc188b365cf2263b3766ec2ec8d3ef3dc5d31b69554"
+  }
+}

@@ -1,0 +1,4 @@
+{"defect": "join", "version": "snapshot", "NameError": "iteritems"}
+{"defect": "join", "version": "repair", "result": [[1, null]]}
+{"defect": "get-in", "version": "snapshot", "NameError": "reduce"}
+{"defect": "get-in", "version": "repair", "result": 5}

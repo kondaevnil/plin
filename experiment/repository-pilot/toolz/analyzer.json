@@ -1,0 +1,212 @@
+{
+  "analyzer": "Pylint",
+  "argv": [
+    "-m",
+    "pylint",
+    "--rcfile=",
+    "--persistent=no",
+    "--disable=all",
+    "--enable=E0602",
+    "--output-format=json",
+    "--score=no"
+  ],
+  "corpus_hash": "bf0e7ada8ced099b6742f7c9814f83a96d0f3692b7fb0d1b3e0f42224b5bb6b4",
+  "python": "3.12.3",
+  "repairs": {
+    "80ae19783d10852619d435253cfc2e052be7a73c": {
+      "files": [
+        "toolz/__init__.py",
+        "toolz/_signatures.py",
+        "toolz/compatibility.py",
+        "toolz/curried/__init__.py",
+        "toolz/curried/exceptions.py",
+        "toolz/curried/operator.py",
+        "toolz/dicttoolz.py",
+        "toolz/functoolz.py",
+        "toolz/itertoolz.py",
+        "toolz/recipes.py",
+        "toolz/sandbox/__init__.py",
+        "toolz/sandbox/core.py",
+        "toolz/sandbox/parallel.py",
+        "toolz/utils.py"
+      ],
+      "findings": [
+        {
+          "column": 0,
+          "endColumn": 9,
+          "endLine": 18,
+          "line": 18,
+          "message": "Undefined variable 'functoolz'",
+          "message-id": "E0602",
+          "module": "toolz",
+          "obj": "",
+          "path": "toolz/__init__.py",
+          "symbol": "undefined-variable",
+          "type": "error"
+        },
+        {
+          "column": 4,
+          "endColumn": 14,
+          "endLine": 102,
+          "line": 102,
+          "message": "Undefined variable 'exceptions'",
+          "message-id": "E0602",
+          "module": "toolz.curried",
+          "obj": "",
+          "path": "toolz/curried/__init__.py",
+          "symbol": "undefined-variable",
+          "type": "error"
+        },
+        {
+          "column": 15,
+          "endColumn": 21,
+          "endLine": 331,
+          "line": 331,
+          "message": "Undefined variable 'reduce'",
+          "message-id": "E0602",
+          "module": "toolz.dicttoolz",
+          "obj": "get_in",
+          "path": "toolz/dicttoolz.py",
+          "symbol": "undefined-variable",
+          "type": "error"
+        }
+      ],
+      "returncode": 2,
+      "source_hash": "1e5d340904a6ec021bba921a0b8588e9ff4fc19f5be15635bc00b33d597cb248",
+      "stderr": ""
+    },
+    "b281ddeb1c30476fc1205d5218753d402083eece": {
+      "files": [
+        "toolz/__init__.py",
+        "toolz/_signatures.py",
+        "toolz/compatibility.py",
+        "toolz/curried/__init__.py",
+        "toolz/curried/exceptions.py",
+        "toolz/curried/operator.py",
+        "toolz/dicttoolz.py",
+        "toolz/functoolz.py",
+        "toolz/itertoolz.py",
+        "toolz/recipes.py",
+        "toolz/sandbox/__init__.py",
+        "toolz/sandbox/core.py",
+        "toolz/sandbox/parallel.py",
+        "toolz/utils.py"
+      ],
+      "findings": [
+        {
+          "column": 0,
+          "endColumn": 9,
+          "endLine": 22,
+          "line": 22,
+          "message": "Undefined variable 'functoolz'",
+          "message-id": "E0602",
+          "module": "toolz",
+          "obj": "",
+          "path": "toolz/__init__.py",
+          "symbol": "undefined-variable",
+          "type": "error"
+        },
+        {
+          "column": 4,
+          "endColumn": 14,
+          "endLine": 102,
+          "line": 102,
+          "message": "Undefined variable 'exceptions'",
+          "message-id": "E0602",
+          "module": "toolz.curried",
+          "obj": "",
+          "path": "toolz/curried/__init__.py",
+          "symbol": "undefined-variable",
+          "type": "error"
+        }
+      ],
+      "returncode": 2,
+      "source_hash": "c655663f512d65733e6120ee953b4726560f697a7a50a5cc9baa23224fa40b1e",
+      "stderr": ""
+    }
+  },
+  "snapshot": {
+    "files": [
+      "toolz/__init__.py",
+      "toolz/_signatures.py",
+      "toolz/compatibility.py",
+      "toolz/curried/__init__.py",
+      "toolz/curried/exceptions.py",
+      "toolz/curried/operator.py",
+      "toolz/dicttoolz.py",
+      "toolz/functoolz.py",
+      "toolz/itertoolz.py",
+      "toolz/recipes.py",
+      "toolz/sandbox/__init__.py",
+      "toolz/sandbox/core.py",
+      "toolz/sandbox/parallel.py",
+      "toolz/utils.py"
+    ],
+    "findings": [
+      {
+        "column": 0,
+        "endColumn": 9,
+        "endLine": 18,
+        "line": 18,
+        "message": "Undefined variable 'functoolz'",
+        "message-id": "E0602",
+        "module": "toolz",
+        "obj": "",
+        "path": "toolz/__init__.py",
+        "symbol": "undefined-variable",
+        "type": "error"
+      },
+      {
+        "column": 4,
+        "endColumn": 14,
+        "endLine": 102,
+        "line": 102,
+        "message": "Undefined variable 'exceptions'",
+        "message-id": "E0602",
+        "module": "toolz.curried",
+        "obj": "",
+        "path": "toolz/curried/__init__.py",
+        "symbol": "undefined-variable",
+        "type": "error"
+      },
+      {
+        "column": 15,
+        "endColumn": 21,
+        "endLine": 331,
+        "line": 331,
+        "message": "Undefined variable 'reduce'",
+        "message-id": "E0602",
+        "module": "toolz.dicttoolz",
+        "obj": "get_in",
+        "path": "toolz/dicttoolz.py",
+        "symbol": "undefined-variable",
+        "type": "error"
+      },
+      {
+        "column": 28,
+        "endColumn": 37,
+        "endLine": 918,
+        "line": 918,
+        "message": "Undefined variable 'iteritems'",
+        "message-id": "E0602",
+        "module": "toolz.itertoolz",
+        "obj": "join",
+        "path": "toolz/itertoolz.py",
+        "symbol": "undefined-variable",
+        "type": "error"
+      }
+    ],
+    "returncode": 2,
+    "source_hash": "18759c3f82085471d394c915b221fea813ba03ebd8822d5be53c995675fe8358",
+    "stderr": ""
+  },
+  "version": "4.0.4",
+  "versions": {
+    "astroid": "4.0.4",
+    "dill": "0.4.1",
+    "isort": "7.0.0",
+    "mccabe": "0.7.0",
+    "platformdirs": "4.14.5",
+    "tomlkit": "0.15.2"
+  }
+}

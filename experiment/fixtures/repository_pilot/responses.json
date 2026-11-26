@@ -1,0 +1,101 @@
+[
+  {
+    "chunk": 0,
+    "condition": "A",
+    "results": [
+      {
+        "finish_reason": "stop",
+        "raw_response": "{\"bugs\": [{\"category\": \"structural_logic\", \"file\": \"src/demo/a_api.py\", \"symbol\": \"handle\", \"lines\": [6, 6], \"explanation\": \"submit accepts one positional argument. The second positional argument raises TypeError.\", \"evidence\": [{\"file\": \"src/demo/d_worker.py\", \"symbol\": \"submit\", \"lines\": [4, 4]}]}, {\"category\": \"resource_management\", \"file\": \"src/demo/b_import.py\", \"symbol\": \"import_file\", \"lines\": [6, 7], \"explanation\": \"The file is owned by the importer and is never explicitly closed.\", \"evidence\": [{\"file\": \"src/demo/b_import.py\", \"symbol\": \"import_file\", \"lines\": [6, 7]}]}, {\"category\": \"structural_logic\", \"file\": \"src/demo/a_api.py\", \"symbol\": \"handle\", \"lines\": [6, 6], \"explanation\": \"The literal dictionary is mutated by submit after the call returns.\", \"evidence\": [{\"file\": \"src/demo/d_worker.py\", \"symbol\": \"submit\", \"lines\": [4, 4]}]}, {\"category\": \"resource_management\", \"file\": \"src/demo/b_import.py\", \"symbol\": \"use_context\", \"lines\": [12, 13], \"explanation\": \"The context manager closes the opened file on normal return and on errors.\", \"evidence\": [{\"file\": \"src/demo/b_import.py\", \"symbol\": \"use_context\", \"lines\": [12, 13]}]}, {\"category\": \"structural_logic\", \"file\": \"src/demo/e_state.py\", \"symbol\": \"combine\", \"lines\": [5, 5], \"explanation\": \"The function may leave its result unset, but the claim gives no reachable path.\", \"evidence\": []}, {\"category\": \"structural_logic\", \"file\": \"src/demo/f_report.py\", \"symbol\": \"first_line\", \"lines\": [8, 8], \"explanation\": \"Empty contents produce no lines, so the indexed access raises IndexError.\", \"evidence\": [{\"file\": \"src/demo/f_report.py\", \"symbol\": \"first_line\", \"lines\": [8, 8]}]}]}",
+        "resolved_model_id": "offline-fixture",
+        "usage": {
+          "completion_tokens": 120,
+          "prompt_tokens": 350
+        }
+      }
+    ]
+  },
+  {
+    "chunk": 0,
+    "condition": "B1",
+    "results": [
+      {
+        "error": "synthetic timeout",
+        "retryable": true
+      },
+      {
+        "finish_reason": "stop",
+        "raw_response": "{\"bugs\": []}",
+        "resolved_model_id": "offline-fixture",
+        "usage": {
+          "completion_tokens": 120,
+          "prompt_tokens": 350
+        }
+      }
+    ]
+  },
+  {
+    "chunk": 0,
+    "condition": "B2",
+    "results": []
+  },
+  {
+    "chunk": 0,
+    "condition": "C",
+    "results": [
+      {
+        "finish_reason": "stop",
+        "raw_response": "{\"bugs\": [{\"category\": \"resource_management\", \"file\": \"src/demo/b_import.py\", \"symbol\": \"import_file\", \"lines\": [6, 7], \"explanation\": \"The file is owned by the importer and is never explicitly closed.\", \"evidence\": [{\"file\": \"src/demo/b_import.py\", \"symbol\": \"import_file\", \"lines\": [6, 7]}]}]}",
+        "resolved_model_id": "offline-fixture",
+        "usage": {
+          "completion_tokens": 120,
+          "prompt_tokens": 350
+        }
+      }
+    ]
+  },
+  {
+    "chunk": 1,
+    "condition": "C",
+    "results": [
+      {
+        "finish_reason": "stop",
+        "raw_response": "{\"bugs\": [{\"category\": \"resource_management\", \"file\": \"src/demo/d_worker.py\", \"symbol\": \"preview\", \"lines\": [11, 11], \"explanation\": \"Preview leaves an importer-owned file open on the called path.\", \"evidence\": []}, {\"category\": \"structural_logic\", \"file\": \"src/demo/c_math.py\", \"symbol\": \"mean\", \"lines\": [3, 3], \"explanation\": \"The documented empty case can pass count=0 and raises ZeroDivisionError.\", \"evidence\": [{\"file\": \"src/demo/c_math.py\", \"symbol\": \"mean\", \"lines\": [3, 3]}]}]}",
+        "resolved_model_id": "offline-fixture",
+        "usage": {
+          "completion_tokens": 120,
+          "prompt_tokens": 350
+        }
+      }
+    ]
+  },
+  {
+    "chunk": 2,
+    "condition": "C",
+    "results": [
+      {
+        "finish_reason": "stop",
+        "raw_response": "{\"bugs\": [{\"category\": \"structural_logic\", \"file\": \"src/demo/f_report.py\", \"symbol\": \"first_line\", \"lines\": [8, 8], \"explanation\": \"Empty contents produce no lines, so the indexed access raises IndexError.\", \"evidence\": [{\"file\": \"src/demo/f_report.py\", \"symbol\": \"first_line\", \"lines\": [8, 8]}]}]}",
+        "resolved_model_id": "offline-fixture",
+        "usage": {
+          "completion_tokens": 120,
+          "prompt_tokens": 350
+        }
+      }
+    ]
+  },
+  {
+    "chunk": 0,
+    "condition": "A2",
+    "results": [
+      {
+        "finish_reason": "length",
+        "raw_response": "{\"bugs\":[",
+        "resolved_model_id": "offline-fixture",
+        "usage": {
+          "completion_tokens": 120,
+          "prompt_tokens": 350
+        }
+      }
+    ]
+  }
+]

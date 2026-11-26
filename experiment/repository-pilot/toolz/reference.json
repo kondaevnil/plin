@@ -1,0 +1,110 @@
+{
+  "analyzer_evidence_hash": "196e173f8734e66448715e7843df8eea16dab88166e2bca7f88655cc64bebd86",
+  "bugs": [
+    {
+      "basis": "The snapshot's imports and right_default branch show the unresolved lookup. The later fix calls the grouped dictionary's items method.",
+      "cause": "The left/full join branch reaches a module-global iteritems lookup. The module neither defines nor imports that name, raising NameError when the iterator is exhausted.",
+      "diagnostic": "Undefined variable 'iteritems'",
+      "evidence": [
+        {
+          "file": "toolz/itertoolz.py",
+          "lines": [
+            1,
+            8
+          ]
+        },
+        {
+          "file": "toolz/itertoolz.py",
+          "lines": [
+            895,
+            921
+          ]
+        }
+      ],
+      "evidence_complete": true,
+      "fix_commit": "80ae19783d10852619d435253cfc2e052be7a73c",
+      "fix_url": "https://github.com/pytoolz/toolz/commit/80ae19783d10852619d435253cfc2e052be7a73c",
+      "id": "TOOLZ-JOIN-NAME",
+      "review": {
+        "decision": "accepted",
+        "rationale": "The original module imports no iteritems and has no other binding for it. Consuming a finite left or full join with right_default supplied reaches line 918 and raises NameError. The published repair replaces the missing lookup with d.items(). The pinned diagnostic disappears and the runtime witness yields the expected unmatched row after the fix. The complete itertoolz.py file is sufficient.",
+        "reviewer": "Codex independent source review",
+        "reviewer_type": "automated",
+        "scope_hash": "0c72215dd95b254f2804835c9749029bfaa6b4250a1655884821400104362566",
+        "source": "Codex subagent /root/source_review, user-authorized offline source review"
+      },
+      "rule_id": "E0602",
+      "site": {
+        "file": "toolz/itertoolz.py",
+        "lines": [
+          918,
+          918
+        ]
+      },
+      "status": "accepted"
+    },
+    {
+      "basis": "The snapshot only imports operator. The later fix imports functools.reduce, restoring the lookup for nested sequences and mappings.",
+      "cause": "get_in uses reduce without a binding in dicttoolz. Python 3 does not provide reduce as a builtin and the exception handler does not catch NameError.",
+      "diagnostic": "Undefined variable 'reduce'",
+      "evidence": [
+        {
+          "file": "toolz/dicttoolz.py",
+          "lines": [
+            1,
+            5
+          ]
+        },
+        {
+          "file": "toolz/dicttoolz.py",
+          "lines": [
+            299,
+            335
+          ]
+        }
+      ],
+      "evidence_complete": true,
+      "fix_commit": "b281ddeb1c30476fc1205d5218753d402083eece",
+      "fix_url": "https://github.com/pytoolz/toolz/commit/b281ddeb1c30476fc1205d5218753d402083eece",
+      "id": "TOOLZ-GET-IN-NAME",
+      "review": {
+        "decision": "accepted",
+        "rationale": "The original module imports only operator and has no reduce binding. Python 3 has no builtin reduce. get_in reaches the lookup at line 331 and its KeyError, IndexError and TypeError handler lets NameError propagate. The published repair imports functools.reduce. The pinned diagnostic disappears and the runtime witness returns 5. The complete dicttoolz.py file is sufficient.",
+        "reviewer": "Codex independent source review",
+        "reviewer_type": "automated",
+        "scope_hash": "b4caa60848de331a6440cc40805bf982c87f50a41d9faaaf7ae401f332be2f18",
+        "source": "Codex subagent /root/source_review, user-authorized offline source review"
+      },
+      "rule_id": "E0602",
+      "site": {
+        "file": "toolz/dicttoolz.py",
+        "lines": [
+          331,
+          331
+        ]
+      },
+      "status": "accepted"
+    }
+  ],
+  "corpus_hash": "bf0e7ada8ced099b6742f7c9814f83a96d0f3692b7fb0d1b3e0f42224b5bb6b4",
+  "curator": "Codex pilot implementation",
+  "exclusions": [
+    {
+      "candidate": "pytoolz/toolz#458 package-qualified functoolz and exceptions usage",
+      "reason": "Both names are bound by Python module-import machinery. Pylint warnings alone do not establish a runtime defect."
+    },
+    {
+      "candidate": "pytoolz/toolz c696ac6 non-dict Mapping support in merge_with",
+      "reason": "No pinned analyzer reproduction of the semantic contract violation."
+    },
+    {
+      "candidate": "pytoolz/toolz d2eba03 StopIteration in interpose",
+      "reason": "Later implementation was not present at the required snapshot; it uses a different code path."
+    },
+    {
+      "candidate": "Humanize b172d67, attrs 09161fc predecessor, pytest c24de8840 predecessor",
+      "reason": "Examined for more diverse or cross-file reference defects. Reviewed fixes did not establish a matching pinned diagnostic for a reproducible cross-file candidate."
+    }
+  ],
+  "kind": "historical"
+}
