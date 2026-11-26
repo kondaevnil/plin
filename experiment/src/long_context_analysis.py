@@ -83,7 +83,7 @@ def score_and_analyze(root, output, config):
     groups = defaultdict(list)
     for row in scored:
         groups[cell_key(row)].append(row)
-    models = ["gpt-6-luna", "gpt-6-sol"]
+    models = sorted({row["model_id"] for row in planned})
     families = config["scope"]
     lengths = config["lengths"]
     positions = sorted(config["positions"], key=config["positions"].__getitem__)
@@ -92,11 +92,17 @@ def score_and_analyze(root, output, config):
         raise ValueError("At least one model/family/length/position cell was never admitted")
 
     metrics = []
-    for key, rows in sorted(groups.items()):
+    incomplete_cells = []
+    for key in sorted(expected_cells):
+        if key not in groups:
+            incomplete_cells.append(list(key))
+            continue
+        rows = groups[key]
         model, family, length, position = key
         entry = condition_metrics(rows)
         if not entry["ordinary_n"] or not entry["clean_n"]:
-            raise ValueError(f"At least one usable source label is missing in {key}")
+            incomplete_cells.append(list(key))
+            continue
         counts = entry["target_confusion"]
         metrics.append({"model": model, "family": family, "length": length, "position": position,
                         **entry, "recall_95_ci": binomial_limits(counts["tp"], entry["ordinary_n"]),
@@ -139,9 +145,9 @@ def score_and_analyze(root, output, config):
     usage_ok = [row for row in completed.values() if row.get("usage", {}).get("prompt_tokens") is not None]
     token_counts = {str(length): [min(row["usage"]["prompt_tokens"] for row in usage_ok if row["length"] == length),
                                   max(row["usage"]["prompt_tokens"] for row in usage_ok if row["length"] == length)]
-                    for length in lengths}
+                    for length in lengths if any(row["length"] == length for row in usage_ok)}
     result = {
-        "cells": metrics, "contrasts": contrasts, "scored_hash": stable_hash(scored),
+        "cells": metrics, "incomplete_cells": incomplete_cells, "contrasts": contrasts, "scored_hash": stable_hash(scored),
         "spend_usd": dict(charges), "unpriced_attempts": dict(uncertain),
         "total_charged_upper_usd": sum(charges.values()), "tuning": read_json(root / "tuning.json"),
         "projects": read_json(root / "main-projects.json"),
