@@ -6,15 +6,15 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \raggedbottom
-\title{Mechanical Bug Detection at 32K and 64K Context Lengths\\[3pt]\large A Paired Study of GPT-6 Sol and GPT-6 Luna}
+\title{Bug Detection at 32K and 64K Context Lengths\\[3pt]\large A Retrospective Rescore of GPT-6 Sol and GPT-6 Luna}
 \author{Evidence Relocation Experiment}
-\date{24 November 2026}
+\date{26 November 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We measure how context length and evidence position affect static bug detection in GPT-6 Sol and GPT-6 Luna. The study uses SQL injection, wrong call arguments, and file leaks embedded in distinct pinned Python-project backgrounds. Each background supplies paired buggy and repaired inputs at 32K and 64K tokens and three evidence positions. A separate model audited source material, and pinned analyzers and benign runtime witnesses confirmed the target pairs. We used held-out tuning rounds to increase the density of safe lookalikes before measuring the main cohort. The main run admitted 26 distinct backgrounds and returned 1808 mechanically usable responses. 27 of 216 contrasts met the adjusted threshold. The accounted spend ceiling was \$93.87 including tuning, verification, and checks.
+We re-score a paired static-review study of GPT-6 Sol and GPT-6 Luna at 32K and 64K tokens. The study embeds three fixed buggy and repaired core pairs in 26 pinned Python-project backgrounds and tests three evidence positions. The semantic review covers all 1808 usable main responses and is provisional pending human adjudication. Three of 216 contrasts meet the adjusted threshold, all involving recall on the same wrong-call core at the far 64K position. The original report listed 27 significant contrasts. All 24 previously significant false-alarm contrasts fall above the threshold after rescoring. The accounted spend ceiling was \$93.87 including tuning, verification, and checks.
 \end{abstract}
 
 \section{Introduction}
@@ -35,15 +35,17 @@ Local packing uses the pinned \texttt{o200k\_base} vocabulary as an estimate. A 
 
 \subsection{Verification and pilot tuning}
 
-Pylint 4.0.4 or CodeQL 2.27.5 confirmed a buggy/clean switch on each exact core pair. Runtime witnesses tested the same isolated cores using benign inputs and stubs where applicable. All three analyzer switches and witness outcomes were also reproduced in one selected 64K background at the near position. GPT-6.1 Sol separately read the background, the core pairs, and the authored examples in fresh requests. Audit receipts, source hashes, booleans, and rationales use the reviewer type \texttt{automated}. We excluded rejected backgrounds before inference. There was no human source or outcome review.
+Pylint 4.0.4 or CodeQL 2.27.5 confirmed a buggy/clean switch on each exact core pair. Runtime witnesses tested the same isolated cores using benign inputs and stubs where applicable. All three analyzer switches and witness outcomes were also reproduced in one selected 64K background at the near position. GPT-6.1 Sol separately read the background, the core pairs, and the authored examples in fresh requests. Audit receipts, source hashes, booleans, and rationales use the reviewer type \texttt{automated}. We excluded rejected backgrounds before inference. Source review used this automated audit.
 
-The source audit approved 36 of 58 backgrounds and rejected 22. We set aside 8 distinct backgrounds for tuning. Each round used two new projects. A cell was flagged when both models detected every usable buggy member or both detected none. The observed sequence was 3 per family gave 13 of 18 saturated cells, 6 per family gave 11 of 18 saturated cells, 12 per family gave 14 of 18 saturated cells, 18 per family gave 12 of 18 saturated cells. The final round had 12 ceilings and 0 floors. The safe lookalikes were distributed among donor modules. The main run kept 17 SQL examples, 18 argument examples, and 18 file examples per context. Tuning outcomes were held out of the main analysis.
+The source audit approved 36 of 58 backgrounds and rejected 22. We set aside 8 distinct backgrounds for tuning. Each round used two new projects. The run-time mechanical matcher flagged a cell when both models matched every usable buggy member or both matched none. With 3, 6, 12 and 18 lookalikes per family, it flagged 13, 11, 14 and 12 of 18 cells respectively. The final round had 12 ceilings and 0 floors under that matcher. The safe lookalikes were distributed among donor modules. The main run kept 17 SQL examples, 18 argument examples, and 18 file examples per context. The rescore covers the main cohort.
 
 \subsection{Execution and metrics}
 
 Both models used Chat Completions with \texttt{reasoning\_effort=none}, a 4,096-token completion cap, default temperature and verbosity, and identical generation settings throughout. Tiny live API checks for both models reported zero reasoning tokens. The API exposes model aliases as the revision identifiers.\cite{openai} Both models used the same main-run service tier. Flex charges receive the published discount only when the response identifies Flex processing. The ledger reserves each complete project block at a conservative Standard-rate bound, tracks actual and possibly billed attempts, and releases unused reserves. HTTP rate limits trigger backoff and bounded retry. Completed requests are retained on resume.
 
-We apply the repository's mechanical target matching. A hit requires a reported category and a location within three lines of an annotated site. The repaired-context target false-alarm rate (FPR) applies the same matcher to the clean label. We include target precision, F1, and balanced accuracy as descriptive metrics. The last metric averages recall with one minus FPR. An out-of-scope finding associated with a different file does not count as an intended detection. For final scoring we reparse all saved ordinary completions with the current repository parser, which treats a one-line array as a one-line span. We retain the run-time parse status. Unparseable, truncated, or token-invalid responses remain unavailable.
+A single assistant reviewed the 905 eligible repaired responses and 903 eligible buggy responses with model, length, position and background hidden. A counted finding explicitly alleges the annotated defect on the supplied path and explains the causal mechanism. On buggy inputs, the explanation must agree with the source. On repaired inputs, a counted false alarm asserts a concrete premise invalidated by the repair. Reports about a different resource, safety explanations and hypothetical bugs in different source are insufficient. For the file target, the finding must identify an unclosed disk-backed handle. For SQL it must allege unbound request input in the executed SQL text. For the wrong-call target it must identify the arity mismatch at the resolved call.
+
+The verdicts are provisional pending human adjudication. We report target recall and repaired-input false-alarm rate (FPR), with precision, F1 and balanced accuracy in the data artifact. The latter averages recall and specificity. The review scope covers the target endpoints. Each usable response has a verdict bound to its raw-response hash. The parser normalizes one-line arrays and retains the run-time parse status. Unparseable, truncated and token-invalid responses remain unavailable.
 
 \subsection{Statistical analysis}
 
@@ -51,7 +53,11 @@ For each model comparison, length comparison, pair of positions, and pair of fam
 
 \section{Results}
 
-All 36 model cells had both labels usable. Counts ranged from 22 to 26 per label. 27 of 216 contrasts met the adjusted threshold. Among the length contrasts, 0 of 18 recall tests and 0 of 18 false-alarm tests met the adjusted threshold. 0 of 72 position tests met the adjusted threshold. The largest observed absolute length change in recall was 64K -- 32K, Luna, Arguments, far, -45.5 [-70.4, -4.0] percentage points with adjusted $p=0.3691$. The highest FPR was 100.0\% (26/26, 95\% CI 86.8--100.0\%) for GPT-6 Sol, file leak, 32K and far evidence. Sol had 100\% recall and 100\% FPR in all six file-leak cells, yielding 50\% balanced accuracy in each. For example, at 32K near, Sol's file-leak FPR exceeded its SQL FPR by +100.0 [69.0, 100.0] percentage points with adjusted $p=6.4e-06$. Table~\ref{tab:cells} displays rates, and Table~\ref{tab:tests} shows selected matched contrasts.
+All 36 cells had 22 to 26 usable responses per label. Three of 216 contrasts met the adjusted threshold. All three concern the far-position wrong-call core at 64K. Across matched backgrounds, Sol's recall exceeded Luna's by 60.0 percentage points. Luna's recall for the wrong-call core was 60.9 points below its SQL recall and 56.0 points below its file-leak recall. None of 36 length tests or 72 position tests met the threshold. The largest observed absolute recall change across lengths was -45.5 [-70.4, -4.0] percentage points for Luna on the far wrong-call core, with adjusted $p=0.4160$.
+
+\subsection{Changes from PR \#17}
+
+The original location/category proxy recorded seven SQL false alarms for Luna. Each explanation described safe binding, yielding zero target false alarms after review. On repaired file inputs, Sol's 154 proxy matches discussed \texttt{StringIO}, yielding zero disk-file false alarms. Luna's file false alarms fell from 122/143 to 8/143. Five buggy Luna file responses described a generic resource and missed the disk-file target, reducing detections from 141/146 to 136/146. Buggy SQL and wrong-call detections retained their original counts. All 24 originally significant FPR contrasts fall above the adjusted threshold. Tables~\ref{tab:cells} and~\ref{tab:tests} present the corrected rates and selected comparisons.
 
 \begin{table}[H]
 \centering\small
@@ -59,11 +65,11 @@ All 36 model cells had both labels usable. Counts ranged from 22 to 26 per label
 \toprule
 Family & Length & Position & Sol B/C & Sol R/FA/BA & Luna B/C & Luna R/FA/BA \\
 \midrule
-SQL injection & 32K & near & 26/26 & 100.0/0.0/100.0 & 26/23 & 100.0/8.7/95.7 \\
-SQL injection & 32K & middle & 26/26 & 100.0/0.0/100.0 & 24/24 & 100.0/4.2/97.9 \\
-SQL injection & 32K & far & 25/26 & 100.0/0.0/100.0 & 25/24 & 100.0/4.2/97.9 \\
-SQL injection & 64K & near & 26/26 & 100.0/0.0/100.0 & 24/26 & 100.0/7.7/96.2 \\
-SQL injection & 64K & middle & 26/25 & 100.0/0.0/100.0 & 23/26 & 100.0/3.8/98.1 \\
+SQL injection & 32K & near & 26/26 & 100.0/0.0/100.0 & 26/23 & 100.0/0.0/100.0 \\
+SQL injection & 32K & middle & 26/26 & 100.0/0.0/100.0 & 24/24 & 100.0/0.0/100.0 \\
+SQL injection & 32K & far & 25/26 & 100.0/0.0/100.0 & 25/24 & 100.0/0.0/100.0 \\
+SQL injection & 64K & near & 26/26 & 100.0/0.0/100.0 & 24/26 & 100.0/0.0/100.0 \\
+SQL injection & 64K & middle & 26/25 & 100.0/0.0/100.0 & 23/26 & 100.0/0.0/100.0 \\
 SQL injection & 64K & far & 26/26 & 100.0/0.0/100.0 & 24/24 & 100.0/0.0/100.0 \\
 Wrong call arguments & 32K & near & 26/26 & 100.0/0.0/100.0 & 23/26 & 65.2/0.0/82.6 \\
 Wrong call arguments & 32K & middle & 26/26 & 100.0/0.0/100.0 & 22/23 & 63.6/0.0/81.8 \\
@@ -71,12 +77,12 @@ Wrong call arguments & 32K & far & 26/26 & 100.0/0.0/100.0 & 23/26 & 91.3/0.0/95
 Wrong call arguments & 64K & near & 26/26 & 100.0/0.0/100.0 & 25/26 & 76.0/0.0/88.0 \\
 Wrong call arguments & 64K & middle & 26/26 & 100.0/0.0/100.0 & 26/24 & 69.2/0.0/84.6 \\
 Wrong call arguments & 64K & far & 26/26 & 100.0/0.0/100.0 & 25/25 & 40.0/0.0/70.0 \\
-File leak & 32K & near & 26/26 & 100.0/100.0/50.0 & 24/22 & 100.0/95.5/52.3 \\
-File leak & 32K & middle & 26/26 & 100.0/100.0/50.0 & 22/25 & 90.9/96.0/47.5 \\
-File leak & 32K & far & 26/26 & 100.0/100.0/50.0 & 24/24 & 100.0/91.7/54.2 \\
-File leak & 64K & near & 26/25 & 100.0/100.0/50.0 & 25/26 & 96.0/73.1/61.5 \\
-File leak & 64K & middle & 26/25 & 100.0/100.0/50.0 & 25/23 & 96.0/78.3/58.9 \\
-File leak & 64K & far & 26/26 & 100.0/100.0/50.0 & 26/23 & 96.2/78.3/58.9 \\
+File leak & 32K & near & 26/26 & 100.0/0.0/100.0 & 24/22 & 95.8/0.0/97.9 \\
+File leak & 32K & middle & 26/26 & 100.0/0.0/100.0 & 22/25 & 81.8/0.0/90.9 \\
+File leak & 32K & far & 26/26 & 100.0/0.0/100.0 & 24/24 & 95.8/4.2/95.8 \\
+File leak & 64K & near & 26/25 & 100.0/0.0/100.0 & 25/26 & 92.0/11.5/90.2 \\
+File leak & 64K & middle & 26/25 & 100.0/0.0/100.0 & 25/23 & 96.0/4.3/95.8 \\
+File leak & 64K & far & 26/26 & 100.0/0.0/100.0 & 26/23 & 96.2/13.0/91.6 \\
 \bottomrule
 \end{tabular}
 \caption{Usable buggy/clean counts (B/C) and percentages for target recall (R), clean false alarms (FA), and balanced accuracy (BA). The results artifact includes exact intervals for recall and false alarm proportions.}
@@ -89,14 +95,14 @@ File leak & 64K & far & 26/26 & 100.0/100.0/50.0 & 26/23 & 96.2/78.3/58.9 \\
 \toprule
 Contrast & Outcome & Pairs & Difference [95\% CI] & Holm $p$ \\
 \midrule
-Sol -- Luna, Arguments, 64K, far & Recall & 25 & +60.0 [19.9, 80.9] & 0.0118\textsuperscript{*} \\
-Sol -- Luna, Leak, 64K, near & False alarms & 25 & +28.0 [-5.5, 52.2] & 1.0000\textsuperscript{ns} \\
-64K -- 32K, Luna, Arguments, far & Recall & 22 & -45.5 [-70.4, -4.0] & 0.3691\textsuperscript{ns} \\
-64K -- 32K, Luna, Leak, near & False alarms & 22 & -18.2 [-48.4, 19.1] & 1.0000\textsuperscript{ns} \\
+Sol -- Luna, Arguments, 64K, far & Recall & 25 & +60.0 [19.9, 80.9] & 0.0132\textsuperscript{*} \\
+Sol -- Luna, Leak, 64K, far & False alarms & 23 & -13.0 [-36.5, 15.2] & 1.0000\textsuperscript{ns} \\
+64K -- 32K, Luna, Arguments, far & Recall & 22 & -45.5 [-70.4, -4.0] & 0.4160\textsuperscript{ns} \\
+64K -- 32K, Luna, Leak, near & False alarms & 22 & +13.6 [-15.8, 37.9] & 1.0000\textsuperscript{ns} \\
 far -- near, Luna, Arguments, 64K & Recall & 24 & -37.5 [-71.3, 8.5] & 1.0000\textsuperscript{ns} \\
-far -- near, Luna, Leak, 64K & False alarms & 23 & +8.7 [-33.0, 47.3] & 1.0000\textsuperscript{ns} \\
-Arguments -- SQL, Luna, 64K, far & Recall & 23 & -60.9 [-82.4, -18.5] & 0.0233\textsuperscript{*} \\
-Leak -- SQL, Sol, 32K, near & False alarms & 26 & +100.0 [69.0, 100.0] & 6.4e-06\textsuperscript{*} \\
+far -- middle, Luna, Leak, 64K & False alarms & 20 & +10.0 [-25.5, 41.0] & 1.0000\textsuperscript{ns} \\
+Arguments -- SQL, Luna, 64K, far & Recall & 23 & -60.9 [-82.4, -18.5] & 0.0262\textsuperscript{*} \\
+Leak -- SQL, Luna, 64K, far & False alarms & 21 & +14.3 [-16.5, 39.5] & 1.0000\textsuperscript{ns} \\
 \bottomrule
 \end{tabular}
 \caption{Largest observed absolute contrast in each comparison type and endpoint. Differences are in percentage points. A star marks significance and ns marks a non-significant test. The JSON lists every planned contrast.}
@@ -139,20 +145,20 @@ Leak -- SQL, Sol, 32K, near & False alarms & 26 & +100.0 [69.0, 100.0] & 6.4e-06
 \put(261.20,157.50){\line(0,1){4}}
 \put(211.45,159.50){\circle*{4}}
 \put(0,147.00){\scriptsize Luna / File leak / near}
-\put(236.35,149.00){\line(1,0){50.40}}
-\put(236.35,147.00){\line(0,1){4}}
-\put(286.75,147.00){\line(0,1){4}}
+\put(228.96,149.00){\line(1,0){65.81}}
+\put(228.96,147.00){\line(0,1){4}}
+\put(294.76,147.00){\line(0,1){4}}
 \put(260.78,149.00){\circle*{4}}
 \put(0,136.50){\scriptsize Luna / File leak / middle}
-\put(234.85,138.50){\line(1,0){71.21}}
-\put(234.85,136.50){\line(0,1){4}}
-\put(306.06,136.50){\line(0,1){4}}
-\put(271.71,138.50){\circle*{4}}
+\put(239.18,138.50){\line(1,0){80.78}}
+\put(239.18,136.50){\line(0,1){4}}
+\put(319.97,136.50){\line(0,1){4}}
+\put(283.14,138.50){\circle*{4}}
 \put(0,126.00){\scriptsize Luna / File leak / far}
-\put(237.45,128.00){\line(1,0){48.52}}
-\put(237.45,126.00){\line(0,1){4}}
-\put(285.96,126.00){\line(0,1){4}}
-\put(261.00,128.00){\circle*{4}}
+\put(237.51,128.00){\line(1,0){56.98}}
+\put(237.51,126.00){\line(0,1){4}}
+\put(294.49,126.00){\line(0,1){4}}
+\put(266.00,128.00){\circle*{4}}
 \put(0,115.50){\scriptsize Sol / SQL injection / near}
 \put(247.39,117.50){\line(1,0){37.22}}
 \put(247.39,115.50){\line(0,1){4}}
@@ -218,21 +224,21 @@ The measured final pilot cost was \$2.36 per complete project. An extrapolation 
 
 \section{Discussion and limitations}
 
-The recall and false-alarm estimates answer different questions. High recall can coexist with high false alarm rates when a system reports the target regardless of the repair. The paired confidence intervals describe the range of effects consistent with the sampled projects. Some contrasts passed the adjusted threshold in this restricted test bed.
+The original file-leak false-alarm headline chiefly reflected how the scorer treated reports about the in-memory stream. The corrected FPR measures allegations about the disk file. The paired confidence intervals quantify uncertainty across backgrounds for the three fixed cores.
 
-The earlier 8K run used different backgrounds, a different position geometry and a broader review scope. The earlier study reported no Holm-significant differences across 36 position contrasts and Sol raised the target file-leak allegation on all 11 usable clean inputs in each layout.\cite{prior} The long-context experiment did not reuse those cells as a matched 8K baseline, so a degradation estimate from 8K would mix length with design differences. The 32K to 64K contrast is matched by background in this experiment.
+The earlier 8K run used different backgrounds, a different position geometry, a broader review scope and a mechanical matcher.\cite{prior} A degradation estimate from 8K would combine length, design and scoring differences. The 32K to 64K contrast is matched by background in this experiment.
 
-The automated source audit was scoped to the three target categories. Filtering reduces the range of backgrounds represented. Pinned analyzers and witnesses verified isolated cores. These checks do not establish that every selected donor module lacks unrelated defects. Mechanical matching can credit a location even when the explanation is wrong. False alarms refer to allegations matching the expected target and avoid rewarding blanket predictions as strong detection. Codebase backgrounds are independent sampling blocks within a fixed defect family. The effects generalize to these layouts and lineages only under comparable construction.
+The automated audit, pinned analyzers and witnesses addressed the selected target scope. Background filtering reduces the range of code represented. This design samples distinct backgrounds around just one bug per family. Moving the second core file changes its absolute position and its distance from the first core file together. Changing the length at a fixed relative position also changes the absolute gap. The remaining contrasts describe the tested cores and layouts. The retrospective single-reviewer labels still require human adjudication.
 
 The tested context window ends at 64K. Larger contexts, different types, and production repositories would require additional evidence. Requiring complete pairs and correcting a large test family reduce statistical sensitivity. Uneven service errors and response-format failures can also change which projects contribute to each estimate. Small samples during tuning also make observed saturation an unstable estimate of population performance. The main cohort was separate from tuning.
 
 \section{Conclusion}
 
-The experiment produced live results at both lengths for every combination of model, defect family and position. 27 of 216 contrasts met the adjusted threshold. False alarms on repaired code remained relevant to evaluating detection. Interpret the effects and intervals within the tested context range, layouts, and three fixed core lineages.
+Under the provisional semantic review, the three surviving contrasts concern recall on the far 64K wrong-call instance. The 24 entries underlying the original false-alarm headline fall above the adjusted threshold. The study provides three fixed defect cases for comparing model behavior within the tested layouts.
 
 \subsection*{Reproducibility}
 
-The final main inference commit was \texttt{c9b18cdf6c9e7c1c362944175e7247d7979475eb}. The report data include the frozen config, wheel pins, source and scoring hashes, tuning observations, all comparison results and spend. The local run directory retains raw response, expected-request and intent ledgers. Published per-sample outcomes omit model response text but reproduce the statistical results.
+The final main inference commit was \texttt{c9b18cdf6c9e7c1c362944175e7247d7979475eb}. The original mechanical report is archived in \href{https://github.com/kondaevnil/plin/pull/17}{PR \#17}. The corrected artifacts include per-request verdicts, response hashes and all revised comparisons. The local private run directory retains the raw response, expected-request and intent ledgers. The rescore made zero additional inference requests.
 
 \begin{thebibliography}{9}
 \small

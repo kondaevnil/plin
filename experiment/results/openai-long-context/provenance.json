@@ -1406,6 +1406,18 @@
     "round": 3,
     "routing": "flex"
   },
+  "outcome_correction": {
+    "adjudications_hash": "6e63689a3438b5d7d85afd0ba0396f2490261161ce06028a65b7d37344b923c6",
+    "analysis_hash": "6f46d4f852dc05953c69099b2319f5f774ddfb88dd3f5e115b0280a614c81b46",
+    "core_sources_hash": "185f241e04f42749db36b087436b356bf73f7ed82c9c20f2c7becf4ef3dc524f",
+    "historical_merge": "dddabd6",
+    "human_review_complete": false,
+    "method": "semantic_target_v1",
+    "reviewer_type_counts": {
+      "assistant": 1808
+    },
+    "scored_hash": "ca456316199f64a249e2bfc70a07404173b4770468b6ee8050fcd0ebc6b6bcd5"
+  },
   "raw_attempts_hash": "45e8212f6f0e63f50de3d9299061bccacbc447a64e719d3610650d2f81cfd330",
   "replay": {
     "next_complete_project": "music21",

@@ -4,139 +4,139 @@
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 24,
-      "evidence_citation_rate": 0.9583333333333334,
+      "evidence_citation_rate": 0.5,
       "family": "file_leak",
       "fpr_95_ci": [
-        0.7300271984424,
-        0.9897436587187656
+        0.001054352445493123,
+        0.21120168345694879
       ],
       "issue_f1": null,
-      "issue_precision": 0.5,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 48,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-luna",
       "ordinary_n": 24,
-      "ordinary_recall": 1.0,
+      "ordinary_recall": 0.9583333333333334,
       "position": "far",
       "recall_95_ci": [
-        0.8575264022775002,
-        1.0
+        0.7887983165430512,
+        0.9989456475545069
       ],
       "requests": 52,
-      "strict_n": 24,
-      "strict_recall": 1.0,
-      "strict_review_n": 48,
-      "strict_review_success": 0.5416666666666666,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
-        "fn": 0,
-        "fp": 22,
-        "tn": 2,
-        "tp": 24
+        "fn": 1,
+        "fp": 1,
+        "tn": 23,
+        "tp": 23
       },
-      "target_fpr": 0.9166666666666666,
-      "target_presence_accuracy": 0.5416666666666666,
-      "target_presence_balanced_accuracy": 0.5416666666666666,
-      "target_presence_f1": 0.6857142857142857,
-      "target_presence_precision": 0.5217391304347826,
-      "target_presence_recall": 1.0
+      "target_fpr": 0.041666666666666664,
+      "target_presence_accuracy": 0.9583333333333334,
+      "target_presence_balanced_accuracy": 0.9583333333333334,
+      "target_presence_f1": 0.9583333333333334,
+      "target_presence_precision": 0.9583333333333334,
+      "target_presence_recall": 0.9583333333333334
     },
     {
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 25,
-      "evidence_citation_rate": 0.9361702127659575,
+      "evidence_citation_rate": 0.3829787234042553,
       "family": "file_leak",
       "fpr_95_ci": [
-        0.7964830860775862,
-        0.9989878003006822
+        0.0,
+        0.1371851715307173
       ],
       "issue_f1": null,
-      "issue_precision": 0.43478260869565216,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 47,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-luna",
       "ordinary_n": 22,
-      "ordinary_recall": 0.9090909090909091,
+      "ordinary_recall": 0.8181818181818182,
       "position": "middle",
       "recall_95_ci": [
-        0.708387258446038,
-        0.9887944139758531
+        0.5971542169221209,
+        0.9481327006875802
       ],
       "requests": 52,
-      "strict_n": 22,
-      "strict_recall": 0.9090909090909091,
-      "strict_review_n": 47,
-      "strict_review_success": 0.425531914893617,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
-        "fn": 2,
-        "fp": 24,
-        "tn": 1,
-        "tp": 20
+        "fn": 4,
+        "fp": 0,
+        "tn": 25,
+        "tp": 18
       },
-      "target_fpr": 0.96,
-      "target_presence_accuracy": 0.44680851063829785,
-      "target_presence_balanced_accuracy": 0.47454545454545455,
-      "target_presence_f1": 0.6060606060606061,
-      "target_presence_precision": 0.45454545454545453,
-      "target_presence_recall": 0.9090909090909091
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 0.9148936170212766,
+      "target_presence_balanced_accuracy": 0.9090909090909092,
+      "target_presence_f1": 0.9,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 0.8181818181818182
     },
     {
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 22,
-      "evidence_citation_rate": 0.9782608695652174,
+      "evidence_citation_rate": 0.5,
       "family": "file_leak",
       "fpr_95_ci": [
-        0.77155560233237,
-        0.9988498524733984
+        0.0,
+        0.15437251281556996
       ],
       "issue_f1": null,
-      "issue_precision": 0.3,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 46,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-luna",
       "ordinary_n": 24,
-      "ordinary_recall": 1.0,
+      "ordinary_recall": 0.9583333333333334,
       "position": "near",
       "recall_95_ci": [
-        0.8575264022775002,
-        1.0
+        0.7887983165430512,
+        0.9989456475545069
       ],
       "requests": 52,
-      "strict_n": 24,
-      "strict_recall": 1.0,
-      "strict_review_n": 46,
-      "strict_review_success": 0.5,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
-        "fn": 0,
-        "fp": 21,
-        "tn": 1,
-        "tp": 24
+        "fn": 1,
+        "fp": 0,
+        "tn": 22,
+        "tp": 23
       },
-      "target_fpr": 0.9545454545454546,
-      "target_presence_accuracy": 0.5434782608695652,
-      "target_presence_balanced_accuracy": 0.5227272727272727,
-      "target_presence_f1": 0.6956521739130435,
-      "target_presence_precision": 0.5333333333333333,
-      "target_presence_recall": 1.0
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 0.9782608695652174,
+      "target_presence_balanced_accuracy": 0.9791666666666667,
+      "target_presence_f1": 0.9787234042553191,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 0.9583333333333334
     },
     {
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 23,
-      "evidence_citation_rate": 0.8775510204081632,
+      "evidence_citation_rate": 0.5714285714285714,
       "family": "file_leak",
       "fpr_95_ci": [
-        0.5629692737631729,
-        0.9253965923511771
+        0.027751507422777877,
+        0.3358891375371229
       ],
       "issue_f1": null,
-      "issue_precision": 0.5319148936170213,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 49,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-luna",
       "ordinary_n": 26,
@@ -147,37 +147,37 @@
         0.9990267121066552
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 0.9615384615384616,
-      "strict_review_n": 49,
-      "strict_review_success": 0.5918367346938775,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 1,
-        "fp": 18,
-        "tn": 5,
+        "fp": 3,
+        "tn": 20,
         "tp": 25
       },
-      "target_fpr": 0.782608695652174,
-      "target_presence_accuracy": 0.6122448979591837,
-      "target_presence_balanced_accuracy": 0.5894648829431438,
-      "target_presence_f1": 0.7246376811594203,
-      "target_presence_precision": 0.5813953488372093,
+      "target_fpr": 0.13043478260869565,
+      "target_presence_accuracy": 0.9183673469387755,
+      "target_presence_balanced_accuracy": 0.9155518394648829,
+      "target_presence_f1": 0.9259259259259259,
+      "target_presence_precision": 0.8928571428571429,
       "target_presence_recall": 0.9615384615384616
     },
     {
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 23,
-      "evidence_citation_rate": 0.875,
+      "evidence_citation_rate": 0.5208333333333334,
       "family": "file_leak",
       "fpr_95_ci": [
-        0.5629692737631729,
-        0.9253965923511771
+        0.00110016863041551,
+        0.21948660745349002
       ],
       "issue_f1": null,
-      "issue_precision": 0.39344262295081966,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 48,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-luna",
       "ordinary_n": 25,
@@ -188,78 +188,78 @@
         0.9989878003006822
       ],
       "requests": 52,
-      "strict_n": 25,
-      "strict_recall": 0.96,
-      "strict_review_n": 48,
-      "strict_review_success": 0.5416666666666666,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 1,
-        "fp": 18,
-        "tn": 5,
+        "fp": 1,
+        "tn": 22,
         "tp": 24
       },
-      "target_fpr": 0.782608695652174,
-      "target_presence_accuracy": 0.6041666666666666,
-      "target_presence_balanced_accuracy": 0.5886956521739131,
-      "target_presence_f1": 0.7164179104477612,
-      "target_presence_precision": 0.5714285714285714,
+      "target_fpr": 0.043478260869565216,
+      "target_presence_accuracy": 0.9583333333333334,
+      "target_presence_balanced_accuracy": 0.9582608695652174,
+      "target_presence_f1": 0.96,
+      "target_presence_precision": 0.96,
       "target_presence_recall": 0.96
     },
     {
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 26,
-      "evidence_citation_rate": 0.8431372549019608,
+      "evidence_citation_rate": 0.5098039215686274,
       "family": "file_leak",
       "fpr_95_ci": [
-        0.5221252103061431,
-        0.8842677867084774
+        0.024458075317937755,
+        0.301540400107541
       ],
       "issue_f1": null,
-      "issue_precision": 0.3582089552238806,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 51,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-luna",
       "ordinary_n": 25,
-      "ordinary_recall": 0.96,
+      "ordinary_recall": 0.92,
       "position": "near",
       "recall_95_ci": [
-        0.7964830860775862,
-        0.9989878003006822
+        0.7396941578947747,
+        0.9901604099812005
       ],
       "requests": 52,
-      "strict_n": 25,
-      "strict_recall": 0.96,
-      "strict_review_n": 51,
-      "strict_review_success": 0.5490196078431373,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
-        "fn": 1,
-        "fp": 19,
-        "tn": 7,
-        "tp": 24
+        "fn": 2,
+        "fp": 3,
+        "tn": 23,
+        "tp": 23
       },
-      "target_fpr": 0.7307692307692307,
-      "target_presence_accuracy": 0.6078431372549019,
-      "target_presence_balanced_accuracy": 0.6146153846153846,
-      "target_presence_f1": 0.7058823529411765,
-      "target_presence_precision": 0.5581395348837209,
-      "target_presence_recall": 0.96
+      "target_fpr": 0.11538461538461539,
+      "target_presence_accuracy": 0.9019607843137255,
+      "target_presence_balanced_accuracy": 0.9023076923076923,
+      "target_presence_f1": 0.9019607843137255,
+      "target_presence_precision": 0.8846153846153846,
+      "target_presence_recall": 0.92
     },
     {
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 24,
-      "evidence_citation_rate": 0.5306122448979592,
+      "evidence_citation_rate": 0.5102040816326531,
       "family": "sql_injection",
       "fpr_95_ci": [
-        0.001054352445493123,
-        0.21120168345694879
+        0.0,
+        0.1424735977224998
       ],
       "issue_f1": null,
-      "issue_precision": 0.9615384615384616,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 49,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-luna",
       "ordinary_n": 25,
@@ -270,103 +270,21 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 25,
-      "strict_recall": 1.0,
-      "strict_review_n": 49,
-      "strict_review_success": 0.9795918367346939,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
-        "fp": 1,
-        "tn": 23,
+        "fp": 0,
+        "tn": 24,
         "tp": 25
       },
-      "target_fpr": 0.041666666666666664,
-      "target_presence_accuracy": 0.9795918367346939,
-      "target_presence_balanced_accuracy": 0.9791666666666667,
-      "target_presence_f1": 0.9803921568627451,
-      "target_presence_precision": 0.9615384615384616,
-      "target_presence_recall": 1.0
-    },
-    {
-      "buggy_expected": 26,
-      "clean_expected": 26,
-      "clean_n": 24,
-      "evidence_citation_rate": 0.5208333333333334,
-      "family": "sql_injection",
-      "fpr_95_ci": [
-        0.001054352445493123,
-        0.21120168345694879
-      ],
-      "issue_f1": null,
-      "issue_precision": 0.8888888888888888,
-      "issue_recall": null,
-      "issue_rows": 48,
-      "length": 32768,
-      "model": "gpt-6-luna",
-      "ordinary_n": 24,
-      "ordinary_recall": 1.0,
-      "position": "middle",
-      "recall_95_ci": [
-        0.8575264022775002,
-        1.0
-      ],
-      "requests": 52,
-      "strict_n": 24,
-      "strict_recall": 1.0,
-      "strict_review_n": 48,
-      "strict_review_success": 0.9375,
-      "target_confusion": {
-        "fn": 0,
-        "fp": 1,
-        "tn": 23,
-        "tp": 24
-      },
-      "target_fpr": 0.041666666666666664,
-      "target_presence_accuracy": 0.9791666666666666,
-      "target_presence_balanced_accuracy": 0.9791666666666667,
-      "target_presence_f1": 0.9795918367346939,
-      "target_presence_precision": 0.96,
-      "target_presence_recall": 1.0
-    },
-    {
-      "buggy_expected": 26,
-      "clean_expected": 26,
-      "clean_n": 23,
-      "evidence_citation_rate": 0.5714285714285714,
-      "family": "sql_injection",
-      "fpr_95_ci": [
-        0.010709966037865115,
-        0.28037933590943
-      ],
-      "issue_f1": null,
-      "issue_precision": 0.5531914893617021,
-      "issue_recall": null,
-      "issue_rows": 49,
-      "length": 32768,
-      "model": "gpt-6-luna",
-      "ordinary_n": 26,
-      "ordinary_recall": 1.0,
-      "position": "near",
-      "recall_95_ci": [
-        0.8677253955022195,
-        1.0
-      ],
-      "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 49,
-      "strict_review_success": 0.9183673469387755,
-      "target_confusion": {
-        "fn": 0,
-        "fp": 2,
-        "tn": 21,
-        "tp": 26
-      },
-      "target_fpr": 0.08695652173913043,
-      "target_presence_accuracy": 0.9591836734693877,
-      "target_presence_balanced_accuracy": 0.9565217391304348,
-      "target_presence_f1": 0.9629629629629629,
-      "target_presence_precision": 0.9285714285714286,
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
       "target_presence_recall": 1.0
     },
     {
@@ -380,9 +298,91 @@
         0.1424735977224998
       ],
       "issue_f1": null,
-      "issue_precision": 1.0,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 48,
+      "issue_rows": 0,
+      "length": 32768,
+      "model": "gpt-6-luna",
+      "ordinary_n": 24,
+      "ordinary_recall": 1.0,
+      "position": "middle",
+      "recall_95_ci": [
+        0.8575264022775002,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 24,
+        "tp": 24
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 23,
+      "evidence_citation_rate": 0.5306122448979592,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.0,
+        0.14818512891523028
+      ],
+      "issue_f1": null,
+      "issue_precision": null,
+      "issue_recall": null,
+      "issue_rows": 0,
+      "length": 32768,
+      "model": "gpt-6-luna",
+      "ordinary_n": 26,
+      "ordinary_recall": 1.0,
+      "position": "near",
+      "recall_95_ci": [
+        0.8677253955022195,
+        1.0
+      ],
+      "requests": 52,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
+      "target_confusion": {
+        "fn": 0,
+        "fp": 0,
+        "tn": 23,
+        "tp": 26
+      },
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
+      "target_presence_recall": 1.0
+    },
+    {
+      "buggy_expected": 26,
+      "clean_expected": 26,
+      "clean_n": 24,
+      "evidence_citation_rate": 0.5,
+      "family": "sql_injection",
+      "fpr_95_ci": [
+        0.0,
+        0.1424735977224998
+      ],
+      "issue_f1": null,
+      "issue_precision": null,
+      "issue_recall": null,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-luna",
       "ordinary_n": 24,
@@ -393,10 +393,10 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 24,
-      "strict_recall": 1.0,
-      "strict_review_n": 48,
-      "strict_review_success": 1.0,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
         "fp": 0,
@@ -414,16 +414,16 @@
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 26,
-      "evidence_citation_rate": 0.4897959183673469,
+      "evidence_citation_rate": 0.46938775510204084,
       "family": "sql_injection",
       "fpr_95_ci": [
-        0.0009732878933448319,
-        0.19636964676251978
+        0.0,
+        0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.92,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 49,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-luna",
       "ordinary_n": 23,
@@ -434,37 +434,37 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 23,
-      "strict_recall": 1.0,
-      "strict_review_n": 49,
-      "strict_review_success": 0.9591836734693877,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
-        "fp": 1,
-        "tn": 25,
+        "fp": 0,
+        "tn": 26,
         "tp": 23
       },
-      "target_fpr": 0.038461538461538464,
-      "target_presence_accuracy": 0.9795918367346939,
-      "target_presence_balanced_accuracy": 0.9807692307692308,
-      "target_presence_f1": 0.9787234042553191,
-      "target_presence_precision": 0.9583333333333334,
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
       "target_presence_recall": 1.0
     },
     {
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 26,
-      "evidence_citation_rate": 0.52,
+      "evidence_citation_rate": 0.48,
       "family": "sql_injection",
       "fpr_95_ci": [
-        0.009455391003740488,
-        0.25130291669537996
+        0.0,
+        0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.8571428571428571,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 50,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-luna",
       "ordinary_n": 24,
@@ -475,21 +475,21 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 24,
-      "strict_recall": 1.0,
-      "strict_review_n": 50,
-      "strict_review_success": 0.92,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
-        "fp": 2,
-        "tn": 24,
+        "fp": 0,
+        "tn": 26,
         "tp": 24
       },
-      "target_fpr": 0.07692307692307693,
-      "target_presence_accuracy": 0.96,
-      "target_presence_balanced_accuracy": 0.9615384615384616,
-      "target_presence_f1": 0.96,
-      "target_presence_precision": 0.9230769230769231,
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
       "target_presence_recall": 1.0
     },
     {
@@ -503,9 +503,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.44680851063829785,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 49,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-luna",
       "ordinary_n": 23,
@@ -516,10 +516,10 @@
         0.9892900339621349
       ],
       "requests": 52,
-      "strict_n": 23,
-      "strict_recall": 0.9130434782608695,
-      "strict_review_n": 49,
-      "strict_review_success": 0.7755102040816326,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 2,
         "fp": 0,
@@ -544,9 +544,9 @@
         0.14818512891523028
       ],
       "issue_f1": null,
-      "issue_precision": 0.18181818181818182,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 45,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-luna",
       "ordinary_n": 22,
@@ -557,10 +557,10 @@
         0.8280205623536574
       ],
       "requests": 52,
-      "strict_n": 22,
-      "strict_recall": 0.6363636363636364,
-      "strict_review_n": 45,
-      "strict_review_success": 0.5777777777777777,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 8,
         "fp": 0,
@@ -585,9 +585,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.36585365853658536,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 49,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-luna",
       "ordinary_n": 23,
@@ -598,10 +598,10 @@
         0.8362364016250297
       ],
       "requests": 52,
-      "strict_n": 23,
-      "strict_recall": 0.6521739130434783,
-      "strict_review_n": 49,
-      "strict_review_success": 0.6530612244897959,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 8,
         "fp": 0,
@@ -626,9 +626,9 @@
         0.1371851715307173
       ],
       "issue_f1": null,
-      "issue_precision": 0.22727272727272727,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 50,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-luna",
       "ordinary_n": 25,
@@ -639,10 +639,10 @@
         0.6133465037431449
       ],
       "requests": 52,
-      "strict_n": 25,
-      "strict_recall": 0.4,
-      "strict_review_n": 50,
-      "strict_review_success": 0.66,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 15,
         "fp": 0,
@@ -667,9 +667,9 @@
         0.1424735977224998
       ],
       "issue_f1": null,
-      "issue_precision": 0.6666666666666666,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 50,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-luna",
       "ordinary_n": 26,
@@ -680,10 +680,10 @@
         0.8567400020723142
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 0.6923076923076923,
-      "strict_review_n": 50,
-      "strict_review_success": 0.72,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 8,
         "fp": 0,
@@ -708,9 +708,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.4418604651162791,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 51,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-luna",
       "ordinary_n": 25,
@@ -721,10 +721,10 @@
         0.9064355606682568
       ],
       "requests": 52,
-      "strict_n": 25,
-      "strict_recall": 0.76,
-      "strict_review_n": 51,
-      "strict_review_success": 0.7450980392156863,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 6,
         "fp": 0,
@@ -742,16 +742,16 @@
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 26,
-      "evidence_citation_rate": 1.0,
+      "evidence_citation_rate": 0.5,
       "family": "file_leak",
       "fpr_95_ci": [
-        0.8677253955022195,
-        1.0
+        0.0,
+        0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.2184873949579832,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -762,37 +762,37 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.19230769230769232,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
-        "fp": 26,
-        "tn": 0,
+        "fp": 0,
+        "tn": 26,
         "tp": 26
       },
-      "target_fpr": 1.0,
-      "target_presence_accuracy": 0.5,
-      "target_presence_balanced_accuracy": 0.5,
-      "target_presence_f1": 0.6666666666666666,
-      "target_presence_precision": 0.5,
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
       "target_presence_recall": 1.0
     },
     {
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 26,
-      "evidence_citation_rate": 1.0,
+      "evidence_citation_rate": 0.5,
       "family": "file_leak",
       "fpr_95_ci": [
-        0.8677253955022195,
-        1.0
+        0.0,
+        0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.19696969696969696,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -803,37 +803,37 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.19230769230769232,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
-        "fp": 26,
-        "tn": 0,
+        "fp": 0,
+        "tn": 26,
         "tp": 26
       },
-      "target_fpr": 1.0,
-      "target_presence_accuracy": 0.5,
-      "target_presence_balanced_accuracy": 0.5,
-      "target_presence_f1": 0.6666666666666666,
-      "target_presence_precision": 0.5,
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
       "target_presence_recall": 1.0
     },
     {
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 26,
-      "evidence_citation_rate": 1.0,
+      "evidence_citation_rate": 0.5,
       "family": "file_leak",
       "fpr_95_ci": [
-        0.8677253955022195,
-        1.0
+        0.0,
+        0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.22413793103448276,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -844,37 +844,37 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.23076923076923078,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
-        "fp": 26,
-        "tn": 0,
+        "fp": 0,
+        "tn": 26,
         "tp": 26
       },
-      "target_fpr": 1.0,
-      "target_presence_accuracy": 0.5,
-      "target_presence_balanced_accuracy": 0.5,
-      "target_presence_f1": 0.6666666666666666,
-      "target_presence_precision": 0.5,
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
       "target_presence_recall": 1.0
     },
     {
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 26,
-      "evidence_citation_rate": 1.0,
+      "evidence_citation_rate": 0.5,
       "family": "file_leak",
       "fpr_95_ci": [
-        0.8677253955022195,
-        1.0
+        0.0,
+        0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.14857142857142858,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -885,37 +885,37 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.09615384615384616,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
-        "fp": 26,
-        "tn": 0,
+        "fp": 0,
+        "tn": 26,
         "tp": 26
       },
-      "target_fpr": 1.0,
-      "target_presence_accuracy": 0.5,
-      "target_presence_balanced_accuracy": 0.5,
-      "target_presence_f1": 0.6666666666666666,
-      "target_presence_precision": 0.5,
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
       "target_presence_recall": 1.0
     },
     {
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 25,
-      "evidence_citation_rate": 1.0,
+      "evidence_citation_rate": 0.5098039215686274,
       "family": "file_leak",
       "fpr_95_ci": [
-        0.8628148284692827,
-        1.0
+        0.0,
+        0.1371851715307173
       ],
       "issue_f1": null,
-      "issue_precision": 0.1511627906976744,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 51,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -926,37 +926,37 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 51,
-      "strict_review_success": 0.17647058823529413,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
-        "fp": 25,
-        "tn": 0,
+        "fp": 0,
+        "tn": 25,
         "tp": 26
       },
-      "target_fpr": 1.0,
-      "target_presence_accuracy": 0.5098039215686274,
-      "target_presence_balanced_accuracy": 0.5,
-      "target_presence_f1": 0.6753246753246753,
-      "target_presence_precision": 0.5098039215686274,
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
       "target_presence_recall": 1.0
     },
     {
       "buggy_expected": 26,
       "clean_expected": 26,
       "clean_n": 25,
-      "evidence_citation_rate": 1.0,
+      "evidence_citation_rate": 0.5098039215686274,
       "family": "file_leak",
       "fpr_95_ci": [
-        0.8628148284692827,
-        1.0
+        0.0,
+        0.1371851715307173
       ],
       "issue_f1": null,
-      "issue_precision": 0.17105263157894737,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 51,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -967,21 +967,21 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 51,
-      "strict_review_success": 0.17647058823529413,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
-        "fp": 25,
-        "tn": 0,
+        "fp": 0,
+        "tn": 25,
         "tp": 26
       },
-      "target_fpr": 1.0,
-      "target_presence_accuracy": 0.5098039215686274,
-      "target_presence_balanced_accuracy": 0.5,
-      "target_presence_f1": 0.6753246753246753,
-      "target_presence_precision": 0.5098039215686274,
+      "target_fpr": 0.0,
+      "target_presence_accuracy": 1.0,
+      "target_presence_balanced_accuracy": 1.0,
+      "target_presence_f1": 1.0,
+      "target_presence_precision": 1.0,
       "target_presence_recall": 1.0
     },
     {
@@ -995,9 +995,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.2808988764044944,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 51,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-sol",
       "ordinary_n": 25,
@@ -1008,10 +1008,10 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 25,
-      "strict_recall": 1.0,
-      "strict_review_n": 51,
-      "strict_review_success": 0.45098039215686275,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
         "fp": 0,
@@ -1036,9 +1036,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.2765957446808511,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -1049,10 +1049,10 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.4423076923076923,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
         "fp": 0,
@@ -1077,9 +1077,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.27956989247311825,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -1090,10 +1090,10 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.38461538461538464,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
         "fp": 0,
@@ -1118,9 +1118,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.18055555555555555,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -1131,10 +1131,10 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.38461538461538464,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
         "fp": 0,
@@ -1159,9 +1159,9 @@
         0.1371851715307173
       ],
       "issue_f1": null,
-      "issue_precision": 0.24074074074074073,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 51,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -1172,10 +1172,10 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 51,
-      "strict_review_success": 0.45098039215686275,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
         "fp": 0,
@@ -1200,9 +1200,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.18705035971223022,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -1213,10 +1213,10 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.36538461538461536,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
         "fp": 0,
@@ -1241,9 +1241,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.4,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -1254,10 +1254,10 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.5769230769230769,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
         "fp": 0,
@@ -1282,9 +1282,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.37681159420289856,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -1295,10 +1295,10 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.5384615384615384,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
         "fp": 0,
@@ -1323,9 +1323,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.32098765432098764,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 32768,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -1336,10 +1336,10 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.5192307692307693,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
         "fp": 0,
@@ -1364,9 +1364,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.2,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -1377,10 +1377,10 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.4807692307692308,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
         "fp": 0,
@@ -1405,9 +1405,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.2653061224489796,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -1418,10 +1418,10 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.5576923076923077,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
         "fp": 0,
@@ -1446,9 +1446,9 @@
         0.1322746044977805
       ],
       "issue_f1": null,
-      "issue_precision": 0.25,
+      "issue_precision": null,
       "issue_recall": null,
-      "issue_rows": 52,
+      "issue_rows": 0,
       "length": 65536,
       "model": "gpt-6-sol",
       "ordinary_n": 26,
@@ -1459,10 +1459,10 @@
         1.0
       ],
       "requests": 52,
-      "strict_n": 26,
-      "strict_recall": 1.0,
-      "strict_review_n": 52,
-      "strict_review_success": 0.5192307692307693,
+      "strict_n": 0,
+      "strict_recall": null,
+      "strict_review_n": 0,
+      "strict_review_success": null,
       "target_confusion": {
         "fn": 0,
         "fp": 0,
@@ -1509,12 +1509,12 @@
     },
     {
       "ci95": [
-        -0.3092422167239022,
-        0.16607183495398203
+        -0.1734731676044987,
+        0.1734731676044987
       ],
       "complete_pairs": 23,
       "contrast": "model",
-      "effect": -0.08695652173913043,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -1523,8 +1523,8 @@
         32768,
         "near"
       ],
-      "negative_only": 2,
-      "p": 0.5,
+      "negative_only": 0,
+      "p": 1.0,
       "planned_pairs": 26,
       "positive_only": 0,
       "right": [
@@ -1565,12 +1565,12 @@
     },
     {
       "ci95": [
-        -0.23793316215599702,
-        0.1663617312044039
+        -0.1668857098049159,
+        0.1668857098049159
       ],
       "complete_pairs": 24,
       "contrast": "model",
-      "effect": -0.041666666666666664,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -1579,7 +1579,7 @@
         32768,
         "middle"
       ],
-      "negative_only": 1,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
       "positive_only": 0,
@@ -1621,12 +1621,12 @@
     },
     {
       "ci95": [
-        -0.23793316215599702,
-        0.1663617312044039
+        -0.1668857098049159,
+        0.1668857098049159
       ],
       "complete_pairs": 24,
       "contrast": "model",
-      "effect": -0.041666666666666664,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -1635,7 +1635,7 @@
         32768,
         "far"
       ],
-      "negative_only": 1,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
       "positive_only": 0,
@@ -1677,12 +1677,12 @@
     },
     {
       "ci95": [
-        -0.27777351048561627,
-        0.14856903616419004
+        -0.15510209883515813,
+        0.15510209883515813
       ],
       "complete_pairs": 26,
       "contrast": "model",
-      "effect": -0.07692307692307693,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -1691,8 +1691,8 @@
         65536,
         "near"
       ],
-      "negative_only": 2,
-      "p": 0.5,
+      "negative_only": 0,
+      "p": 1.0,
       "planned_pairs": 26,
       "positive_only": 0,
       "right": [
@@ -2104,7 +2104,7 @@
       "contrast": "model",
       "effect": 0.6,
       "endpoint": "ordinary_recall",
-      "holm_p": 0.01177978515625,
+      "holm_p": 0.01318359375,
       "left": [
         "gpt-6-luna",
         "wrong_call_arguments",
@@ -2153,13 +2153,41 @@
     },
     {
       "ci95": [
-        -0.1668857098049159,
-        0.1668857098049159
+        -0.1663617312044039,
+        0.23793316215599702
       ],
       "complete_pairs": 24,
       "contrast": "model",
-      "effect": 0.0,
+      "effect": 0.041666666666666664,
       "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.18060009421415657,
+        0.18060009421415657
+      ],
+      "complete_pairs": 22,
+      "contrast": "model",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
@@ -2176,230 +2204,6 @@
         "file_leak",
         32768,
         "near"
-      ],
-      "significant": false
-    },
-    {
-      "ci95": [
-        -0.18002849481177918,
-        0.25698446178293466
-      ],
-      "complete_pairs": 22,
-      "contrast": "model",
-      "effect": 0.045454545454545456,
-      "endpoint": "target_fpr",
-      "holm_p": 1.0,
-      "left": [
-        "gpt-6-luna",
-        "file_leak",
-        32768,
-        "near"
-      ],
-      "negative_only": 0,
-      "p": 1.0,
-      "planned_pairs": 26,
-      "positive_only": 1,
-      "right": [
-        "gpt-6-sol",
-        "file_leak",
-        32768,
-        "near"
-      ],
-      "significant": false
-    },
-    {
-      "ci95": [
-        -0.17285565837283912,
-        0.3213587127093831
-      ],
-      "complete_pairs": 22,
-      "contrast": "model",
-      "effect": 0.09090909090909091,
-      "endpoint": "ordinary_recall",
-      "holm_p": 1.0,
-      "left": [
-        "gpt-6-luna",
-        "file_leak",
-        32768,
-        "middle"
-      ],
-      "negative_only": 0,
-      "p": 0.5,
-      "planned_pairs": 26,
-      "positive_only": 2,
-      "right": [
-        "gpt-6-sol",
-        "file_leak",
-        32768,
-        "middle"
-      ],
-      "significant": false
-    },
-    {
-      "ci95": [
-        -0.16027586365976276,
-        0.22942293323691842
-      ],
-      "complete_pairs": 25,
-      "contrast": "model",
-      "effect": 0.04,
-      "endpoint": "target_fpr",
-      "holm_p": 1.0,
-      "left": [
-        "gpt-6-luna",
-        "file_leak",
-        32768,
-        "middle"
-      ],
-      "negative_only": 0,
-      "p": 1.0,
-      "planned_pairs": 26,
-      "positive_only": 1,
-      "right": [
-        "gpt-6-sol",
-        "file_leak",
-        32768,
-        "middle"
-      ],
-      "significant": false
-    },
-    {
-      "ci95": [
-        -0.1668857098049159,
-        0.1668857098049159
-      ],
-      "complete_pairs": 24,
-      "contrast": "model",
-      "effect": 0.0,
-      "endpoint": "ordinary_recall",
-      "holm_p": 1.0,
-      "left": [
-        "gpt-6-luna",
-        "file_leak",
-        32768,
-        "far"
-      ],
-      "negative_only": 0,
-      "p": 1.0,
-      "planned_pairs": 26,
-      "positive_only": 0,
-      "right": [
-        "gpt-6-sol",
-        "file_leak",
-        32768,
-        "far"
-      ],
-      "significant": false
-    },
-    {
-      "ci95": [
-        -0.15979836208276765,
-        0.29799698492936955
-      ],
-      "complete_pairs": 24,
-      "contrast": "model",
-      "effect": 0.08333333333333333,
-      "endpoint": "target_fpr",
-      "holm_p": 1.0,
-      "left": [
-        "gpt-6-luna",
-        "file_leak",
-        32768,
-        "far"
-      ],
-      "negative_only": 0,
-      "p": 0.5,
-      "planned_pairs": 26,
-      "positive_only": 2,
-      "right": [
-        "gpt-6-sol",
-        "file_leak",
-        32768,
-        "far"
-      ],
-      "significant": false
-    },
-    {
-      "ci95": [
-        -0.16027586365976276,
-        0.22942293323691842
-      ],
-      "complete_pairs": 25,
-      "contrast": "model",
-      "effect": 0.04,
-      "endpoint": "ordinary_recall",
-      "holm_p": 1.0,
-      "left": [
-        "gpt-6-luna",
-        "file_leak",
-        65536,
-        "near"
-      ],
-      "negative_only": 0,
-      "p": 1.0,
-      "planned_pairs": 26,
-      "positive_only": 1,
-      "right": [
-        "gpt-6-sol",
-        "file_leak",
-        65536,
-        "near"
-      ],
-      "significant": false
-    },
-    {
-      "ci95": [
-        -0.05539686471064442,
-        0.5220834678611652
-      ],
-      "complete_pairs": 25,
-      "contrast": "model",
-      "effect": 0.28,
-      "endpoint": "target_fpr",
-      "holm_p": 1.0,
-      "left": [
-        "gpt-6-luna",
-        "file_leak",
-        65536,
-        "near"
-      ],
-      "negative_only": 0,
-      "p": 0.015625,
-      "planned_pairs": 26,
-      "positive_only": 7,
-      "right": [
-        "gpt-6-sol",
-        "file_leak",
-        65536,
-        "near"
-      ],
-      "significant": false
-    },
-    {
-      "ci95": [
-        -0.16027586365976276,
-        0.22942293323691842
-      ],
-      "complete_pairs": 25,
-      "contrast": "model",
-      "effect": 0.04,
-      "endpoint": "ordinary_recall",
-      "holm_p": 1.0,
-      "left": [
-        "gpt-6-luna",
-        "file_leak",
-        65536,
-        "middle"
-      ],
-      "negative_only": 0,
-      "p": 1.0,
-      "planned_pairs": 26,
-      "positive_only": 1,
-      "right": [
-        "gpt-6-sol",
-        "file_leak",
-        65536,
-        "middle"
       ],
       "significant": false
     },
@@ -2411,7 +2215,175 @@
       "complete_pairs": 22,
       "contrast": "model",
       "effect": 0.18181818181818182,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 0.125,
+      "planned_pairs": 26,
+      "positive_only": 4,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1607788883886485,
+        0.1607788883886485
+      ],
+      "complete_pairs": 25,
+      "contrast": "model",
+      "effect": 0.0,
       "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.1663617312044039,
+        0.23793316215599702
+      ],
+      "complete_pairs": 24,
+      "contrast": "model",
+      "effect": 0.041666666666666664,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.23793316215599702,
+        0.1663617312044039
+      ],
+      "complete_pairs": 24,
+      "contrast": "model",
+      "effect": -0.041666666666666664,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.15397996400105285,
+        0.28753338596223443
+      ],
+      "complete_pairs": 25,
+      "contrast": "model",
+      "effect": 0.08,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 0.5,
+      "planned_pairs": 26,
+      "positive_only": 2,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.34020368553072444,
+        0.14120605404889375
+      ],
+      "complete_pairs": 25,
+      "contrast": "model",
+      "effect": -0.12,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "negative_only": 3,
+      "p": 0.25,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.16027586365976276,
+        0.22942293323691842
+      ],
+      "complete_pairs": 25,
+      "contrast": "model",
+      "effect": 0.04,
+      "endpoint": "ordinary_recall",
       "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
@@ -2420,9 +2392,37 @@
         "middle"
       ],
       "negative_only": 0,
-      "p": 0.125,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 4,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-sol",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.25698446178293466,
+        0.18002849481177918
+      ],
+      "complete_pairs": 22,
+      "contrast": "model",
+      "effect": -0.045454545454545456,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
@@ -2461,12 +2461,12 @@
     },
     {
       "ci95": [
-        -0.1108802991225275,
-        0.46681400936890327
+        -0.36542675221645027,
+        0.1521374929891408
       ],
       "complete_pairs": 23,
       "contrast": "model",
-      "effect": 0.21739130434782608,
+      "effect": -0.13043478260869565,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -2475,10 +2475,10 @@
         65536,
         "far"
       ],
-      "negative_only": 0,
-      "p": 0.0625,
+      "negative_only": 3,
+      "p": 0.25,
       "planned_pairs": 26,
-      "positive_only": 5,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
@@ -2517,8 +2517,8 @@
     },
     {
       "ci95": [
-        -0.3018408840733855,
-        0.3018408840733855
+        -0.1734731676044987,
+        0.1734731676044987
       ],
       "complete_pairs": 23,
       "contrast": "length",
@@ -2531,10 +2531,10 @@
         32768,
         "near"
       ],
-      "negative_only": 2,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 2,
+      "positive_only": 0,
       "right": [
         "gpt-6-luna",
         "sql_injection",
@@ -2573,8 +2573,8 @@
     },
     {
       "ci95": [
-        -0.23740918355548501,
-        0.23740918355548501
+        -0.1668857098049159,
+        0.1668857098049159
       ],
       "complete_pairs": 24,
       "contrast": "length",
@@ -2587,10 +2587,10 @@
         32768,
         "middle"
       ],
-      "negative_only": 1,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 1,
+      "positive_only": 0,
       "right": [
         "gpt-6-luna",
         "sql_injection",
@@ -2629,12 +2629,12 @@
     },
     {
       "ci95": [
-        -0.24709465049224377,
-        0.17292641355476235
+        -0.1734731676044987,
+        0.1734731676044987
       ],
       "complete_pairs": 23,
       "contrast": "length",
-      "effect": -0.043478260869565216,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -2643,7 +2643,7 @@
         32768,
         "far"
       ],
-      "negative_only": 1,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
       "positive_only": 0,
@@ -2776,7 +2776,7 @@
       "contrast": "length",
       "effect": -0.45454545454545453,
       "endpoint": "ordinary_recall",
-      "holm_p": 0.369140625,
+      "holm_p": 0.416015625,
       "left": [
         "gpt-6-luna",
         "wrong_call_arguments",
@@ -2825,8 +2825,8 @@
     },
     {
       "ci95": [
-        -0.24709465049224377,
-        0.17292641355476235
+        -0.3086954626741658,
+        0.2396933178417271
       ],
       "complete_pairs": 23,
       "contrast": "length",
@@ -2839,36 +2839,8 @@
         32768,
         "near"
       ],
-      "negative_only": 1,
+      "negative_only": 2,
       "p": 1.0,
-      "planned_pairs": 26,
-      "positive_only": 0,
-      "right": [
-        "gpt-6-luna",
-        "file_leak",
-        65536,
-        "near"
-      ],
-      "significant": false
-    },
-    {
-      "ci95": [
-        -0.48352279959561884,
-        0.19134867016299495
-      ],
-      "complete_pairs": 22,
-      "contrast": "length",
-      "effect": -0.18181818181818182,
-      "endpoint": "target_fpr",
-      "holm_p": 1.0,
-      "left": [
-        "gpt-6-luna",
-        "file_leak",
-        32768,
-        "near"
-      ],
-      "negative_only": 5,
-      "p": 0.21875,
       "planned_pairs": 26,
       "positive_only": 1,
       "right": [
@@ -2881,12 +2853,40 @@
     },
     {
       "ci95": [
-        -0.2595712685123317,
-        0.33385124570628477
+        -0.15825820433087756,
+        0.37946881895337015
+      ],
+      "complete_pairs": 22,
+      "contrast": "length",
+      "effect": 0.13636363636363635,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 0.25,
+      "planned_pairs": 26,
+      "positive_only": 3,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.2234768265948901,
+        0.4497264418455984
       ],
       "complete_pairs": 21,
       "contrast": "length",
-      "effect": 0.047619047619047616,
+      "effect": 0.14285714285714285,
       "endpoint": "ordinary_recall",
       "holm_p": 1.0,
       "left": [
@@ -2896,9 +2896,9 @@
         "middle"
       ],
       "negative_only": 1,
-      "p": 1.0,
+      "p": 0.375,
       "planned_pairs": 26,
-      "positive_only": 2,
+      "positive_only": 4,
       "right": [
         "gpt-6-luna",
         "file_leak",
@@ -2909,12 +2909,12 @@
     },
     {
       "ci95": [
-        -0.48352279959561884,
-        0.19134867016299495
+        -0.18002849481177918,
+        0.25698446178293466
       ],
       "complete_pairs": 22,
       "contrast": "length",
-      "effect": -0.18181818181818182,
+      "effect": 0.045454545454545456,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -2923,8 +2923,8 @@
         32768,
         "middle"
       ],
-      "negative_only": 5,
-      "p": 0.21875,
+      "negative_only": 0,
+      "p": 1.0,
       "planned_pairs": 26,
       "positive_only": 1,
       "right": [
@@ -2937,12 +2937,12 @@
     },
     {
       "ci95": [
-        -0.23793316215599702,
-        0.1663617312044039
+        -0.23740918355548501,
+        0.23740918355548501
       ],
       "complete_pairs": 24,
       "contrast": "length",
-      "effect": -0.041666666666666664,
+      "effect": 0.0,
       "endpoint": "ordinary_recall",
       "holm_p": 1.0,
       "left": [
@@ -2954,7 +2954,7 @@
       "negative_only": 1,
       "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 0,
+      "positive_only": 1,
       "right": [
         "gpt-6-luna",
         "file_leak",
@@ -2965,12 +2965,12 @@
     },
     {
       "ci95": [
-        -0.3940117728239443,
-        0.24424437407071764
+        -0.24424437407071764,
+        0.3940117728239443
       ],
       "complete_pairs": 21,
       "contrast": "length",
-      "effect": -0.09523809523809523,
+      "effect": 0.09523809523809523,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -2979,10 +2979,10 @@
         32768,
         "far"
       ],
-      "negative_only": 3,
+      "negative_only": 1,
       "p": 0.625,
       "planned_pairs": 26,
-      "positive_only": 1,
+      "positive_only": 3,
       "right": [
         "gpt-6-luna",
         "file_leak",
@@ -3525,12 +3525,12 @@
     },
     {
       "ci95": [
-        -0.33385124570628477,
-        0.2595712685123317
+        -0.18833528364498875,
+        0.18833528364498875
       ],
       "complete_pairs": 21,
       "contrast": "position",
-      "effect": -0.047619047619047616,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -3539,10 +3539,10 @@
         32768,
         "near"
       ],
-      "negative_only": 2,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 1,
+      "positive_only": 0,
       "right": [
         "gpt-6-luna",
         "sql_injection",
@@ -3581,12 +3581,12 @@
     },
     {
       "ci95": [
-        -0.33385124570628477,
-        0.2595712685123317
+        -0.18833528364498875,
+        0.18833528364498875
       ],
       "complete_pairs": 21,
       "contrast": "position",
-      "effect": -0.047619047619047616,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -3595,10 +3595,10 @@
         32768,
         "near"
       ],
-      "negative_only": 2,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 1,
+      "positive_only": 0,
       "right": [
         "gpt-6-luna",
         "sql_injection",
@@ -3637,8 +3637,8 @@
     },
     {
       "ci95": [
-        -0.25641286238055727,
-        0.25641286238055727
+        -0.18060009421415657,
+        0.18060009421415657
       ],
       "complete_pairs": 22,
       "contrast": "position",
@@ -3651,10 +3651,10 @@
         32768,
         "middle"
       ],
-      "negative_only": 1,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 1,
+      "positive_only": 0,
       "right": [
         "gpt-6-luna",
         "sql_injection",
@@ -3693,12 +3693,12 @@
     },
     {
       "ci95": [
-        -0.2772898281820062,
-        0.21496426035275817
+        -0.15510209883515813,
+        0.15510209883515813
       ],
       "complete_pairs": 26,
       "contrast": "position",
-      "effect": -0.038461538461538464,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -3707,10 +3707,10 @@
         65536,
         "near"
       ],
-      "negative_only": 2,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 1,
+      "positive_only": 0,
       "right": [
         "gpt-6-luna",
         "sql_injection",
@@ -3749,12 +3749,12 @@
     },
     {
       "ci95": [
-        -0.29799698492936955,
-        0.15979836208276765
+        -0.1668857098049159,
+        0.1668857098049159
       ],
       "complete_pairs": 24,
       "contrast": "position",
-      "effect": -0.08333333333333333,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -3763,8 +3763,8 @@
         65536,
         "near"
       ],
-      "negative_only": 2,
-      "p": 0.5,
+      "negative_only": 0,
+      "p": 1.0,
       "planned_pairs": 26,
       "positive_only": 0,
       "right": [
@@ -3805,12 +3805,12 @@
     },
     {
       "ci95": [
-        -0.23793316215599702,
-        0.1663617312044039
+        -0.1668857098049159,
+        0.1668857098049159
       ],
       "complete_pairs": 24,
       "contrast": "position",
-      "effect": -0.041666666666666664,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -3819,7 +3819,7 @@
         65536,
         "middle"
       ],
-      "negative_only": 1,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
       "positive_only": 0,
@@ -4169,12 +4169,12 @@
     },
     {
       "ci95": [
-        -0.3486365181658755,
-        0.18822381825128787
+        -0.4109824582069166,
+        0.17209066849778765
       ],
       "complete_pairs": 20,
       "contrast": "position",
-      "effect": -0.1,
+      "effect": -0.15,
       "endpoint": "ordinary_recall",
       "holm_p": 1.0,
       "left": [
@@ -4183,8 +4183,8 @@
         32768,
         "near"
       ],
-      "negative_only": 2,
-      "p": 0.5,
+      "negative_only": 3,
+      "p": 0.25,
       "planned_pairs": 26,
       "positive_only": 0,
       "right": [
@@ -4197,8 +4197,8 @@
     },
     {
       "ci95": [
-        -0.2670933643507851,
-        0.2670933643507851
+        -0.18833528364498875,
+        0.18833528364498875
       ],
       "complete_pairs": 21,
       "contrast": "position",
@@ -4211,10 +4211,10 @@
         32768,
         "near"
       ],
-      "negative_only": 1,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 1,
+      "positive_only": 0,
       "right": [
         "gpt-6-luna",
         "file_leak",
@@ -4225,8 +4225,8 @@
     },
     {
       "ci95": [
-        -0.18060009421415657,
-        0.18060009421415657
+        -0.25641286238055727,
+        0.25641286238055727
       ],
       "complete_pairs": 22,
       "contrast": "position",
@@ -4239,10 +4239,10 @@
         32768,
         "near"
       ],
-      "negative_only": 0,
+      "negative_only": 1,
       "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 0,
+      "positive_only": 1,
       "right": [
         "gpt-6-luna",
         "file_leak",
@@ -4253,12 +4253,12 @@
     },
     {
       "ci95": [
-        -0.27932249020361155,
-        0.19613093833504536
+        -0.19613093833504536,
+        0.27932249020361155
       ],
       "complete_pairs": 20,
       "contrast": "position",
-      "effect": -0.05,
+      "effect": 0.05,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -4266,34 +4266,6 @@
         "file_leak",
         32768,
         "near"
-      ],
-      "negative_only": 1,
-      "p": 1.0,
-      "planned_pairs": 26,
-      "positive_only": 0,
-      "right": [
-        "gpt-6-luna",
-        "file_leak",
-        32768,
-        "far"
-      ],
-      "significant": false
-    },
-    {
-      "ci95": [
-        -0.18773647337457078,
-        0.2676921746212031
-      ],
-      "complete_pairs": 21,
-      "contrast": "position",
-      "effect": 0.047619047619047616,
-      "endpoint": "ordinary_recall",
-      "holm_p": 1.0,
-      "left": [
-        "gpt-6-luna",
-        "file_leak",
-        32768,
-        "middle"
       ],
       "negative_only": 0,
       "p": 1.0,
@@ -4309,12 +4281,40 @@
     },
     {
       "ci95": [
-        -0.3086954626741658,
-        0.2396933178417271
+        -0.24424437407071764,
+        0.3940117728239443
+      ],
+      "complete_pairs": 21,
+      "contrast": "position",
+      "effect": 0.09523809523809523,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 0.625,
+      "planned_pairs": 26,
+      "positive_only": 3,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.17292641355476235,
+        0.24709465049224377
       ],
       "complete_pairs": 23,
       "contrast": "position",
-      "effect": -0.043478260869565216,
+      "effect": 0.043478260869565216,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -4323,7 +4323,7 @@
         32768,
         "middle"
       ],
-      "negative_only": 2,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
       "positive_only": 1,
@@ -4365,12 +4365,12 @@
     },
     {
       "ci95": [
-        -0.35503269079185884,
-        0.42664145293082356
+        -0.3092422167239022,
+        0.16607183495398203
       ],
       "complete_pairs": 23,
       "contrast": "position",
-      "effect": 0.043478260869565216,
+      "effect": -0.08695652173913043,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -4379,10 +4379,10 @@
         65536,
         "near"
       ],
-      "negative_only": 4,
-      "p": 1.0,
+      "negative_only": 2,
+      "p": 0.5,
       "planned_pairs": 26,
-      "positive_only": 5,
+      "positive_only": 0,
       "right": [
         "gpt-6-luna",
         "file_leak",
@@ -4393,12 +4393,12 @@
     },
     {
       "ci95": [
-        -0.22891990850803268,
-        0.22891990850803268
+        -0.22262400884932276,
+        0.2870303612333487
       ],
       "complete_pairs": 25,
       "contrast": "position",
-      "effect": 0.0,
+      "effect": 0.04,
       "endpoint": "ordinary_recall",
       "holm_p": 1.0,
       "left": [
@@ -4410,7 +4410,7 @@
       "negative_only": 1,
       "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 1,
+      "positive_only": 2,
       "right": [
         "gpt-6-luna",
         "file_leak",
@@ -4421,12 +4421,12 @@
     },
     {
       "ci95": [
-        -0.3297943910547474,
-        0.4733800560012469
+        -0.34409107760109237,
+        0.34409107760109237
       ],
       "complete_pairs": 23,
       "contrast": "position",
-      "effect": 0.08695652173913043,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -4434,65 +4434,65 @@
         "file_leak",
         65536,
         "near"
-      ],
-      "negative_only": 4,
-      "p": 0.75390625,
-      "planned_pairs": 26,
-      "positive_only": 6,
-      "right": [
-        "gpt-6-luna",
-        "file_leak",
-        65536,
-        "far"
-      ],
-      "significant": false
-    },
-    {
-      "ci95": [
-        -0.22891990850803268,
-        0.22891990850803268
-      ],
-      "complete_pairs": 25,
-      "contrast": "position",
-      "effect": 0.0,
-      "endpoint": "ordinary_recall",
-      "holm_p": 1.0,
-      "left": [
-        "gpt-6-luna",
-        "file_leak",
-        65536,
-        "middle"
-      ],
-      "negative_only": 1,
-      "p": 1.0,
-      "planned_pairs": 26,
-      "positive_only": 1,
-      "right": [
-        "gpt-6-luna",
-        "file_leak",
-        65536,
-        "far"
-      ],
-      "significant": false
-    },
-    {
-      "ci95": [
-        -0.3863134470000773,
-        0.3863134470000773
-      ],
-      "complete_pairs": 20,
-      "contrast": "position",
-      "effect": 0.0,
-      "endpoint": "target_fpr",
-      "holm_p": 1.0,
-      "left": [
-        "gpt-6-luna",
-        "file_leak",
-        65536,
-        "middle"
       ],
       "negative_only": 3,
       "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 3,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.22891990850803268,
+        0.22891990850803268
+      ],
+      "complete_pairs": 25,
+      "contrast": "position",
+      "effect": 0.0,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 1,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.25465347899677226,
+        0.410353716837335
+      ],
+      "complete_pairs": 20,
+      "contrast": "position",
+      "effect": 0.1,
+      "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "file_leak",
+        65536,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 0.625,
       "planned_pairs": 26,
       "positive_only": 3,
       "right": [
@@ -5541,12 +5541,12 @@
     },
     {
       "ci95": [
-        -0.3092422167239022,
-        0.16607183495398203
+        -0.1734731676044987,
+        0.1734731676044987
       ],
       "complete_pairs": 23,
       "contrast": "family",
-      "effect": -0.08695652173913043,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -5555,8 +5555,8 @@
         32768,
         "near"
       ],
-      "negative_only": 2,
-      "p": 0.5,
+      "negative_only": 0,
+      "p": 1.0,
       "planned_pairs": 26,
       "positive_only": 0,
       "right": [
@@ -5569,13 +5569,41 @@
     },
     {
       "ci95": [
-        -0.1668857098049159,
-        0.1668857098049159
+        -0.23793316215599702,
+        0.1663617312044039
       ],
       "complete_pairs": 24,
       "contrast": "family",
-      "effect": 0.0,
+      "effect": -0.041666666666666664,
       "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "near"
+      ],
+      "negative_only": 1,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.20596916285282418,
+        0.20596916285282418
+      ],
+      "complete_pairs": 19,
+      "contrast": "family",
+      "effect": 0.0,
+      "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
@@ -5597,40 +5625,12 @@
     },
     {
       "ci95": [
-        0.36529554867342995,
-        0.9739754337811917
-      ],
-      "complete_pairs": 19,
-      "contrast": "family",
-      "effect": 0.8421052631578947,
-      "endpoint": "target_fpr",
-      "holm_p": 0.005950927734375,
-      "left": [
-        "gpt-6-luna",
-        "sql_injection",
-        32768,
-        "near"
-      ],
-      "negative_only": 0,
-      "p": 3.0517578125e-05,
-      "planned_pairs": 26,
-      "positive_only": 16,
-      "right": [
-        "gpt-6-luna",
-        "file_leak",
-        32768,
-        "near"
-      ],
-      "significant": true
-    },
-    {
-      "ci95": [
-        -0.0284393647676211,
-        0.6009609932482078
+        -0.058059107471706284,
+        0.5581918970884487
       ],
       "complete_pairs": 23,
       "contrast": "family",
-      "effect": 0.34782608695652173,
+      "effect": 0.30434782608695654,
       "endpoint": "ordinary_recall",
       "holm_p": 1.0,
       "left": [
@@ -5640,9 +5640,9 @@
         "near"
       ],
       "negative_only": 0,
-      "p": 0.0078125,
+      "p": 0.015625,
       "planned_pairs": 26,
-      "positive_only": 8,
+      "positive_only": 7,
       "right": [
         "gpt-6-luna",
         "file_leak",
@@ -5653,14 +5653,14 @@
     },
     {
       "ci95": [
-        0.5624154440029088,
-        0.9994284005976226
+        -0.18060009421415657,
+        0.18060009421415657
       ],
       "complete_pairs": 22,
       "contrast": "family",
-      "effect": 0.9545454545454546,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 0.0001926422119140625,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
         "wrong_call_arguments",
@@ -5668,16 +5668,16 @@
         "near"
       ],
       "negative_only": 0,
-      "p": 9.5367431640625e-07,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 21,
+      "positive_only": 0,
       "right": [
         "gpt-6-luna",
         "file_leak",
         32768,
         "near"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -5709,12 +5709,12 @@
     },
     {
       "ci95": [
-        -0.2676921746212031,
-        0.18773647337457078
+        -0.18833528364498875,
+        0.18833528364498875
       ],
       "complete_pairs": 21,
       "contrast": "family",
-      "effect": -0.047619047619047616,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -5723,7 +5723,7 @@
         32768,
         "middle"
       ],
-      "negative_only": 1,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
       "positive_only": 0,
@@ -5737,12 +5737,12 @@
     },
     {
       "ci95": [
-        -0.3486365181658755,
-        0.18822381825128787
+        -0.4686102174514133,
+        0.15020098598233744
       ],
       "complete_pairs": 20,
       "contrast": "family",
-      "effect": -0.1,
+      "effect": -0.2,
       "endpoint": "ordinary_recall",
       "holm_p": 1.0,
       "left": [
@@ -5751,8 +5751,8 @@
         32768,
         "middle"
       ],
-      "negative_only": 2,
-      "p": 0.5,
+      "negative_only": 4,
+      "p": 0.125,
       "planned_pairs": 26,
       "positive_only": 0,
       "right": [
@@ -5765,14 +5765,14 @@
     },
     {
       "ci95": [
-        0.5794321819032575,
-        0.9994532459502636
+        -0.1734731676044987,
+        0.1734731676044987
       ],
       "complete_pairs": 23,
       "contrast": "family",
-      "effect": 0.9565217391304348,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 9.72747802734375e-05,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
         "sql_injection",
@@ -5780,37 +5780,9 @@
         "middle"
       ],
       "negative_only": 0,
-      "p": 4.76837158203125e-07,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 22,
-      "right": [
-        "gpt-6-luna",
-        "file_leak",
-        32768,
-        "middle"
-      ],
-      "significant": true
-    },
-    {
-      "ci95": [
-        -0.09778600338938759,
-        0.5967156906126831
-      ],
-      "complete_pairs": 19,
-      "contrast": "family",
-      "effect": 0.3157894736842105,
-      "endpoint": "ordinary_recall",
-      "holm_p": 1.0,
-      "left": [
-        "gpt-6-luna",
-        "wrong_call_arguments",
-        32768,
-        "middle"
-      ],
-      "negative_only": 0,
-      "p": 0.03125,
-      "planned_pairs": 26,
-      "positive_only": 6,
+      "positive_only": 0,
       "right": [
         "gpt-6-luna",
         "file_leak",
@@ -5821,14 +5793,42 @@
     },
     {
       "ci95": [
-        0.5624154440029088,
-        0.9994284005976226
+        -0.2151476519843527,
+        0.5435014398770477
+      ],
+      "complete_pairs": 19,
+      "contrast": "family",
+      "effect": 0.21052631578947367,
+      "endpoint": "ordinary_recall",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "middle"
+      ],
+      "negative_only": 1,
+      "p": 0.21875,
+      "planned_pairs": 26,
+      "positive_only": 5,
+      "right": [
+        "gpt-6-luna",
+        "file_leak",
+        32768,
+        "middle"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.18060009421415657,
+        0.18060009421415657
       ],
       "complete_pairs": 22,
       "contrast": "family",
-      "effect": 0.9545454545454546,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 0.0001926422119140625,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
         "wrong_call_arguments",
@@ -5836,16 +5836,16 @@
         "middle"
       ],
       "negative_only": 0,
-      "p": 9.5367431640625e-07,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 21,
+      "positive_only": 0,
       "right": [
         "gpt-6-luna",
         "file_leak",
         32768,
         "middle"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -5877,13 +5877,41 @@
     },
     {
       "ci95": [
-        -0.23793316215599702,
-        0.1663617312044039
+        -0.1668857098049159,
+        0.1668857098049159
       ],
       "complete_pairs": 24,
       "contrast": "family",
-      "effect": -0.041666666666666664,
+      "effect": 0.0,
       "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        32768,
+        "far"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        32768,
+        "far"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.24709465049224377,
+        0.17292641355476235
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": -0.043478260869565216,
+      "endpoint": "ordinary_recall",
       "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
@@ -5897,7 +5925,7 @@
       "positive_only": 0,
       "right": [
         "gpt-6-luna",
-        "wrong_call_arguments",
+        "file_leak",
         32768,
         "far"
       ],
@@ -5905,13 +5933,13 @@
     },
     {
       "ci95": [
-        -0.1734731676044987,
-        0.1734731676044987
+        -0.18002849481177918,
+        0.25698446178293466
       ],
-      "complete_pairs": 23,
+      "complete_pairs": 22,
       "contrast": "family",
-      "effect": 0.0,
-      "endpoint": "ordinary_recall",
+      "effect": 0.045454545454545456,
+      "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
@@ -5922,7 +5950,7 @@
       "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 0,
+      "positive_only": 1,
       "right": [
         "gpt-6-luna",
         "file_leak",
@@ -5933,40 +5961,12 @@
     },
     {
       "ci95": [
-        0.49804119307646033,
-        0.9922555641586825
-      ],
-      "complete_pairs": 22,
-      "contrast": "family",
-      "effect": 0.9090909090909091,
-      "endpoint": "target_fpr",
-      "holm_p": 0.0003814697265625,
-      "left": [
-        "gpt-6-luna",
-        "sql_injection",
-        32768,
-        "far"
-      ],
-      "negative_only": 0,
-      "p": 1.9073486328125e-06,
-      "planned_pairs": 26,
-      "positive_only": 20,
-      "right": [
-        "gpt-6-luna",
-        "file_leak",
-        32768,
-        "far"
-      ],
-      "significant": true
-    },
-    {
-      "ci95": [
-        -0.18021437753611735,
-        0.33445005597670274
+        -0.2595712685123317,
+        0.33385124570628477
       ],
       "complete_pairs": 21,
       "contrast": "family",
-      "effect": 0.09523809523809523,
+      "effect": 0.047619047619047616,
       "endpoint": "ordinary_recall",
       "holm_p": 1.0,
       "left": [
@@ -5975,8 +5975,8 @@
         32768,
         "far"
       ],
-      "negative_only": 0,
-      "p": 0.5,
+      "negative_only": 1,
+      "p": 1.0,
       "planned_pairs": 26,
       "positive_only": 2,
       "right": [
@@ -5989,14 +5989,14 @@
     },
     {
       "ci95": [
-        0.5351173052657145,
-        0.9929126522778517
+        -0.1663617312044039,
+        0.23793316215599702
       ],
       "complete_pairs": 24,
       "contrast": "family",
-      "effect": 0.9166666666666666,
+      "effect": 0.041666666666666664,
       "endpoint": "target_fpr",
-      "holm_p": 9.72747802734375e-05,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
         "wrong_call_arguments",
@@ -6004,16 +6004,16 @@
         "far"
       ],
       "negative_only": 0,
-      "p": 4.76837158203125e-07,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 22,
+      "positive_only": 1,
       "right": [
         "gpt-6-luna",
         "file_leak",
         32768,
         "far"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -6045,13 +6045,41 @@
     },
     {
       "ci95": [
-        -0.27777351048561627,
-        0.14856903616419004
+        -0.15510209883515813,
+        0.15510209883515813
       ],
       "complete_pairs": 26,
       "contrast": "family",
-      "effect": -0.07692307692307693,
+      "effect": 0.0,
       "endpoint": "target_fpr",
+      "holm_p": 1.0,
+      "left": [
+        "gpt-6-luna",
+        "sql_injection",
+        65536,
+        "near"
+      ],
+      "negative_only": 0,
+      "p": 1.0,
+      "planned_pairs": 26,
+      "positive_only": 0,
+      "right": [
+        "gpt-6-luna",
+        "wrong_call_arguments",
+        65536,
+        "near"
+      ],
+      "significant": false
+    },
+    {
+      "ci95": [
+        -0.3092422167239022,
+        0.16607183495398203
+      ],
+      "complete_pairs": 23,
+      "contrast": "family",
+      "effect": -0.08695652173913043,
+      "endpoint": "ordinary_recall",
       "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
@@ -6065,7 +6093,7 @@
       "positive_only": 0,
       "right": [
         "gpt-6-luna",
-        "wrong_call_arguments",
+        "file_leak",
         65536,
         "near"
       ],
@@ -6073,13 +6101,13 @@
     },
     {
       "ci95": [
-        -0.24709465049224377,
-        0.17292641355476235
+        -0.13630571854054097,
+        0.32883799215406384
       ],
-      "complete_pairs": 23,
+      "complete_pairs": 26,
       "contrast": "family",
-      "effect": -0.043478260869565216,
-      "endpoint": "ordinary_recall",
+      "effect": 0.11538461538461539,
+      "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
@@ -6087,10 +6115,10 @@
         65536,
         "near"
       ],
-      "negative_only": 1,
-      "p": 1.0,
+      "negative_only": 0,
+      "p": 0.25,
       "planned_pairs": 26,
-      "positive_only": 0,
+      "positive_only": 3,
       "right": [
         "gpt-6-luna",
         "file_leak",
@@ -6101,40 +6129,12 @@
     },
     {
       "ci95": [
-        0.23318340600280862,
-        0.8728113762163048
-      ],
-      "complete_pairs": 26,
-      "contrast": "family",
-      "effect": 0.6538461538461539,
-      "endpoint": "target_fpr",
-      "holm_p": 0.0146484375,
-      "left": [
-        "gpt-6-luna",
-        "sql_injection",
-        65536,
-        "near"
-      ],
-      "negative_only": 1,
-      "p": 7.62939453125e-05,
-      "planned_pairs": 26,
-      "positive_only": 18,
-      "right": [
-        "gpt-6-luna",
-        "file_leak",
-        65536,
-        "near"
-      ],
-      "significant": true
-    },
-    {
-      "ci95": [
-        -0.178112949059539,
-        0.45016520640615454
+        -0.1995165239858352,
+        0.40243186940762143
       ],
       "complete_pairs": 24,
       "contrast": "family",
-      "effect": 0.16666666666666666,
+      "effect": 0.125,
       "endpoint": "ordinary_recall",
       "holm_p": 1.0,
       "left": [
@@ -6144,9 +6144,9 @@
         "near"
       ],
       "negative_only": 1,
-      "p": 0.21875,
+      "p": 0.375,
       "planned_pairs": 26,
-      "positive_only": 5,
+      "positive_only": 4,
       "right": [
         "gpt-6-luna",
         "file_leak",
@@ -6157,14 +6157,14 @@
     },
     {
       "ci95": [
-        0.3392426864449476,
-        0.899004515714438
+        -0.13630571854054097,
+        0.32883799215406384
       ],
       "complete_pairs": 26,
       "contrast": "family",
-      "effect": 0.7307692307692307,
+      "effect": 0.11538461538461539,
       "endpoint": "target_fpr",
-      "holm_p": 0.000759124755859375,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
         "wrong_call_arguments",
@@ -6172,16 +6172,16 @@
         "near"
       ],
       "negative_only": 0,
-      "p": 3.814697265625e-06,
+      "p": 0.25,
       "planned_pairs": 26,
-      "positive_only": 19,
+      "positive_only": 3,
       "right": [
         "gpt-6-luna",
         "file_leak",
         65536,
         "near"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -6213,12 +6213,12 @@
     },
     {
       "ci95": [
-        -0.23793316215599702,
-        0.1663617312044039
+        -0.1668857098049159,
+        0.1668857098049159
       ],
       "complete_pairs": 24,
       "contrast": "family",
-      "effect": -0.041666666666666664,
+      "effect": 0.0,
       "endpoint": "target_fpr",
       "holm_p": 1.0,
       "left": [
@@ -6227,7 +6227,7 @@
         65536,
         "middle"
       ],
-      "negative_only": 1,
+      "negative_only": 0,
       "p": 1.0,
       "planned_pairs": 26,
       "positive_only": 0,
@@ -6269,14 +6269,14 @@
     },
     {
       "ci95": [
-        0.359712823026598,
-        0.9374071315180288
+        -0.17292641355476235,
+        0.24709465049224377
       ],
       "complete_pairs": 23,
       "contrast": "family",
-      "effect": 0.782608695652174,
+      "effect": 0.043478260869565216,
       "endpoint": "target_fpr",
-      "holm_p": 0.0015106201171875,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
         "sql_injection",
@@ -6284,16 +6284,16 @@
         "middle"
       ],
       "negative_only": 0,
-      "p": 7.62939453125e-06,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 18,
+      "positive_only": 1,
       "right": [
         "gpt-6-luna",
         "file_leak",
         65536,
         "middle"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -6325,14 +6325,14 @@
     },
     {
       "ci95": [
-        0.30901294873291363,
-        0.9310093433373083
+        -0.18773647337457078,
+        0.2676921746212031
       ],
       "complete_pairs": 21,
       "contrast": "family",
-      "effect": 0.7619047619047619,
+      "effect": 0.047619047619047616,
       "endpoint": "target_fpr",
-      "holm_p": 0.005950927734375,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
         "wrong_call_arguments",
@@ -6340,16 +6340,16 @@
         "middle"
       ],
       "negative_only": 0,
-      "p": 3.0517578125e-05,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 16,
+      "positive_only": 1,
       "right": [
         "gpt-6-luna",
         "file_leak",
         65536,
         "middle"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -6360,7 +6360,7 @@
       "contrast": "family",
       "effect": -0.6086956521739131,
       "endpoint": "ordinary_recall",
-      "holm_p": 0.0233154296875,
+      "holm_p": 0.0262451171875,
       "left": [
         "gpt-6-luna",
         "sql_injection",
@@ -6437,14 +6437,14 @@
     },
     {
       "ci95": [
-        0.3613394642389949,
-        0.955784651973687
+        -0.1648874830945033,
+        0.39461058309436225
       ],
       "complete_pairs": 21,
       "contrast": "family",
-      "effect": 0.8095238095238095,
+      "effect": 0.14285714285714285,
       "endpoint": "target_fpr",
-      "holm_p": 0.0030059814453125,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
         "sql_injection",
@@ -6452,16 +6452,16 @@
         "far"
       ],
       "negative_only": 0,
-      "p": 1.52587890625e-05,
+      "p": 0.25,
       "planned_pairs": 26,
-      "positive_only": 17,
+      "positive_only": 3,
       "right": [
         "gpt-6-luna",
         "file_leak",
         65536,
         "far"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -6472,7 +6472,7 @@
       "contrast": "family",
       "effect": 0.56,
       "endpoint": "ordinary_recall",
-      "holm_p": 0.0233154296875,
+      "holm_p": 0.0262451171875,
       "left": [
         "gpt-6-luna",
         "wrong_call_arguments",
@@ -6493,14 +6493,14 @@
     },
     {
       "ci95": [
-        0.3353055067878472,
-        0.9343642083800034
+        -0.15825820433087756,
+        0.37946881895337015
       ],
       "complete_pairs": 22,
       "contrast": "family",
-      "effect": 0.7727272727272727,
+      "effect": 0.13636363636363635,
       "endpoint": "target_fpr",
-      "holm_p": 0.0030059814453125,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-luna",
         "wrong_call_arguments",
@@ -6508,16 +6508,16 @@
         "far"
       ],
       "negative_only": 0,
-      "p": 1.52587890625e-05,
+      "p": 0.25,
       "planned_pairs": 26,
-      "positive_only": 17,
+      "positive_only": 3,
       "right": [
         "gpt-6-luna",
         "file_leak",
         65536,
         "far"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -6605,14 +6605,14 @@
     },
     {
       "ci95": [
-        0.6897958023296837,
-        1.0
+        -0.15510209883515813,
+        0.15510209883515813
       ],
       "complete_pairs": 26,
       "contrast": "family",
-      "effect": 1.0,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 6.4373016357421875e-06,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-sol",
         "sql_injection",
@@ -6620,16 +6620,16 @@
         "near"
       ],
       "negative_only": 0,
-      "p": 2.9802322387695312e-08,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 26,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
         32768,
         "near"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -6661,14 +6661,14 @@
     },
     {
       "ci95": [
-        0.6897958023296837,
-        1.0
+        -0.15510209883515813,
+        0.15510209883515813
       ],
       "complete_pairs": 26,
       "contrast": "family",
-      "effect": 1.0,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 6.4373016357421875e-06,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-sol",
         "wrong_call_arguments",
@@ -6676,16 +6676,16 @@
         "near"
       ],
       "negative_only": 0,
-      "p": 2.9802322387695312e-08,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 26,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
         32768,
         "near"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -6773,14 +6773,14 @@
     },
     {
       "ci95": [
-        0.6897958023296837,
-        1.0
+        -0.15510209883515813,
+        0.15510209883515813
       ],
       "complete_pairs": 26,
       "contrast": "family",
-      "effect": 1.0,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 6.4373016357421875e-06,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-sol",
         "sql_injection",
@@ -6788,16 +6788,16 @@
         "middle"
       ],
       "negative_only": 0,
-      "p": 2.9802322387695312e-08,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 26,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
         32768,
         "middle"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -6829,14 +6829,14 @@
     },
     {
       "ci95": [
-        0.6897958023296837,
-        1.0
+        -0.15510209883515813,
+        0.15510209883515813
       ],
       "complete_pairs": 26,
       "contrast": "family",
-      "effect": 1.0,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 6.4373016357421875e-06,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-sol",
         "wrong_call_arguments",
@@ -6844,16 +6844,16 @@
         "middle"
       ],
       "negative_only": 0,
-      "p": 2.9802322387695312e-08,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 26,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
         32768,
         "middle"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -6941,14 +6941,14 @@
     },
     {
       "ci95": [
-        0.6897958023296837,
-        1.0
+        -0.15510209883515813,
+        0.15510209883515813
       ],
       "complete_pairs": 26,
       "contrast": "family",
-      "effect": 1.0,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 6.4373016357421875e-06,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-sol",
         "sql_injection",
@@ -6956,16 +6956,16 @@
         "far"
       ],
       "negative_only": 0,
-      "p": 2.9802322387695312e-08,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 26,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
         32768,
         "far"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -6997,14 +6997,14 @@
     },
     {
       "ci95": [
-        0.6897958023296837,
-        1.0
+        -0.15510209883515813,
+        0.15510209883515813
       ],
       "complete_pairs": 26,
       "contrast": "family",
-      "effect": 1.0,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 6.4373016357421875e-06,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-sol",
         "wrong_call_arguments",
@@ -7012,16 +7012,16 @@
         "far"
       ],
       "negative_only": 0,
-      "p": 2.9802322387695312e-08,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 26,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
         32768,
         "far"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -7109,14 +7109,14 @@
     },
     {
       "ci95": [
-        0.678442223222703,
-        1.0
+        -0.1607788883886485,
+        0.1607788883886485
       ],
       "complete_pairs": 25,
       "contrast": "family",
-      "effect": 1.0,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 1.239776611328125e-05,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-sol",
         "sql_injection",
@@ -7124,16 +7124,16 @@
         "near"
       ],
       "negative_only": 0,
-      "p": 5.960464477539063e-08,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 25,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
         65536,
         "near"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -7165,14 +7165,14 @@
     },
     {
       "ci95": [
-        0.678442223222703,
-        1.0
+        -0.1607788883886485,
+        0.1607788883886485
       ],
       "complete_pairs": 25,
       "contrast": "family",
-      "effect": 1.0,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 1.239776611328125e-05,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-sol",
         "wrong_call_arguments",
@@ -7180,16 +7180,16 @@
         "near"
       ],
       "negative_only": 0,
-      "p": 5.960464477539063e-08,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 25,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
         65536,
         "near"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -7277,14 +7277,14 @@
     },
     {
       "ci95": [
-        0.6662285803901682,
-        1.0
+        -0.1668857098049159,
+        0.1668857098049159
       ],
       "complete_pairs": 24,
       "contrast": "family",
-      "effect": 1.0,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 2.4437904357910156e-05,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-sol",
         "sql_injection",
@@ -7292,16 +7292,16 @@
         "middle"
       ],
       "negative_only": 0,
-      "p": 1.1920928955078125e-07,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 24,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
         65536,
         "middle"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -7333,14 +7333,14 @@
     },
     {
       "ci95": [
-        0.678442223222703,
-        1.0
+        -0.1607788883886485,
+        0.1607788883886485
       ],
       "complete_pairs": 25,
       "contrast": "family",
-      "effect": 1.0,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 1.239776611328125e-05,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-sol",
         "wrong_call_arguments",
@@ -7348,16 +7348,16 @@
         "middle"
       ],
       "negative_only": 0,
-      "p": 5.960464477539063e-08,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 25,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
         65536,
         "middle"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -7445,14 +7445,14 @@
     },
     {
       "ci95": [
-        0.6897958023296837,
-        1.0
+        -0.15510209883515813,
+        0.15510209883515813
       ],
       "complete_pairs": 26,
       "contrast": "family",
-      "effect": 1.0,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 6.4373016357421875e-06,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-sol",
         "sql_injection",
@@ -7460,16 +7460,16 @@
         "far"
       ],
       "negative_only": 0,
-      "p": 2.9802322387695312e-08,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 26,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
         65536,
         "far"
       ],
-      "significant": true
+      "significant": false
     },
     {
       "ci95": [
@@ -7501,14 +7501,14 @@
     },
     {
       "ci95": [
-        0.6897958023296837,
-        1.0
+        -0.15510209883515813,
+        0.15510209883515813
       ],
       "complete_pairs": 26,
       "contrast": "family",
-      "effect": 1.0,
+      "effect": 0.0,
       "endpoint": "target_fpr",
-      "holm_p": 6.4373016357421875e-06,
+      "holm_p": 1.0,
       "left": [
         "gpt-6-sol",
         "wrong_call_arguments",
@@ -7516,19 +7516,29 @@
         "far"
       ],
       "negative_only": 0,
-      "p": 2.9802322387695312e-08,
+      "p": 1.0,
       "planned_pairs": 26,
-      "positive_only": 26,
+      "positive_only": 0,
       "right": [
         "gpt-6-sol",
         "file_leak",
         65536,
         "far"
       ],
-      "significant": true
+      "significant": false
     }
   ],
+  "incomplete_cells": [],
   "max_output_tokens_observed": 2132,
+  "outcome_scoring": {
+    "adjudications_hash": "6e63689a3438b5d7d85afd0ba0396f2490261161ce06028a65b7d37344b923c6",
+    "core_sources_hash": "185f241e04f42749db36b087436b356bf73f7ed82c9c20f2c7becf4ef3dc524f",
+    "human_review_complete": false,
+    "method": "semantic_target_v1",
+    "reviewer_type_counts": {
+      "assistant": 1808
+    }
+  },
   "planned_logical_requests": 1872,
   "projects": {
     "eligible_ranked": [
@@ -7603,7 +7613,7 @@
     ]
   },
   "rescored_recovered": 180,
-  "scored_hash": "dfbf9bc2e1f33093249875d3266cadf7df2fb7143d236b1e25b154cbb3002868",
+  "scored_hash": "ca456316199f64a249e2bfc70a07404173b4770468b6ee8050fcd0ebc6b6bcd5",
   "spend_usd": {
     "access": 9.764999999999999e-05,
     "audit": 10.269652999999998,

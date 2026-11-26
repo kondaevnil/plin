@@ -1,4 +1,4 @@
-"""Mechanically score long-context cells and matched repository contrasts."""
+"""Score long-context cells and matched repository contrasts from saved responses."""
 import argparse
 from collections import Counter, defaultdict
 from itertools import combinations, product
@@ -9,7 +9,7 @@ from .analyze import condition_metrics, holm_adjust
 from .common import read_json, read_jsonl, stable_hash, write_json, write_jsonl
 from .long_context import core_evidence
 from .long_context_run import parse_benchmark_response
-from .mechanical_review import adjudicate
+from .mechanical_review import adjudicate, cites_other_fragment
 
 ENDPOINTS = (("ordinary_recall", "buggy", "target_detected"),
              ("target_fpr", "clean", "target_false_positive"))
@@ -58,7 +58,70 @@ def cell_key(row):
     return (row["model_id"], row["family"], row["length"], row["position"])
 
 
-def score_and_analyze(root, output, config):
+def target_review(row, outcome, response, review, annotation):
+    request_id = row["request_id"]
+    if review is None:
+        raise ValueError(f"Missing adjudication for usable response {request_id}")
+    if review["response_hash"] != stable_hash(outcome["raw_response"]):
+        raise ValueError(f"Adjudication response hash mismatch for {request_id}")
+    if (review["reviewer_type"] not in {"assistant", "human"}
+            or not review["reviewer"].strip() or not review["notes"].strip()):
+        raise ValueError(f"Invalid adjudication provenance for {request_id}")
+
+    detected = review["target_detected"]
+    strict = review.get("strict_detected")
+    false_positive = review["target_false_positive"]
+    if row["label"] == "buggy":
+        valid = (type(detected) is bool and (strict is None or type(strict) is bool)
+                 and false_positive is None and (detected or not strict))
+    elif row["label"] == "clean":
+        valid = detected is None and strict is None and type(false_positive) is bool
+    else:
+        valid = False
+    if not valid:
+        raise ValueError(f"Invalid target verdict for {request_id} ({row['label']})")
+
+    index = review["finding_index"]
+    if index is not None and (type(index) is not int or not 0 <= index < len(response["bugs"])):
+        raise ValueError(f"Invalid finding index for {request_id}")
+    positive = detected is True or false_positive is True
+    if positive and index is None:
+        raise ValueError(f"Positive verdict requires a specific finding for {request_id}")
+
+    return {"reviewer": review["reviewer"], "reviewer_type": review["reviewer_type"],
+            "target_detected": detected, "strict_detected": strict, "target_false_positive": false_positive,
+            "evidence_cited": positive and cites_other_fragment(response["bugs"][index], annotation),
+            "valid_unrelated_findings": None, "false_findings": None,
+            "finding_index": index, "notes": review["notes"]}
+
+
+def score_main_responses(planned, completed, cores, tolerance, adjudications):
+    reviews = {} if adjudications is None else {review["request_id"]: review for review in adjudications}
+    if adjudications is not None and len(reviews) != len(adjudications):
+        raise ValueError("Each request must have exactly one adjudication")
+    scored = []
+    for row in planned:
+        record = dict(row)
+        request_id = row["request_id"]
+        outcome = completed.get(request_id, {})
+        response = parse_benchmark_response(outcome, row["length"], tolerance)
+        record["runtime_parse_status"] = outcome.get("parse_status", "unavailable")
+        record["parse_status"] = "ok" if response is not None else "unavailable"
+        record["outcome_usable"] = response is not None
+        if response is not None:
+            task = cores[row["family"]]
+            if adjudications is None:
+                verdict = adjudicate(response["bugs"], row["label"], task["category"], task["annotation"], 3)
+            else:
+                verdict = target_review(row, outcome, response, reviews.pop(request_id, None), task["annotation"])
+            record.update(verdict, provider_input_tokens=outcome["usage"]["prompt_tokens"])
+        scored.append(record)
+    if reviews:
+        raise ValueError(f"Adjudications for {len(reviews)} unknown or unusable responses")
+    return scored
+
+
+def score_and_analyze(root, output, config, *, adjudications):
     cores = core_evidence(root, config)
     history = read_jsonl(root / "attempts.jsonl")
     expected = read_jsonl(root / "expected.jsonl")
@@ -66,19 +129,7 @@ def score_and_analyze(root, output, config):
     if not planned:
         raise ValueError("The main experiment has no admitted blocks")
     completed = {row["request_id"]: row for row in history if row["phase"] == "main" and row["terminal"]}
-    scored = []
-    for row in planned:
-        record = dict(row)
-        outcome = completed.get(row["request_id"], {})
-        response = parse_benchmark_response(outcome, row["length"], config["length_tolerance"])
-        record["runtime_parse_status"] = outcome.get("parse_status", "unavailable")
-        record["parse_status"] = "ok" if response is not None else "unavailable"
-        record["outcome_usable"] = response is not None
-        if response is not None:
-            task = cores[row["family"]]
-            record.update(adjudicate(response["bugs"], row["label"], task["category"], task["annotation"], 3))
-            record["provider_input_tokens"] = outcome["usage"]["prompt_tokens"]
-        scored.append(record)
+    scored = score_main_responses(planned, completed, cores, config["length_tolerance"], adjudications)
 
     groups = defaultdict(list)
     for row in scored:
@@ -161,6 +212,15 @@ def score_and_analyze(root, output, config):
                                            for row in usage_ok),
         "max_output_tokens_observed": max(row["usage"]["completion_tokens"] for row in usage_ok),
     }
+    result["outcome_scoring"] = {"method": "mechanical_v1"}
+    if adjudications is not None:
+        result["outcome_scoring"] = {
+            "method": "semantic_target_v1",
+            "adjudications_hash": stable_hash(adjudications),
+            "core_sources_hash": stable_hash({family: task["sources"] for family, task in cores.items()}),
+            "reviewer_type_counts": dict(Counter(review["reviewer_type"] for review in adjudications)),
+            "human_review_complete": all(review["reviewer_type"] == "human" for review in adjudications),
+        }
     output.mkdir(parents=True, exist_ok=True)
     write_jsonl(output / "scored.jsonl", scored)
     write_json(output / "analysis.json", result)
@@ -172,8 +232,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    scoring = parser.add_mutually_exclusive_group(required=True)
+    scoring.add_argument("--adjudications", type=Path, help="Explicit semantic verdicts for all usable main responses")
+    scoring.add_argument("--mechanical-baseline", action="store_true", help="Reproduce the historical location/category proxy")
     args = parser.parse_args()
-    score_and_analyze(args.root, args.output, read_json(args.root / "locked-config.json")["config"])
+    score_and_analyze(args.root, args.output, read_json(args.root / "locked-config.json")["config"],
+                      adjudications=read_jsonl(args.adjudications) if args.adjudications else None)
 
 
 if __name__ == "__main__":

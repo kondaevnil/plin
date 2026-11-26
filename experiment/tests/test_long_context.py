@@ -5,9 +5,9 @@ import unittest
 
 import tiktoken
 
-from experiment.src.common import write_json, write_jsonl
+from experiment.src.common import stable_hash, write_json, write_jsonl
 from experiment.src.long_context import assemble, block
-from experiment.src.long_context_analysis import binomial_limits, paired_change
+from experiment.src.long_context_analysis import binomial_limits, paired_change, score_main_responses
 from experiment.src.long_context_run import Ledger, approved_projects, parse_benchmark_response
 
 
@@ -60,6 +60,55 @@ class LongContextTests(unittest.TestCase):
         self.assertIsNone(parse_benchmark_response(response, 65536, 0.03))
         response["usage"]["completion_tokens_details"]["reasoning_tokens"] = 1
         self.assertIsNone(parse_benchmark_response(response, 32768, 0.03))
+
+    def test_semantic_scoring_uses_reviewed_allegations_instead_of_location_matches(self):
+        cases = (
+            ("safe-sql", "clean", "security", "The query uses a placeholder and binds the request value separately.", False),
+            ("stringio", "clean", "resource_management", "The source file is closed. Only the returned StringIO is unclosed.", False),
+            ("clean-disk", "clean", "resource_management", "The helper returns the open disk file and the reader never closes it.", True),
+            ("buggy-disk", "buggy", "resource_management", "The helper returns the open disk file and the reader never closes it.", True),
+            ("generic-resource", "buggy", "resource_management", "The reader does not close a file-like resource.", False),
+        )
+        planned = []
+        completed = {}
+        reviews = []
+        cores = {}
+        for request_id, label, category, explanation, verdict in cases:
+            planned.append(dict(request_id=request_id, label=label, family=category, length=32768))
+            finding = dict(file="entry.py", symbol="read", lines=[4, 4], category=category,
+                           explanation=explanation, evidence=[])
+            raw = json.dumps({"bugs": [finding]})
+            completed[request_id] = dict(finish_reason="stop", raw_response=raw,
+                usage=dict(prompt_tokens=32768, completion_tokens_details=dict(reasoning_tokens=0)))
+            reviews.append(dict(request_id=request_id, response_hash=stable_hash(raw), finding_index=0,
+                target_detected=verdict if label == "buggy" else None,
+                target_false_positive=verdict if label == "clean" else None,
+                reviewer="test", reviewer_type="human", notes=explanation))
+            cores[category] = dict(category=category, annotation=dict(
+                defect_site=dict(file="entry.py", lines=[4]), evidence_site=dict(file="helper.py", lines=[2])))
+
+        planned.append(dict(request_id="unavailable", length=32768))
+        scored = score_main_responses(planned, completed, cores, 0.03, reviews)
+        historical = score_main_responses(planned, completed, cores, 0.03, None)
+        for row, baseline, (request_id, label, _, _, verdict) in zip(scored[:-1], historical[:-1], cases, strict=True):
+            with self.subTest(request_id=request_id):
+                field = "target_detected" if label == "buggy" else "target_false_positive"
+                self.assertIs(row[field], verdict)
+                self.assertIs(baseline[field], True)
+                self.assertIsNone(row["false_findings"])
+        self.assertFalse(scored[-1]["outcome_usable"])
+
+        with self.assertRaisesRegex(ValueError, "Missing adjudication"):
+            score_main_responses(planned, completed, cores, 0.03, reviews[1:])
+        with self.assertRaisesRegex(ValueError, "hash mismatch"):
+            score_main_responses(planned, completed, cores, 0.03, [dict(reviews[0], response_hash="stale"), *reviews[1:]])
+        with self.assertRaisesRegex(ValueError, "exactly one adjudication"):
+            score_main_responses(planned, completed, cores, 0.03, reviews + reviews[:1])
+        with self.assertRaisesRegex(ValueError, "unknown or unusable"):
+            score_main_responses(planned, completed, cores, 0.03, reviews + [dict(reviews[0], request_id="unavailable")])
+        with self.assertRaisesRegex(ValueError, "requires a specific finding"):
+            missing_index = [dict(row, finding_index=None) if row["request_id"] == "buggy-disk" else row for row in reviews]
+            score_main_responses(planned, completed, cores, 0.03, missing_index)
 
     def test_admission_rejects_an_entire_unfunded_block(self):
         with TemporaryDirectory() as directory:
