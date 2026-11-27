@@ -1,0 +1,17 @@
+{
+  "models": [
+    {
+      "model_id": "gpt-5.4-nano",
+      "endpoint": "https://opencode.ai/zen/v1/chat/completions",
+      "api_key_env": "OPENCODE_API_KEY",
+      "input_usd_per_million": 0.2,
+      "output_usd_per_million": 1.25,
+      "pricing_note": "OpenCode Zen gateway rate; probe-verified 2026-11-24 with reasoning_effort none and max_completion_tokens (reasoning_tokens 0, billed from balance)",
+      "settings": {
+        "max_completion_tokens": 4096,
+        "temperature": 0,
+        "reasoning_effort": "none"
+      }
+    }
+  ]
+}

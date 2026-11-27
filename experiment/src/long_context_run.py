@@ -345,8 +345,9 @@ def main():
     models = read_json(args.models)["models"]
     reviewer = read_json(args.reviewer)
     encoder = tiktoken.get_encoding("o200k_base")
-    if len({reviewer["model_id"], *(model["model_id"] for model in models)}) != 3:
-        raise ValueError("The source reviewer must be distinct from both models")
+    benchmark_ids = {model["model_id"] for model in models}
+    if reviewer["model_id"] in benchmark_ids or not benchmark_ids:
+        raise ValueError("The source reviewer must be distinct from the benchmark models")
     settings = [model["settings"] for model in models]
     if settings[0] != settings[1] or settings[0].get("reasoning_effort") != "none":
         raise ValueError("Benchmark models must share non-reasoning settings")
