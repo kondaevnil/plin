@@ -7,10 +7,10 @@ from pathlib import Path
 import time
 
 from ..common import read_json, read_jsonl, stable_hash, write_json
-from ..run import append_durable, parse_response, send_request, usage_cost
+from ..run import append_durable, parse_finding, parse_response_envelope, send_request, usage_cost
 from .planning import validate_site
 
-FINAL = {"ok", "empty", "truncated", "invalid_format", "transport_error", "ambiguous"}
+FINAL = {"ok", "empty", "partial", "truncated", "invalid_format", "transport_error", "ambiguous"}
 
 
 @contextmanager
@@ -53,24 +53,38 @@ def index_records(rows):
     return by_key
 
 
-def result_status(result, row, manifest):
+def inspect_response(result, row, manifest):
     if "error" in result:
-        return "transport_error"
+        return "transport_error", [], []
     if result.get("finish_reason") in {"length", "max_tokens"}:
-        return "truncated"
+        return "truncated", [], []
     raw = result.get("raw_response")
     if result.get("finish_reason") != "stop" or result.get("envelope_error") or not isinstance(raw, str):
-        return "invalid_format"
-    parsed = parse_response(raw)
+        return "invalid_format", [], []
+    parsed = parse_response_envelope(raw)
     if parsed is None:
-        return "invalid_format"
+        return "invalid_format", [], []
     supplied = set(row["files"])
     files = {item["path"]: item["lines"] for item in manifest["files"] if item["path"] in supplied}
-    for finding in parsed["bugs"]:
-        if (finding["category"] == "security"
-                or not all(validate_site(site, files) for site in [finding, *finding["evidence"]])):
-            return "invalid_format"
-    return "ok" if parsed["bugs"] else "empty"
+    findings = []
+    rejected = []
+    for index, entry in enumerate(parsed["bugs"]):
+        finding = parse_finding(entry)
+        if finding is None:
+            reason = "invalid_finding"
+        elif finding["category"] == "security":
+            reason = "unsupported_category"
+        elif not validate_site(finding, files):
+            reason = "invalid_defect_location"
+        elif not all(validate_site(site, files) for site in finding["evidence"]):
+            reason = "invalid_evidence_location"
+        else:
+            findings.append((index, finding))
+            continue
+        rejected.append({"index": index, "reason": reason})
+    if rejected:
+        return ("partial" if findings else "invalid_format"), findings, rejected
+    return ("ok" if findings else "empty"), findings, rejected
 
 
 def frozen_anchor(plan, reference, mode):
@@ -110,15 +124,21 @@ def load_journals(root, plan, reference, manifest, mode):
         if not all(outcome.get(field) == value for field, value in intent.items()):
             raise ValueError("Outcome does not bind to its original intent")
         status = outcome["status"]
-        expected = "ambiguous" if status == "ambiguous" else result_status(outcome, row, manifest)
+        expected, findings, rejected = ("ambiguous", [], []) if status == "ambiguous" else inspect_response(
+            outcome, row, manifest
+        )
+        # Older journals discarded the entire answer when any entry failed validation.
+        saved_rejections = outcome.get("rejected_findings")
+        recorded_status = "invalid_format" if rejected and "rejected_findings" not in outcome else expected
         raw = outcome.get("raw_response")
         cost = usage_cost(outcome.get("usage"), plan["config"]["model"]) if mode == "live" else 0.0
         if status == "ambiguous":
             cost = None
-        if (status not in FINAL or status != expected or outcome["cost_usd"] != cost
+        if (status not in FINAL or status != recorded_status or outcome["cost_usd"] != cost
+                or ("rejected_findings" in outcome and saved_rejections != rejected)
                 or outcome.get("response_hash") != (stable_hash(raw) if isinstance(raw, str) else None)):
             raise ValueError(f"Inconsistent outcome for {request_id}, attempt {number}")
-        history.append(outcome)
+        history.append({**outcome, "status": expected, "findings": findings, "rejected_findings": rejected})
     return histories
 
 
@@ -227,10 +247,10 @@ def execute(root, plan, manifest, reference, jobs, *, mode, fixtures=None, budge
                     result = transport(model, jobs[request_id], model["timeout_seconds"])
                 else:
                     result = fixture_map[row["condition"], row["chunk"]][number - 1]
-                status = result_status(result, row, manifest)
+                status, _, rejected = inspect_response(result, row, manifest)
                 cost = usage_cost(result.get("usage"), model) if live else 0.0
                 raw = result.get("raw_response")
-                outcome = {**result, **intent, "status": status, "finished_at": now(),
+                outcome = {**result, **intent, "status": status, "rejected_findings": rejected, "finished_at": now(),
                            "latency_seconds": time.monotonic() - start, "cost_usd": cost,
                            "response_hash": stable_hash(raw) if isinstance(raw, str) else None}
                 append_durable(root / "attempts.jsonl", outcome)

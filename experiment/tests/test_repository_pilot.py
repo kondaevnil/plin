@@ -5,9 +5,9 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from experiment.src.common import read_json, read_jsonl, stable_hash
+from experiment.src.common import read_json, read_jsonl, stable_hash, write_jsonl
 from experiment.src.repository_pilot.evaluation import analyze, findings, review_packet, validate_reviews
-from experiment.src.repository_pilot.execution import accounting, execute, load_journals, result_status
+from experiment.src.repository_pilot.execution import accounting, execute, inspect_response, load_journals
 from experiment.src.repository_pilot.planning import build_plan, load_plan, reference_coverage
 from experiment.src.repository_pilot.reference import require_accepted, review_scope, rule_switch
 
@@ -120,7 +120,10 @@ class RepositoryPilotTest(unittest.TestCase):
     def test_malformed_or_out_of_chunk_response_is_terminal(self):
         chunk = next(row for row in self.plan["requests"] if (row["condition"], row["chunk"]) == ("C", 2))
         result = next(row["results"][0] for row in self.fixtures if row["condition"] == "A")
-        self.assertEqual(result_status(result, chunk, self.manifest), "invalid_format")
+        status, kept, rejected = inspect_response(result, chunk, self.manifest)
+        self.assertEqual(status, "partial")
+        self.assertEqual([index for index, _ in kept], [5])
+        self.assertEqual(len(rejected), 5)
         fixtures = deepcopy(self.fixtures)
         row = next(row for row in fixtures if row["condition"] == "B1")
         row["results"].insert(0, {"raw_response": "bad", "finish_reason": "stop"})
@@ -129,6 +132,63 @@ class RepositoryPilotTest(unittest.TestCase):
         histories = load_journals(self.root, self.plan, self.reference, self.manifest, "fixture")
         b1 = next(row["request_id"] for row in self.plan["requests"] if row["condition"] == "B1")
         self.assertEqual([row["status"] for row in histories[b1]], ["invalid_format"])
+
+    def test_invalid_citation_preserves_other_findings_in_full_and_chunked_passes(self):
+        fixtures = deepcopy(self.fixtures)
+        targets = {("A", 0), ("C", 0)}
+        for fixture in fixtures:
+            if (fixture["condition"], fixture["chunk"]) in targets:
+                result = fixture["results"][0]
+                valid = next(bug for bug in json.loads(result["raw_response"])["bugs"]
+                             if bug["file"] == "src/demo/b_import.py")
+                bad_citation = {**valid["evidence"][0], "file": "src/demo/not-in-snapshot.py"}
+                result["raw_response"] = json.dumps({"bugs": [{**valid, "evidence": [bad_citation]}, valid]})
+                fixture["results"].append({"raw_response": '{"bugs":[]}', "finish_reason": "stop"})
+
+        execute(self.root, self.plan, self.manifest, self.reference, self.jobs, mode="fixture", fixtures=fixtures)
+        histories = load_journals(self.root, self.plan, self.reference, self.manifest, "fixture")
+        claims = findings(self.manifest, histories)
+        matching_ids = []
+        for row in self.plan["requests"]:
+            if (row["condition"], row["chunk"]) not in targets:
+                continue
+            attempt, = histories[row["request_id"]]
+            self.assertEqual(attempt["status"], "partial")
+            self.assertEqual(attempt["rejected_findings"], [{"index": 0, "reason": "invalid_evidence_location"}])
+            matching_ids.append(stable_hash([self.plan["corpus_hash"], row["request_id"], attempt["response_hash"], 1]))
+        self.assertEqual(sum(finding_id in claims for finding_id in matching_ids), 2)
+        validity = []
+        matches = []
+        for finding_id in matching_ids:
+            fields = {key: claims[finding_id][key] for key in ("finding_id", "corpus_hash", "response_hash")}
+            provenance = {"kind": "fixture", "reviewer": "fixture judge"}
+            verdict = {**fields, "status": "confirmed", "rationale": "Owned file not closed", "provenance": provenance}
+            validity.append(verdict)
+            matches.append({**fields, "root_id": "stream", "reference_id": "FIX-STREAM", "possible_reference_ids": [],
+                            "validity_hash": stable_hash(verdict), "reference_hash": stable_hash(self.reference),
+                            "rationale": verdict["rationale"], "provenance": provenance})
+        coverage = reference_coverage(self.plan, self.manifest, self.reference, fixture=True)
+        report = analyze(self.root, self.plan, self.manifest, histories, claims, validity,
+                         matches, coverage, self.reference, "fixture")
+        for condition in ("A", "C"):
+            result = report["conditions"][condition]
+            self.assertFalse(result["complete"])
+            self.assertEqual(result["rejected_findings"], 1)
+            self.assertEqual(result["recall"]["detected"], ["FIX-STREAM"])
+            self.assertIn("FIX-CALL", result["recall"]["unknown"])
+        self.assertEqual(report["comparisons"]["A/C"]["both"], ["FIX-STREAM"])
+
+        attempts_path = self.root / "attempts.jsonl"
+        legacy_rows = read_jsonl(attempts_path)
+        for row in legacy_rows:
+            if row["status"] == "partial":
+                row["status"] = "invalid_format"
+            del row["rejected_findings"]
+        write_jsonl(attempts_path, legacy_rows)
+        replayed = load_journals(self.root, self.plan, self.reference, self.manifest, "fixture")
+        self.assertEqual(replayed, histories)
+        execute(self.root, self.plan, self.manifest, self.reference, self.jobs, mode="fixture", fixtures=fixtures)
+        self.assertEqual(read_jsonl(attempts_path), legacy_rows)
 
     def test_live_budget_retry_and_interrupted_intent_with_stub_transport(self):
         external = {"audit": 0.10, "judging": 0.20}
@@ -189,6 +249,24 @@ class RepositoryPilotTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "independently reviewed evidence"):
             require_accepted(reference, evidence, self.manifest, self.sources)
 
+    def test_frozen_luigi_reference_contains_a_real_split_case(self):
+        directory = EXPERIMENT / "repository-pilot/luigi"
+        manifest = read_json(directory / "manifest.json")
+        plan = read_json(directory / "plan.json")
+        reference = read_json(directory / "reference.json")
+        evidence = read_json(directory / "analyzer.json")
+        coverage = {row["id"]: row for row in reference_coverage(plan, manifest, reference)}
+        recorded = read_json(directory / "coverage.json")
+        self.assertEqual(list(coverage.values()), recorded["coverage"])
+        self.assertEqual(reference["analyzer_evidence_hash"], stable_hash(evidence))
+        self.assertTrue(all(rule_switch(evidence, bug) for bug in reference["bugs"]))
+        scopes = {bug["id"]: review_scope(reference["corpus_hash"], bug) for bug in reference["bugs"]}
+        self.assertEqual(scopes, {bug["id"]: bug["review"]["scope_hash"] for bug in reference["bugs"]})
+        beam = coverage["LUIGI-BEAM-TASK-INIT"]
+        self.assertEqual(beam["group"], "split")
+        self.assertEqual({file: position["chunk"] for file, position in beam["positions"]["C"].items()},
+                         {"luigi/contrib/beam_dataflow.py": 0, "luigi/__init__.py": 0, "luigi/task.py": 7})
+        self.assertEqual(coverage["LUIGI-SALESFORCE-UNICODE"]["group"], "co_located")
 
 if __name__ == "__main__":
     unittest.main()

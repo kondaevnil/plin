@@ -35,7 +35,7 @@ def _normalize_lines(lines):
     return lines
 
 
-def parse_response(raw):
+def parse_response_envelope(raw):
     text = raw.strip()
     if text.startswith("```"):
         first_newline = text.find("\n")
@@ -50,24 +50,34 @@ def parse_response(raw):
         return None
     if not isinstance(response, dict) or set(response) != {"bugs"} or not isinstance(response["bugs"], list):
         return None
-    for bug in response["bugs"]:
-        if not isinstance(bug, dict) or set(bug) != {"file", "symbol", "lines", "category", "explanation", "evidence"}:
+    return response
+
+
+def parse_finding(bug):
+    if not isinstance(bug, dict) or set(bug) != {"file", "symbol", "lines", "category", "explanation", "evidence"}:
+        return None
+    if not isinstance(bug["category"], str) or bug["category"] not in {"security", "structural_logic", "resource_management"}:
+        return None
+    if not isinstance(bug["explanation"], str) or not bug["explanation"].strip():
+        return None
+    if not isinstance(bug["evidence"], list):
+        return None
+    for site in [bug, *bug["evidence"]]:
+        if not isinstance(site, dict) or not all(isinstance(site.get(key), str) and site[key] for key in ("file", "symbol")):
             return None
-        if not isinstance(bug["category"], str) or bug["category"] not in {"security", "structural_logic", "resource_management"}:
+        site["lines"] = _normalize_lines(site.get("lines"))
+        lines = site["lines"]
+        if not isinstance(lines, list) or len(lines) != 2 or not all(type(line) is int and line > 0 for line in lines) or lines[0] > lines[1]:
             return None
-        if not isinstance(bug["explanation"], str) or not bug["explanation"].strip():
-            return None
-        if not isinstance(bug["evidence"], list):
-            return None
-        for site in [bug, *bug["evidence"]]:
-            if not isinstance(site, dict) or not all(isinstance(site.get(key), str) and site[key] for key in ("file", "symbol")):
-                return None
-            site["lines"] = _normalize_lines(site.get("lines"))
-            lines = site["lines"]
-            if not isinstance(lines, list) or len(lines) != 2 or not all(type(line) is int and line > 0 for line in lines) or lines[0] > lines[1]:
-                return None
-        if any(set(site) != {"file", "symbol", "lines"} for site in bug["evidence"]):
-            return None
+    if any(set(site) != {"file", "symbol", "lines"} for site in bug["evidence"]):
+        return None
+    return bug
+
+
+def parse_response(raw):
+    response = parse_response_envelope(raw)
+    if response is None or any(parse_finding(bug) is None for bug in response["bugs"]):
+        return None
     return response
 
 

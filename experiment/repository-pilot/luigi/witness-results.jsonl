@@ -1,0 +1,4 @@
+{"defect": "beam", "has_param_kwargs": false, "has_task_id": false, "version": "snapshot"}
+{"defect": "beam", "has_param_kwargs": true, "has_task_id": true, "version": "repair"}
+{"NameError": "unicode", "defect": "salesforce", "version": "snapshot"}
+{"defect": "salesforce", "utf8_hex": "636166c3a9", "version": "repair"}

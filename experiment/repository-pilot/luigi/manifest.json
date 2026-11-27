@@ -1,0 +1,608 @@
+{
+  "files": [
+    {
+      "bytes": 3015,
+      "lines": 79,
+      "path": "luigi/__init__.py",
+      "sha256": "aff39c2127a3f925aa0c3b3827260ad8cbdf17edfc7f32627837fc214c689b00"
+    },
+    {
+      "bytes": 683,
+      "lines": 20,
+      "path": "luigi/__main__.py",
+      "sha256": "939a24fe637ee33267055598fef90f2b7fa71f2a64fa14277e0122137532bb81"
+    },
+    {
+      "bytes": 8966,
+      "lines": 208,
+      "path": "luigi/batch_notifier.py",
+      "sha256": "f419523d6211b73fe12304a9578f3888917fc71e93d54b75b22831a4f81f7049"
+    },
+    {
+      "bytes": 1426,
+      "lines": 37,
+      "path": "luigi/cmdline.py",
+      "sha256": "c71109460f39e121d451c46e77a10b3149638879416871c59c2e4104c4c6e50a"
+    },
+    {
+      "bytes": 5468,
+      "lines": 151,
+      "path": "luigi/cmdline_parser.py",
+      "sha256": "5fb9726052187f3c681c125934408d86408cfe5949f6c9b62268681adfa33c2b"
+    },
+    {
+      "bytes": 837,
+      "lines": 27,
+      "path": "luigi/configuration/__init__.py",
+      "sha256": "f0414b4391af983db71cce2636b965e4b2658a322b64c795e7c66ec479cada67"
+    },
+    {
+      "bytes": 1307,
+      "lines": 41,
+      "path": "luigi/configuration/base_parser.py",
+      "sha256": "eed0f10281944692259b5556b42d3e6ecc333ec176779660e5427538075f1bf6"
+    },
+    {
+      "bytes": 8189,
+      "lines": 209,
+      "path": "luigi/configuration/cfg_parser.py",
+      "sha256": "be9ae73941eab2b61ed8c54ac7a724f847f9c30b8a38d576a96eece7887f778f"
+    },
+    {
+      "bytes": 2590,
+      "lines": 91,
+      "path": "luigi/configuration/core.py",
+      "sha256": "297fd8df4258db58329964703bcfe8ec9d37b0b05c2f86381b4e55adf623f17d"
+    },
+    {
+      "bytes": 2492,
+      "lines": 85,
+      "path": "luigi/configuration/toml_parser.py",
+      "sha256": "82df81f0a8a7a80101bf2d758a08c76ba6c97ebd65172e6b2a9efd5819f258b4"
+    },
+    {
+      "bytes": 661,
+      "lines": 19,
+      "path": "luigi/contrib/__init__.py",
+      "sha256": "ce230c3bd6a6746cc1f587b972c15fb6822c533bb1eec0a33496c7effb70b3e9"
+    },
+    {
+      "bytes": 13311,
+      "lines": 292,
+      "path": "luigi/contrib/azureblob.py",
+      "sha256": "162ea67eb9da69b86b67dad94b1c1513a7f8609accab558f5b8eba1190f5f9a4"
+    },
+    {
+      "bytes": 7998,
+      "lines": 219,
+      "path": "luigi/contrib/batch.py",
+      "sha256": "ee47036246bd046af76e55720ce62cf9cff454b94d8e334414ab1adeeb4cc00e"
+    },
+    {
+      "bytes": 16164,
+      "lines": 479,
+      "path": "luigi/contrib/beam_dataflow.py",
+      "sha256": "01b3fa9ded0949bc94f891c7688e778180b2d6c365fbd4e7c2a7e2be70f4f47b"
+    },
+    {
+      "bytes": 27829,
+      "lines": 788,
+      "path": "luigi/contrib/bigquery.py",
+      "sha256": "220ed8de90afcbf6fb60d6d714d3a4a045364f3decadf1ce02421cd8f494b0e4"
+    },
+    {
+      "bytes": 3959,
+      "lines": 98,
+      "path": "luigi/contrib/bigquery_avro.py",
+      "sha256": "1e1dbd7fec267c52ea6bcb0aa92fe1206dd7df8c3ae268223132862ded66198f"
+    },
+    {
+      "bytes": 5730,
+      "lines": 127,
+      "path": "luigi/contrib/datadog_metric.py",
+      "sha256": "09c5fb70c62ba68e816acf2235742cdfa8c18c3c953c1aa842e23e22fb233a9c"
+    },
+    {
+      "bytes": 10231,
+      "lines": 260,
+      "path": "luigi/contrib/dataproc.py",
+      "sha256": "9148e528fe5d305c44ade2a372d9d91a12e4856305160a57aa28da6f3abd0ecc"
+    },
+    {
+      "bytes": 8806,
+      "lines": 249,
+      "path": "luigi/contrib/docker_runner.py",
+      "sha256": "2241cd2a70ef60a1cafbb27772ad979d63415e7f23402020cfda2185fc78c7af"
+    },
+    {
+      "bytes": 6698,
+      "lines": 193,
+      "path": "luigi/contrib/ecs.py",
+      "sha256": "36ce09e0ae386703951fad857be176776d88bae3988b92b07565e7d9b868c29a"
+    },
+    {
+      "bytes": 14211,
+      "lines": 465,
+      "path": "luigi/contrib/esindex.py",
+      "sha256": "a15bbd6799d0473454e76ed2c5450132a33eb34cf340189c079ee0894a562b59"
+    },
+    {
+      "bytes": 2385,
+      "lines": 79,
+      "path": "luigi/contrib/external_daily_snapshot.py",
+      "sha256": "f034b09cc9e0879ff63c2245275a590b36d455e82def5772b4f3a8c3069b25cb"
+    },
+    {
+      "bytes": 10860,
+      "lines": 281,
+      "path": "luigi/contrib/external_program.py",
+      "sha256": "9f02ceb4b7b73f44932d3696178e6be8a2e32867a4613baa3075c13f6512d009"
+    },
+    {
+      "bytes": 12634,
+      "lines": 428,
+      "path": "luigi/contrib/ftp.py",
+      "sha256": "ba02d6872b6515891145b254291f6e68b31035c8fb250d5c4f6988ffeda0ee66"
+    },
+    {
+      "bytes": 1498,
+      "lines": 46,
+      "path": "luigi/contrib/gcp.py",
+      "sha256": "be4101fa76e244c62ec5de4044c9a85c4ef2f4f121d724341409d19c90b73cf2"
+    },
+    {
+      "bytes": 19135,
+      "lines": 531,
+      "path": "luigi/contrib/gcs.py",
+      "sha256": "3c5d55cf3ed9bc23dd39da8e0be0a52da555ff8d13b7342c70c9c870f4c979ef"
+    },
+    {
+      "bytes": 37720,
+      "lines": 1058,
+      "path": "luigi/contrib/hadoop.py",
+      "sha256": "bfcddac56f99080a8933e5dad4876761b3ceebcb3f0fe5174a47aa8f8b2d6b49"
+    },
+    {
+      "bytes": 5514,
+      "lines": 167,
+      "path": "luigi/contrib/hadoop_jar.py",
+      "sha256": "31bac9418786b28492f8c9e59bd1ba052aec5a3b8864bcc9d96ea3467590c403"
+    },
+    {
+      "bytes": 3170,
+      "lines": 78,
+      "path": "luigi/contrib/hdfs/__init__.py",
+      "sha256": "178bef20336e86ff5aa0a840e43604aa7d58bc304fe25411573e893a4b5eebaa"
+    },
+    {
+      "bytes": 2870,
+      "lines": 99,
+      "path": "luigi/contrib/hdfs/abstract_client.py",
+      "sha256": "a73f33d6e7f605514e5a612f6d436650a4bd5ad8cc1a9a4914ef1e4d8fcfd02f"
+    },
+    {
+      "bytes": 2482,
+      "lines": 70,
+      "path": "luigi/contrib/hdfs/clients.py",
+      "sha256": "5b7f7aff92ffe298c1c958d34ebed22ca21620e85d117298c58d8d09d05732aa"
+    },
+    {
+      "bytes": 5037,
+      "lines": 144,
+      "path": "luigi/contrib/hdfs/config.py",
+      "sha256": "d16cdb8812832c7a48b0bfc55d2f806a53f620b3faa47a4be86f506a6d814737"
+    },
+    {
+      "bytes": 1168,
+      "lines": 36,
+      "path": "luigi/contrib/hdfs/error.py",
+      "sha256": "ea65beb7c6abe9a92c355c9858f97209af85ace25fae43504088a92ae102a341"
+    },
+    {
+      "bytes": 6019,
+      "lines": 187,
+      "path": "luigi/contrib/hdfs/format.py",
+      "sha256": "6eab49b4e42197d71f162f9f58bb3cff60f96abfc71dd6ce6baf583598ea8d0d"
+    },
+    {
+      "bytes": 9639,
+      "lines": 268,
+      "path": "luigi/contrib/hdfs/hadoopcli_clients.py",
+      "sha256": "5588b2f4debd1805d070f9398f5de4cca15386c5914da98b73de779dba742aee"
+    },
+    {
+      "bytes": 11787,
+      "lines": 299,
+      "path": "luigi/contrib/hdfs/snakebite_client.py",
+      "sha256": "ec5779a338e6a4197febf464018a6ed5db7a2ca73b9d87dba56fe8103d356a87"
+    },
+    {
+      "bytes": 7367,
+      "lines": 222,
+      "path": "luigi/contrib/hdfs/target.py",
+      "sha256": "e38591a5003abaeffee54a5a4ff9019b27131f8b3236e4a69f8d6cbe5aa2a1ea"
+    },
+    {
+      "bytes": 6873,
+      "lines": 183,
+      "path": "luigi/contrib/hdfs/webhdfs_client.py",
+      "sha256": "9f9f25c0d3cf30a7cfd98107a6c22ec434e26398f48e1a410d9ff1ccd146d207"
+    },
+    {
+      "bytes": 17076,
+      "lines": 475,
+      "path": "luigi/contrib/hive.py",
+      "sha256": "f7ac9dbd92212c1a979ad9dc9050781c602a05482ebc60ceb14e1ce7ed6194db"
+    },
+    {
+      "bytes": 13463,
+      "lines": 383,
+      "path": "luigi/contrib/kubernetes.py",
+      "sha256": "0e7dcd16ddae3ca4d8d216e51bbeb1fca60c074e815d856788e85317b2278bf2"
+    },
+    {
+      "bytes": 12181,
+      "lines": 356,
+      "path": "luigi/contrib/lsf.py",
+      "sha256": "6bcbd64e45909b5a690b8c62fe0253d3f9cb62e3f9ffa137b790f177b9fa6513"
+    },
+    {
+      "bytes": 2336,
+      "lines": 83,
+      "path": "luigi/contrib/lsf_runner.py",
+      "sha256": "5f3e0a3c9e37f64bbe5624155e79fe9c04e12b86910add9e1beb95336cd8c7b5"
+    },
+    {
+      "bytes": 6603,
+      "lines": 220,
+      "path": "luigi/contrib/mongodb.py",
+      "sha256": "198a4f3146b52d9b4156d75ca98aeb426d222259de6e4a037ca87dea3e04156a"
+    },
+    {
+      "bytes": 2911,
+      "lines": 101,
+      "path": "luigi/contrib/mrrunner.py",
+      "sha256": "e726b7272a6b04624903e151272f3e8fb2608cccf4568e76abd718d3cc58dd2d"
+    },
+    {
+      "bytes": 5475,
+      "lines": 154,
+      "path": "luigi/contrib/mssqldb.py",
+      "sha256": "ec1ad8aaaaaeca23d2b4d68b733f2ef0dc9605e26a9ca706f9ff7ca1790cd476"
+    },
+    {
+      "bytes": 8613,
+      "lines": 250,
+      "path": "luigi/contrib/mysqldb.py",
+      "sha256": "fbf5ef18b41a7be8ca8fac7c931da36196f1cbcb3ea98c22cc355b70d1385e17"
+    },
+    {
+      "bytes": 7304,
+      "lines": 274,
+      "path": "luigi/contrib/opener.py",
+      "sha256": "06843c7f1e69453c58e234093f369e91cc4ccaf0224752d66467a588158870c3"
+    },
+    {
+      "bytes": 11175,
+      "lines": 316,
+      "path": "luigi/contrib/pai.py",
+      "sha256": "d7562cbf9ad92e1dfc5a2e98843bc9cb1b006dde333c981c1334bedeb7bebf09"
+    },
+    {
+      "bytes": 6571,
+      "lines": 206,
+      "path": "luigi/contrib/pig.py",
+      "sha256": "ac8b8ab737dc0e7d60e3158961351be86a44ff487af76662a59cdf6482eb2035"
+    },
+    {
+      "bytes": 13800,
+      "lines": 396,
+      "path": "luigi/contrib/postgres.py",
+      "sha256": "6d50215fe0a5b96adcc7476275657cbd20e7e1f15a92296bbb272a3ddb2c168f"
+    },
+    {
+      "bytes": 2430,
+      "lines": 63,
+      "path": "luigi/contrib/prometheus_metric.py",
+      "sha256": "fb8ebf8a8fed0b2eb324d2b55ab8467cc99cb6c81ca765bc6091893e1bbcad32"
+    },
+    {
+      "bytes": 1847,
+      "lines": 64,
+      "path": "luigi/contrib/pyspark_runner.py",
+      "sha256": "e5409d4bf8475d8b76638f76371e51330c0b17d4d9cced43b87c8bc0fa9aba12"
+    },
+    {
+      "bytes": 11074,
+      "lines": 345,
+      "path": "luigi/contrib/rdbms.py",
+      "sha256": "932f1b943cd6fd26ac0f6582349545dd248cf2a551253e1d929c6e73bd427ab0"
+    },
+    {
+      "bytes": 3016,
+      "lines": 99,
+      "path": "luigi/contrib/redis_store.py",
+      "sha256": "72306a49d046523b54aa39a4311aa57b6e7077a15b4a17fea9723b515b8f7b03"
+    },
+    {
+      "bytes": 25693,
+      "lines": 805,
+      "path": "luigi/contrib/redshift.py",
+      "sha256": "cb769fb82e6586ab234a5f3bb648202084dd09b84c4c2afbd31335814d0bb377"
+    },
+    {
+      "bytes": 27733,
+      "lines": 777,
+      "path": "luigi/contrib/s3.py",
+      "sha256": "a6fd641c58cd4fa6fa825a5a16ed630b581ca241258a45b71243f2dcb19ebb0c"
+    },
+    {
+      "bytes": 27751,
+      "lines": 708,
+      "path": "luigi/contrib/salesforce.py",
+      "sha256": "2efc3578eb666210245ef49cbe7a8b01bd9e4cad3bf2b15ab1dbf84eb183ee86"
+    },
+    {
+      "bytes": 10702,
+      "lines": 310,
+      "path": "luigi/contrib/scalding.py",
+      "sha256": "0758f3b38bd459d77a61a82d813fea6878ab10fcbdf9196718d8578f60d9b860"
+    },
+    {
+      "bytes": 13554,
+      "lines": 354,
+      "path": "luigi/contrib/sge.py",
+      "sha256": "cd9c347abb0397d64f56689edadf81f0b47d4ad1b5183e0f97e7e03f737183ee"
+    },
+    {
+      "bytes": 2888,
+      "lines": 99,
+      "path": "luigi/contrib/sge_runner.py",
+      "sha256": "54fd45dda86ce40d45f62129a84aa3d6f568545a049bb0644f55660cf9d0693a"
+    },
+    {
+      "bytes": 3323,
+      "lines": 108,
+      "path": "luigi/contrib/simulate.py",
+      "sha256": "fca48c2359a8659e913957590ec3816a860e42d03c2c7e9ff9d5fa6b4b871f2b"
+    },
+    {
+      "bytes": 11552,
+      "lines": 341,
+      "path": "luigi/contrib/spark.py",
+      "sha256": "6d3e1c292be12df5a9aa1ac879d1caa9422e34a9bc375039f51b41f90cadd822"
+    },
+    {
+      "bytes": 2010,
+      "lines": 63,
+      "path": "luigi/contrib/sparkey.py",
+      "sha256": "f2824ef2c4e23540da621189d6ff41a56eec3e2a0932355a8c41152519d7306a"
+    },
+    {
+      "bytes": 16351,
+      "lines": 413,
+      "path": "luigi/contrib/sqla.py",
+      "sha256": "e8487756c0e3930f8f18a3f2f2a7a6c5ca3b791082b3754df72181116da3050c"
+    },
+    {
+      "bytes": 12334,
+      "lines": 354,
+      "path": "luigi/contrib/ssh.py",
+      "sha256": "6e136dc4364b8e89838c3935ee807c9dc104e9bdaddd9c1c8e2988737dcc1b9b"
+    },
+    {
+      "bytes": 2826,
+      "lines": 76,
+      "path": "luigi/contrib/target.py",
+      "sha256": "099a1ec15eadb1b7e55b4c635eac90b440ede7c8b8b8c5559f6fa8f213d69ae3"
+    },
+    {
+      "bytes": 3220,
+      "lines": 116,
+      "path": "luigi/contrib/webhdfs.py",
+      "sha256": "42bd14b268f45f354213ba86d0d3c279d959eabee15b5f1c21406b8fcc91d967"
+    },
+    {
+      "bytes": 8718,
+      "lines": 275,
+      "path": "luigi/date_interval.py",
+      "sha256": "cfc2db980868f26893682f3c5da988983378224f25d3bf13b9ee50106ddf5327"
+    },
+    {
+      "bytes": 11317,
+      "lines": 283,
+      "path": "luigi/db_task_history.py",
+      "sha256": "883c2f258223846c1a2128d741c3e1b1ef12757c43333901bc6b581e789b7728"
+    },
+    {
+      "bytes": 1766,
+      "lines": 36,
+      "path": "luigi/event.py",
+      "sha256": "dda8f10e46a0dc3e5cb102ace5e778ad6aa379cbbd66525eb1d1a9bdcafeb8f9"
+    },
+    {
+      "bytes": 20270,
+      "lines": 487,
+      "path": "luigi/execution_summary.py",
+      "sha256": "875104b0e84682dcb550a21269b8b221fc4f5b95463aa568a0c40d28afb338cb"
+    },
+    {
+      "bytes": 874,
+      "lines": 26,
+      "path": "luigi/file.py",
+      "sha256": "028d485ceed409edac5edcf4b87e5a0779e33b71b561a2472f84758e92cc6608"
+    },
+    {
+      "bytes": 14841,
+      "lines": 522,
+      "path": "luigi/format.py",
+      "sha256": "fc05ca71e3d104c5c3946aa1a92af679936bfa77b769ac38289da7fb79634da7"
+    },
+    {
+      "bytes": 8837,
+      "lines": 238,
+      "path": "luigi/interface.py",
+      "sha256": "9b82f835b987521c3a5f0cc9959a1d2730f92900c2d374eb74ed91e84734c6de"
+    },
+    {
+      "bytes": 6144,
+      "lines": 190,
+      "path": "luigi/local_target.py",
+      "sha256": "ff34577cb87b939f1438be50d002d929e2aa7d6011a4eece064a0c837c2beb69"
+    },
+    {
+      "bytes": 5575,
+      "lines": 166,
+      "path": "luigi/lock.py",
+      "sha256": "c294a78ace4a7ba28c1267f5f5bd764622deb75fe2a2827b40dba890d45bd01d"
+    },
+    {
+      "bytes": 1789,
+      "lines": 77,
+      "path": "luigi/metrics.py",
+      "sha256": "557250fc32131c77844040b7fd3079c6f054b30f42275453ea686df1e4c6aa91"
+    },
+    {
+      "bytes": 6133,
+      "lines": 196,
+      "path": "luigi/mock.py",
+      "sha256": "3659a1e4e14ec22495993354338dae6a81ecd9117800c0a63d9ee2eaf8b8598b"
+    },
+    {
+      "bytes": 14285,
+      "lines": 434,
+      "path": "luigi/notifications.py",
+      "sha256": "73a944e2db2ab39b15e8377da680174627c67a256483029b1eb24d20fe616c3f"
+    },
+    {
+      "bytes": 43945,
+      "lines": 1253,
+      "path": "luigi/parameter.py",
+      "sha256": "ae495034384319f40e7b298c79312c2803d4608057aafd0f3bcb88a074ba0fd4"
+    },
+    {
+      "bytes": 3527,
+      "lines": 127,
+      "path": "luigi/process.py",
+      "sha256": "a4c786ebe3fc6f72810636159e2c89e055b89e0e1665882d2609de271854fae5"
+    },
+    {
+      "bytes": 4658,
+      "lines": 108,
+      "path": "luigi/retcodes.py",
+      "sha256": "e771f608dddc2748884ac2ad9a65660dfc950e0bd8cfc6288bb5aed409dea411"
+    },
+    {
+      "bytes": 5708,
+      "lines": 170,
+      "path": "luigi/rpc.py",
+      "sha256": "5ea1cfd584fa9568dbf3db77ca8da6cb6db99a4003d8c3b55cc889db4365b54e"
+    },
+    {
+      "bytes": 65350,
+      "lines": 1646,
+      "path": "luigi/scheduler.py",
+      "sha256": "32eba717d5f4bc4a9d9836bddfe6285e0546dfef05f9cfd298abe5dd96adf720"
+    },
+    {
+      "bytes": 13376,
+      "lines": 369,
+      "path": "luigi/server.py",
+      "sha256": "35fbfc4513cf4c7c39f0a9bfd891f12bcfa50524e95f20db860efb3a625b500b"
+    },
+    {
+      "bytes": 5977,
+      "lines": 185,
+      "path": "luigi/setup_logging.py",
+      "sha256": "08c9bb92a4fea424564d98a8a466ec6a2cd2e282bb2e10d8de448736de319ad7"
+    },
+    {
+      "bytes": 30754,
+      "lines": 886,
+      "path": "luigi/six.py",
+      "sha256": "c460fe3f4800bf8e77204474d0e97b39d69b98d72d0e89b0b525ab3b5c55fb6d"
+    },
+    {
+      "bytes": 12127,
+      "lines": 349,
+      "path": "luigi/target.py",
+      "sha256": "bd125cd457287a98230fd07c6a9f72476025807053d2d4c5bac2b42c18e113ee"
+    },
+    {
+      "bytes": 31808,
+      "lines": 912,
+      "path": "luigi/task.py",
+      "sha256": "fed9b0db21865ad8211cb922ecf7058335657871dfad9d5e2c90a6d24bd4c6e0"
+    },
+    {
+      "bytes": 2038,
+      "lines": 83,
+      "path": "luigi/task_history.py",
+      "sha256": "a24a7440633529e050fdbccb96f0cf25409ce272c2f4d12b1b103512290ee240"
+    },
+    {
+      "bytes": 7988,
+      "lines": 253,
+      "path": "luigi/task_register.py",
+      "sha256": "634f366c100da96a0d31be2c9c6fbbbbae4c1de4bac6050a96bce37e0e0895fa"
+    },
+    {
+      "bytes": 892,
+      "lines": 28,
+      "path": "luigi/task_status.py",
+      "sha256": "0227ea8ce390b975248295199402cd94a183bf0c5b2aef062ac76cbbb0186c79"
+    },
+    {
+      "bytes": 751,
+      "lines": 20,
+      "path": "luigi/tools/__init__.py",
+      "sha256": "b9ca15f4532fba29492019149f4a80be033317ac73074cac7bc5c7e8b991c72f"
+    },
+    {
+      "bytes": 4720,
+      "lines": 132,
+      "path": "luigi/tools/deps.py",
+      "sha256": "271900fa146c2dac681216854cc9e285578af130036f71f58a4ac5c33034d68f"
+    },
+    {
+      "bytes": 2523,
+      "lines": 74,
+      "path": "luigi/tools/deps_tree.py",
+      "sha256": "5b0a9432117bc1f68be6af3917361f53edb92eddb907a43485213f037e7cf590"
+    },
+    {
+      "bytes": 2863,
+      "lines": 84,
+      "path": "luigi/tools/luigi_grep.py",
+      "sha256": "4cde79f1533019e6ebc46cb7cd32b15eb77f8ccba1ff3bf2cec9bf8b4755b65b"
+    },
+    {
+      "bytes": 34140,
+      "lines": 804,
+      "path": "luigi/tools/range.py",
+      "sha256": "d8bbed2c2de2e0f5fb884430fff83e4bd01b90294d2a7d049849b4120530af1d"
+    },
+    {
+      "bytes": 15645,
+      "lines": 467,
+      "path": "luigi/util.py",
+      "sha256": "bd911814d44dd161607226b784dbe8f1cade5e8acc049d5212eb44c147c585c9"
+    },
+    {
+      "bytes": 49837,
+      "lines": 1244,
+      "path": "luigi/worker.py",
+      "sha256": "2f79a7c40e80a12076285e9385c24bccb64417c6c66b5f1403d18d6136fb1625"
+    }
+  ],
+  "revision": 1,
+  "snapshot": {
+    "browse_url": "https://github.com/spotify/luigi",
+    "commit": "baa54c9f4f809692d62d4c3e4497161717c76550",
+    "exclude": [],
+    "roots": [
+      "luigi"
+    ],
+    "url": "https://github.com/spotify/luigi.git"
+  }
+}

@@ -2,7 +2,6 @@ from collections import Counter
 from urllib.parse import quote
 
 from ..common import stable_hash
-from ..run import parse_response
 from .execution import accounting
 from .planning import CONDITIONS
 
@@ -17,11 +16,11 @@ def findings(manifest, histories):
     base = snapshot["browse_url"].rstrip("/")
     by_id = {}
     for request_id, history in histories.items():
-        if not history or history[-1]["status"] != "ok":
+        if not history or history[-1]["status"] not in {"ok", "partial"}:
             continue
         attempt = history[-1]
         response_hash = attempt["response_hash"]
-        for index, finding in enumerate(parse_response(attempt["raw_response"])["bugs"]):
+        for index, finding in attempt["findings"]:
             finding_id = stable_hash([corpus_hash, request_id, response_hash, index])
             links = []
             for site in [finding, *finding["evidence"]]:
@@ -137,7 +136,8 @@ def condition_results(plan, histories, claims, verdicts, matches, coverage):
         reported_models = sorted({item["resolved_model_id"] for item in attempts if item.get("resolved_model_id")})
         results[condition] = {
             "complete": complete, "requests": len(request_ids), "attempts": len(attempts),
-            "failures": sum(item["status"] not in {"ok", "empty"} for item in attempts),
+            "failures": sum(item["status"] not in {"ok", "empty", "partial"} for item in attempts),
+            "rejected_findings": sum(len(item.get("rejected_findings", ())) for item in attempts),
             "request_states": dict(states), "declared_model": model, "returned_models": reported_models,
             "prompt_tokens": sum(item["prompt_tokens"] for item in usage) if usage else None,
             "completion_tokens": sum(item["completion_tokens"] for item in usage) if usage else None,
@@ -204,8 +204,8 @@ def report_markdown(report):
         lines.extend(["Results that use model verdicts remain provisional pending human adjudication.", ""])
     lines.extend([f'Complete passes **{ids(report["complete_passes"])}**',
                   f'Incomplete passes **{ids(report["incomplete_passes"])}**', "",
-                  "| Pass | Failed attempts | Final request states | Input / output tokens | Observed attempt cost | Recall [bounds] | Precision [bounds] | Insufficient roots / ungrouped claims |",
-                  "| --- | ---: | --- | --- | ---: | --- | --- | --- |"])
+                  "| Pass | Failed attempts | Final request states | Rejected findings | Input / output tokens | Observed attempt cost | Recall [bounds] | Precision [bounds] | Insufficient roots / ungrouped claims |",
+                  "| --- | ---: | --- | ---: | --- | ---: | --- | --- | --- |"])
     for condition, result in report["conditions"].items():
         precision = result["precision"]
         recall = result["recall"]
@@ -216,12 +216,13 @@ def report_markdown(report):
             precision_display += " (partial)"
         input_tokens = result["prompt_tokens"] if result["prompt_tokens"] is not None else "—"
         output_tokens = result["completion_tokens"] if result["completion_tokens"] is not None else "—"
-        lines.append(f'| {condition} | {result["failures"]} | {states} | '
+        lines.append(f'| {condition} | {result["failures"]} | {states} | {result["rejected_findings"]} | '
                      f'{input_tokens} / {output_tokens} | '
                      f'${result["attempt_costs_known_usd"]:.6f} | {recall_display} | {precision_display} | '
                      f'{precision["insufficient"]} / {result["ungrouped_findings"]} |')
     lines.extend(["", "Recall uses the frozen set. Precision uses unique semantically grouped claims with a definite verdict. "
-                  "Its bounds include grouped insufficient verdicts. Ungrouped claims are reported separately.", "",
+                  "Its bounds include grouped insufficient verdicts. A partial response contributes its valid findings. "
+                  "Rejected entries count separately and unresolved reference outcomes remain unknown.", "",
                   "## Paired reference outcomes", "",
                   "| Comparison | Both | Left only | Right only | Neither | Unknown |",
                   "| --- | --- | --- | --- | --- | --- |"])

@@ -34,7 +34,7 @@ Use the frozen configuration and wheel pins in the provenance artifact to replay
 
 ## Repository snapshot pilot
 
-Use the [repository pilot runbook](experiment/repository-pilot/RUNBOOK.md) to rebuild the frozen Toolz corpus, compare file order and whole-file chunking, and replay adjudicated outcomes. The offline fixture requires no model credentials.
+Use the [repository pilot runbook](experiment/repository-pilot/RUNBOOK.md) to rebuild the frozen Luigi corpus, compare file order and whole-file chunking, and replay adjudicated outcomes. The offline fixture requires no model credentials.
 
 ## Scientific gates
 
