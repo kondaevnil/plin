@@ -1,0 +1,60 @@
+{
+  "model": "glm-4.5-flash",
+  "note": "post-hoc salvage of stop-responses; usage verification not applicable to z.ai usage shape; ~70 percent of requests lost to provider 429 throttling; cells are small (3-9 responses)",
+  "cells": [
+    {
+      "length": 32768,
+      "position": "far",
+      "buggy_hit": 3,
+      "buggy_n": 3,
+      "clean_fpr": 0,
+      "clean_n": 1,
+      "inv": 0
+    },
+    {
+      "length": 32768,
+      "position": "middle",
+      "buggy_hit": 1,
+      "buggy_n": 1,
+      "clean_fpr": 1,
+      "clean_n": 3,
+      "inv": 0
+    },
+    {
+      "length": 32768,
+      "position": "near",
+      "buggy_hit": 1,
+      "buggy_n": 1,
+      "clean_fpr": 0,
+      "clean_n": 0,
+      "inv": 0
+    },
+    {
+      "length": 65536,
+      "position": "far",
+      "buggy_hit": 2,
+      "buggy_n": 2,
+      "clean_fpr": 0,
+      "clean_n": 1,
+      "inv": 0
+    },
+    {
+      "length": 65536,
+      "position": "middle",
+      "buggy_hit": 1,
+      "buggy_n": 1,
+      "clean_fpr": 0,
+      "clean_n": 0,
+      "inv": 0
+    },
+    {
+      "length": 65536,
+      "position": "near",
+      "buggy_hit": 5,
+      "buggy_n": 5,
+      "clean_fpr": 0,
+      "clean_n": 0,
+      "inv": 0
+    }
+  ]
+}
