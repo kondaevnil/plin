@@ -169,7 +169,8 @@ def score_and_analyze(root, output, config, *, adjudications):
                               "planned_pairs": len(a.keys() & b.keys()), **paired_change(a, b)})
 
     for family, length, position in product(families, lengths, positions):
-        add("model", (models[0], family, length, position), (models[1], family, length, position))
+        for left, right in combinations(models, 2):
+            add("model", (left, family, length, position), (right, family, length, position))
     for model, family, position in product(models, families, positions):
         add("length", (model, family, lengths[0], position), (model, family, lengths[1], position))
     for model, family, length in product(models, families, lengths):

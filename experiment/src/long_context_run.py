@@ -349,7 +349,7 @@ def main():
     if reviewer["model_id"] in benchmark_ids or not benchmark_ids:
         raise ValueError("The source reviewer must be distinct from the benchmark models")
     settings = [model["settings"] for model in models]
-    if settings[0] != settings[1] or settings[0].get("reasoning_effort") != "none":
+    if not settings or any(s != settings[0] for s in settings) or settings[0].get("reasoning_effort") != "none":
         raise ValueError("Benchmark models must share non-reasoning settings")
     prompt = PROMPT_HEADER + Path("experiment/prompts/review_v1.txt").read_text(encoding="utf-8")
     cores = core_evidence(root, config)
