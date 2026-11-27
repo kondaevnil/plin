@@ -1,4 +1,4 @@
-{
+﻿{
   "models": [
     {
       "model_id": "glm-4.5-flash",
@@ -6,7 +6,8 @@
       "api_key_env": "ZAI_API_KEY",
       "input_usd_per_million": 0.001,
       "output_usd_per_million": 0.001,
-      "pricing_note": "z.ai lists this model free; nominal positive price kept only for the preflight/ledger checks",
+      "input_reserve_margin": 1.35,
+      "pricing_note": "z.ai lists this model free; nominal positive price kept only for the preflight/ledger checks; GLM tokenizer counts ~5 percent more tokens than the local o200k estimate, so reservations carry a 35 percent margin",
       "settings": {
         "max_completion_tokens": 4096,
         "temperature": 0,
@@ -19,7 +20,8 @@
       "api_key_env": "ZAI_API_KEY",
       "input_usd_per_million": 0.1,
       "output_usd_per_million": 0.1,
-      "pricing_note": "z.ai list price Nov 2026: $0.10 in / $0.10 out per 1M; user-attested 2026-11-24 (delegated edit at owner request)",
+      "input_reserve_margin": 1.35,
+      "pricing_note": "z.ai list price Nov 2026: $0.10 in / $0.10 out per 1M; user-attested 2026-11-24 (delegated edit at owner request); GLM tokenizer counts ~5 percent more tokens than the local o200k estimate, so reservations carry a 35 percent margin",
       "settings": {
         "max_completion_tokens": 4096,
         "temperature": 0,

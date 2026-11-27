@@ -41,9 +41,9 @@ def approved(raw):
     return value
 
 
-def reserve(model, input_tokens, output_tokens):
+def reserve(model, input_tokens, output_tokens, margin=1.03):
     maximum_input_rate = max(model["input_usd_per_million"], model.get("cache_write_usd_per_million", 0))
-    return ((input_tokens * 1.03 + 1024) * maximum_input_rate
+    return ((input_tokens * margin + 1024) * maximum_input_rate
             + output_tokens * model["output_usd_per_million"]) / 1e6
 
 
@@ -177,7 +177,8 @@ def make_job(meta, model, messages, settings, encoder):
     if tokens is None:
         tokens = sum(len(encoder.encode_ordinary(message["content"])) for message in messages) + 24
     return {"meta": meta, "payload": payload, "model": model,
-            "reserved_usd": reserve(model, tokens, settings["max_completion_tokens"])}
+            "reserved_usd": reserve(model, tokens, settings["max_completion_tokens"],
+                                    margin=model.get("input_reserve_margin", 1.03))}
 
 
 def audit_jobs(projects, cores, model, encoder):
