@@ -95,7 +95,7 @@ def target_review(row, outcome, response, review, annotation):
             "finding_index": index, "notes": review["notes"]}
 
 
-def score_main_responses(planned, completed, cores, tolerance, adjudications):
+def score_main_responses(planned, completed, cores, tolerance, adjudications, usage_drift=None):
     reviews = {} if adjudications is None else {review["request_id"]: review for review in adjudications}
     if adjudications is not None and len(reviews) != len(adjudications):
         raise ValueError("Each request must have exactly one adjudication")
@@ -104,7 +104,8 @@ def score_main_responses(planned, completed, cores, tolerance, adjudications):
         record = dict(row)
         request_id = row["request_id"]
         outcome = completed.get(request_id, {})
-        response = parse_benchmark_response(outcome, row["length"], tolerance)
+        response = parse_benchmark_response(outcome, row["length"], tolerance,
+                                            verify_usage=usage_drift is None, usage_drift=usage_drift)
         record["runtime_parse_status"] = outcome.get("parse_status", "unavailable")
         record["parse_status"] = "ok" if response is not None else "unavailable"
         record["outcome_usable"] = response is not None
@@ -121,7 +122,7 @@ def score_main_responses(planned, completed, cores, tolerance, adjudications):
     return scored
 
 
-def score_and_analyze(root, output, config, *, adjudications):
+def score_and_analyze(root, output, config, *, adjudications, usage_drift=None):
     cores = core_evidence(root, config)
     history = read_jsonl(root / "attempts.jsonl")
     expected = read_jsonl(root / "expected.jsonl")
@@ -129,7 +130,8 @@ def score_and_analyze(root, output, config, *, adjudications):
     if not planned:
         raise ValueError("The main experiment has no admitted blocks")
     completed = {row["request_id"]: row for row in history if row["phase"] == "main" and row["terminal"]}
-    scored = score_main_responses(planned, completed, cores, config["length_tolerance"], adjudications)
+    scored = score_main_responses(planned, completed, cores, config["length_tolerance"], adjudications,
+                                  usage_drift=usage_drift)
 
     groups = defaultdict(list)
     for row in scored:
@@ -172,7 +174,8 @@ def score_and_analyze(root, output, config, *, adjudications):
         for left, right in combinations(models, 2):
             add("model", (left, family, length, position), (right, family, length, position))
     for model, family, position in product(models, families, positions):
-        add("length", (model, family, lengths[0], position), (model, family, lengths[1], position))
+        for left, right in combinations(lengths, 2):
+            add("length", (model, family, left, position), (model, family, right, position))
     for model, family, length in product(models, families, lengths):
         for left, right in combinations(positions, 2):
             add("position", (model, family, length, left), (model, family, length, right))
@@ -236,9 +239,11 @@ def main():
     scoring = parser.add_mutually_exclusive_group(required=True)
     scoring.add_argument("--adjudications", type=Path, help="Explicit semantic verdicts for all usable main responses")
     scoring.add_argument("--mechanical-baseline", action="store_true", help="Reproduce the historical location/category proxy")
+    parser.add_argument("--usage-drift", type=float, help="Prompt-token window for providers whose tokenizer drifts from the local estimate; also relaxes the reasoning-token requirement (third-party lanes)")
     args = parser.parse_args()
     score_and_analyze(args.root, args.output, read_json(args.root / "locked-config.json")["config"],
-                      adjudications=read_jsonl(args.adjudications) if args.adjudications else None)
+                      adjudications=read_jsonl(args.adjudications) if args.adjudications else None,
+                      usage_drift=args.usage_drift)
 
 
 if __name__ == "__main__":

@@ -47,13 +47,18 @@ def reserve(model, input_tokens, output_tokens, margin=1.03):
             + output_tokens * model["output_usd_per_million"]) / 1e6
 
 
-def parse_benchmark_response(result, length, tolerance):
+def parse_benchmark_response(result, length, tolerance, verify_usage=True, usage_drift=None):
     if result.get("finish_reason") != "stop" or not isinstance(result.get("raw_response"), str):
         return None
     usage = result.get("usage") or {}
     actual = usage.get("prompt_tokens")
     reasoning = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens")
-    if reasoning != 0 or type(actual) is not int or abs(actual - length) > tolerance * length:
+    if verify_usage and reasoning != 0:
+        return None
+    if type(actual) is not int or actual <= 0:
+        return None
+    window = usage_drift if usage_drift is not None else tolerance
+    if abs(actual - length) > window * length:
         return None
     return parse_response(result["raw_response"])
 
