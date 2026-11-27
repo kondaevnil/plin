@@ -1,0 +1,15 @@
+{
+  "model": "glm-4.5-flash",
+  "length": 32768,
+  "note": "position comparison from salvageable stop-responses of the RPM-8 mitigated run (lc-glm-weak-32k-d); detection at ceiling in all three positions, so no distance effect is measurable for flash at 32K; glm-4-32b produced zero parseable responses at this context length (repetition loops and truncation) and is recorded as a hard capability cliff",
+  "cells": [
+    {"position": "far", "detection": "17/17", "clean_false_alarm_contexts": "17/19"},
+    {"position": "middle", "detection": "20/20", "clean_false_alarm_contexts": "19/22"},
+    {"position": "near", "detection": "17/17", "clean_false_alarm_contexts": "16/21"}
+  ],
+  "paired_within_task": {
+    "near_vs_middle": {"both": 3, "discordant": 0, "p": 1.0},
+    "near_vs_far": {"both": 3, "discordant": 0, "p": 1.0},
+    "middle_vs_far": {"both": 3, "discordant": 0, "p": 1.0}
+  }
+}
