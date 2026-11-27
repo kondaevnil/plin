@@ -22,11 +22,12 @@
       "input_usd_per_million": 0.1,
       "output_usd_per_million": 0.1,
       "input_reserve_margin": 1.35,
-      "pricing_note": "z.ai list price Nov 2026: $0.10 in / $0.10 out per 1M; user-attested 2026-11-24 (delegated edit at owner request); GLM tokenizer counts ~5 percent more tokens than the local o200k estimate, so reservations carry a 35 percent margin",
+      "pricing_note": "z.ai list price Nov 2026: $0.10 in / $0.10 out per 1M; user-attested 2026-11-24 (delegated edit at owner request); GLM tokenizer counts ~5 percent more tokens than the local o200k estimate, so reservations carry a 35 percent margin; thinking field accepted silently by the API (pre-thinking model)",
       "settings": {
         "max_completion_tokens": 4096,
         "temperature": 0,
-        "reasoning_effort": "none"
+        "reasoning_effort": "none",
+        "thinking": {"type": "disabled"}
       }
     }
   ]
