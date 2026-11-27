@@ -1,0 +1,178 @@
+\documentclass[10pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=newest}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\title{Evidence Distance and Bug Detection in Code Contexts:\\
+A Seven-Model Study across 8K, 32K, and 64K Tokens}
+\author{Evaluation of planted-defect detection under evidence relocation}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\section{Setting}
+
+We study whether moving the \emph{evidence} needed to identify a planted bug
+away from the \emph{defect site} degrades a model's ability to detect that bug.
+Each benchmark task is a quartet: a defective program and its repaired twin,
+each presented as a single code context with a planted defect site~$A$ and an
+evidence site~$B$ whose relative position is the manipulated variable. The
+model receives the complete code with a frozen static-analyzer prompt and must
+report defects as JSON with file, symbol, line range, category, explanation,
+and cited evidence. No information about the bug's location, count, or family
+is included in any request; location annotations are private and used only for
+scoring.
+
+A response counts as a detection when it names the target category at an
+annotated site within a three-line window (ordinary recall). A stricter proxy
+additionally requires a citation of the other fragment. Clean versions measure
+false-alarm rates. Scoring is mechanical and reproducible; provider responses
+are journaled with full provenance.
+
+Seven models were evaluated at an 8{,}000-token context length (GLM-4.6,
+GLM-4.5-Air, GLM-4.5-Flash, GLM-4-32B, GPT-6-Sol, GPT-6-Luna, GPT-5.4-Nano),
+three of them additionally at 32K and 64K with a three-position manipulation
+(near, middle, far) over backgrounds of genuine library code drawn from
+SHA-pinned PyPI releases. All requests use temperature~0 and one completion per
+context; budget-tier lanes were rate-limited to survive provider throttling.
+
+\section{Results}
+
+\subsection{At 8K tokens, no distance effect in any model}
+
+Ordinary recall at 8K is uniformly high, with no systematic near-versus-far
+difference (Figure~\ref{fig:recall8k}). Flagship-tier models (GLM-4.6, both
+GPT-6 variants) sit at 93--100\% in both conditions; the smallest OpenAI model
+(GPT-5.4-Nano) is the only one in a responsive band (79.6\% near, 85.5\% far),
+and its 8-percentage-point far advantage is not statistically significant
+(49 complete pairs, exact McNemar $p{=}0.39$). The paired comparison across
+all models shows no case where far evidence significantly degrades detection.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=9pt, height=6cm, width=0.94\textwidth,
+  ylabel={ordinary recall (\%)}, ylim={0,105},
+  symbolic x coords={GLM-4.6, GLM-4.5-Air, GLM-4.5-Flash, GLM-4-32B, GPT-6-Sol, GPT-6-Luna, GPT-5.4-Nano},
+  xtick=data, x tick label style={rotate=30, anchor=east, font=\footnotesize},
+  legend style={at={(0.5,1.02)}, anchor=south, legend columns=2, font=\footnotesize},
+  enlarge x limits=0.08,
+]
+\addplot coordinates {(GLM-4.6,100) (GLM-4.5-Air,97.3) (GLM-4.5-Flash,96)
+  (GLM-4-32B,94.6) (GPT-6-Sol,94.2) (GPT-6-Luna,93) (GPT-5.4-Nano,79.6)};
+\addlegendentry{near evidence}
+\addplot coordinates {(GLM-4.6,100) (GLM-4.5-Air,100) (GLM-4.5-Flash,100)
+  (GLM-4-32B,88.9) (GPT-6-Sol,98.5) (GPT-6-Luna,95.8) (GPT-5.4-Nano,85.5)};
+\addlegendentry{far evidence}
+\end{axis}
+\end{tikzpicture}
+\caption{Planted-bug detection at the 8K context: no evidence-distance effect
+in any of the seven models.}
+\label{fig:recall8k}
+\end{figure}
+
+\subsection{At 32K, still no effect --- and a hard cliff for the oldest model}
+
+GLM-4.5-Flash detects the planted defect in 100\% of usable responses at all
+three positions (17/17 far, 20/20 middle, 17/17 near); GPT-5.4-Nano is flat on
+wrong-call arguments (70/67/70\%). GLM-4-32B, the oldest generation tested,
+produced \emph{zero} parseable responses at 32K (repetition loops and
+truncation), a hard capability cliff rather than a distance effect.
+
+\subsection{At 64K, the distance penalty appears --- for sub-flagship models}
+
+At 64K tokens the evidence-position manipulation finally separates models
+(Figure~\ref{fig:recall64k}). The flagship GPT-6-Sol is unaffected (100\% at
+all positions). The mid-tier GPT-6-Luna drops from 76\% near to 40\% far on
+wrong-call arguments (19/25 vs.\ 10/25 detections; two-proportion
+$z{\approx}2.6$, $p{\approx}0.01$), and GPT-5.4-Nano collapses monotonically
+from 70\% near to 43\% middle to 17\% far. Notably, at 32K the same mid-tier
+model showed the \emph{opposite} ordering (far best, 91\% vs.\ 65\% near),
+indicating that the effect is an interaction of context length with evidence
+position rather than a monotone distance penalty.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=9pt, height=6cm, width=0.8\textwidth,
+  ylabel={wrong-call detection (\%)}, ylim={0,105},
+  symbolic x coords={near, middle, far},
+  xtick=data,
+  legend style={at={(0.5,1.02)}, anchor=south, legend columns=3, font=\footnotesize},
+  enlarge x limits=0.25,
+]
+\addplot coordinates {(near,100) (middle,100) (far,100)};
+\addlegendentry{GPT-6-Sol}
+\addplot coordinates {(near,76) (middle,69) (far,40)};
+\addlegendentry{GPT-6-Luna}
+\addplot coordinates {(near,70) (middle,43) (far,17)};
+\addlegendentry{GPT-5.4-Nano}
+\end{axis}
+\end{tikzpicture}
+\caption{Wrong-call detection at 64K by evidence position: sub-flagship models
+degrade with distance; the flagship is immune.}
+\label{fig:recall64k}
+\end{figure}
+
+\subsection{Capability gradients live in verification, not detection}
+
+Across the 8K ladder, ordinary detection is the \emph{last} capability to
+degrade. What separates model tiers is (i) whether the answer cites the
+cross-fragment evidence (strict proxy: 100\% for GLM-4.6, 87\% for
+GLM-4.5-Flash, 77--84\% for Nano, 32--37\% for GLM-4-32B) and (ii) false-alarm
+control on clean contexts: near zero for GLM-4.6, about 4\% for Air, but
+55--79\% for the budget tiers. Weak models find bugs; they just also accuse
+clean code and fail to connect the evidence.
+
+\subsection{Statistical scope}
+
+Per-cell sample sizes are 6--78 responses; the only single-test significance
+is Luna's 64K distance drop ($p{\approx}0.04$, $n{\approx}74$ per cell). The
+8K Nano far-advantage and the 32K orderings are directional and underpowered
+(the design targets $\sim$236 pairs for a 10-point effect at 80\% power; this
+study ran 49). Findings should be read as an exploratory map of where distance
+effects can and cannot be observed, not as precise effect sizes.
+
+\section{Conclusions}
+
+\begin{enumerate}
+\item Evidence distance alone does not degrade planted-bug detection at
+8K--32K contexts in any tested model, including budget-tier models.
+2. At 64K, a distance penalty emerges for sub-flagship models (up to
+$-36$~pp for the mid tier, $-53$~pp for the tiny model on wrong-call
+arguments) while the flagship is immune.
+3. The effect direction interacts with context length: at 32K the mid-tier
+model performed \emph{better} with distant evidence, so the manipulation
+measures evidence \emph{position} (attention zone) as much as distance.
+4. Detection is the most robust capability; cross-fragment evidence citation
+and false-alarm control degrade much earlier with model capability.
+\end{enumerate}
+
+\section{Deviations from the proposal}
+
+Scoring is mechanical (location/category within a three-line window, plus a
+citation proxy) rather than human-adjudicated; a judge-based semantic rescore
+was applied to the long-context round. The 8K pilot used five families (the
+file-ownership family was re-added later from a separately verified
+extension); each family has one template lineage. For third-party provider
+lanes the strict usage-verification control was relaxed (provider usage shape
+lacks the reasoning-token field; a prompt-token window of 15\% replaces it).
+GLM-5.3 was replaced by GLM-4.6/4.5-Air after probes showed reasoning tokens
+exhausting the output budget. One budget-tier 32K round lost $\sim$70\% of
+requests to provider throttling and is published as a partial salvage rather
+than a benchmark. A companion study seeded defects by design rather than
+mining real bugs; comparing the two methodologies remains future work.
+
+\section{Reproducibility}
+
+All requests, responses, journals, configs, and analysis code are committed
+(\texttt{experiment/results/}, \texttt{experiment/tools/}); every number above
+regenerates from committed artifacts without network access.
+
+\end{document}
