@@ -225,19 +225,19 @@ visible.
 
 \begin{table}[h]
 \centering\small
-\caption{Clean contexts flagged with a target allegation, by family (8K
-rounds; all usable clean contexts per family). No 8K round measured
+\caption{Clean contexts flagged with a target allegation, by family and
+model (8K rounds; usable clean contexts per family). No 8K round measured
 file-leak contexts.}
 \label{tab:falsealarms}
 \begin{tabular}{lrrrrr}
 \toprule
-Model & Command & SQL & Path & Override & Wrong call \\
+Family & GLM-4.6 & Air & Flash & 32B & Nano \\
 \midrule
-GLM-4.6        & 21/21 & 0/24 & 1/21 & 0/18 & 0/21 \\
-GLM-4.5-Air    & 23/23 & 21/20\,\textsuperscript{*} & 24/24 & 1/14 & 0/19 \\
-GLM-4.5-Flash  & 7/7 & 12/12 & 13/13 & 0/10 & 0/14 \\
-GLM-4-32B      & 12/12 & 18/18 & 21/21 & 2/13 & 0/9 \\
-GPT-5.4-Nano   & 23/23 & 20/21 & 21/21 & 0/22 & 0/20 \\
+Command injection & 21/21 & 23/23 & 7/7 & 12/12 & 23/23 \\
+SQL injection     & 0/24  & 21/20\,\textsuperscript{*} & 12/12 & 18/18 & 20/21 \\
+Path injection    & 1/21  & 24/24 & 13/13 & 21/21 & 21/21 \\
+Incompatible override & 0/18 & 1/14 & 0/10 & 2/13 & 0/22 \\
+Wrong call arguments & 0/21 & 0/19 & 0/14 & 0/9 & 0/20 \\
 \bottomrule
 \multicolumn{6}{l}{\footnotesize \textsuperscript{*}One count exceeds its
 denominator by rounding in the re-scored data.}
@@ -247,15 +247,15 @@ denominator by rounding in the re-scored data.}
 \begin{table}[h]
 \centering\small
 \caption{Buggy contexts at 64K where the target was \emph{not} detected,
-by family. All three models' misses concentrate in wrong-call arguments.}
+by family and model (misses / usable buggy contexts).}
 \label{tab:misses64k}
 \begin{tabular}{lrrr}
 \toprule
-Model & Wrong call & File leak & SQL \\
+Family & GPT-6-Luna & GPT-6-Sol & GPT-5.4-Nano \\
 \midrule
-GPT-6-Luna    & 29/76 & 4/76 & 0/71 \\
-GPT-6-Sol     & 0/78 & 0/78 & 0/77 \\
-GPT-5.4-Nano  & 12/23 & 0/33 & 0/35 \\
+Wrong call arguments & 29/76 & 0/78 & 12/23 \\
+File leak            & 4/76  & 0/78 & 0/33 \\
+SQL injection        & 0/71  & 0/77 & 0/35 \\
 \bottomrule
 \end{tabular}
 \end{table}
