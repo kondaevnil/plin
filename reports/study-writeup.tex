@@ -208,19 +208,18 @@ GPT-5.4-Nano & far & 1 & 6 & 17\% \\
 
 \subsection{What the models get wrong}
 
-\textbf{Per-family behavior.} Table~\ref{tab:fammetrics} aggregates the three
-core metrics by defect family and context length, pooling all models that ran
-at each length. Three patterns stand out. First, \emph{ordinary recall is
-high everywhere} --- every family is detected at 72--100\%, so no family is
-systematically missed in absolute terms. Second, the \emph{strict proxy}
-(detection plus a citation of the other fragment) separates families
-sharply: SQL injection drops from 98\,\% recall to 77\,\% strict at 8K and
-51\,\% at 32K, and wrong-call arguments from 77\,\% to 48\,\% at 64K ---
-meaning the models frequently find the bug without connecting the
-cross-fragment evidence. Third, \emph{false alarms are family-structured}:
-the taint families (command, SQL, path) are flagged on 49--100\,\% of clean
-contexts, while wrong-call and override families are essentially never
-falsely accused (0--5\,\%).
+\textbf{Per-family behavior.} Table~\ref{tab:fammetrics} aggregates the
+three core metrics by defect family and context length, pooling all models
+that ran at each length. Recall is \emph{not} uniform across families:
+incompatible override (80\,\% at 8K) and wrong-call arguments (72\,\% at
+32K, 77\,\% at 64K) are detected notably worse than SQL or command injection
+(98--100\,\%). The strict proxy (detection plus a citation of the other
+fragment) drops further: SQL injection falls from 98\,\% recall to 77\,\%
+strict at 8K and 51\,\% at 32K, and wrong-call arguments from 77\,\% to
+48\,\% at 64K. False alarms are family-structured: the taint families
+(command, SQL, path) are flagged on 49--100\,\% of clean contexts, while
+wrong-call and override families are essentially never falsely accused
+(0--5\,\%).
 
 \begin{table}[h]
 \centering\small
@@ -260,8 +259,7 @@ recall vs.\ 98--100\,\% for the other families; GPT-6-Luna alone accounts
 for 29 of the 41 wrong-call misses). The wrong-call defect is also the only
 family whose evidence is purely \emph{structural} (a callee's signature)
 rather than a dataflow pattern, and it requires resolving an import across
-the context --- the finding that degrades is the one needing cross-fragment
-symbol resolution rather than pattern recognition.
+the context.
 
 \textbf{Output failures by tier.} Invalid outputs also split by cause and
 model tier. GLM-4.6's 54 invalid responses at 8K were almost all
@@ -271,35 +269,6 @@ complete failure at 32K were format breakdowns (schema violations,
 degenerate repetition). At 64K, Nano reported on average 4.5 non-target
 findings per buggy response, so its answers bury the target among
 background accusations.
-
-\textbf{Reading.} Detection misses and false alarms are not random: misses
-cluster on the cross-fragment structural family at long distances, and false
-alarms cluster on taint families whose clean versions still look risky.
-Both are consistent with the same underlying behavior --- models rely on
-local pattern recognition, which is robust to evidence distance, and lose
-accuracy exactly where a specific cross-file fact must be retrieved and
-combined.
-
-\subsection{Detection vs.\ verification and false alarms across model tiers}
-
-Across the 8K ladder, ordinary detection is the \emph{last} capability to
-degrade. What separates model tiers is (i) whether the answer cites the
-cross-fragment evidence (strict proxy: 100\% for GLM-4.6, 87\% for
-GLM-4.5-Flash, 77--84\% for Nano, 32--37\% for GLM-4-32B) and (ii) false-alarm
-control on clean contexts: near zero for GLM-4.6, about 4\% for Air, but
-55--79\% for the budget tiers. In this sample, weaker models found bugs but
-also accused clean code more often and cited the evidence less precisely.
-
-\subsection{Statistical scope}
-
-Per-cell sample sizes are 6--78 responses. The observed differences are
-directional: the design targets $\sim$236 pairs for a 10-point effect at
-80\% power, and this study ran 49--27 pairs per comparison. Findings should
-be read as an exploratory map of where evidence-position differences can and
-cannot be observed, not as precise effect sizes. Complete per-family,
-per-position, per-model counts --- including the clean-context false-alarm
-counts that the per-family view exposes --- are tabulated in
-Appendix~\ref{app:fulltable}.
 
 \section{Conclusions}
 
@@ -316,6 +285,11 @@ mainly in how often they falsely accuse clean code and in whether they cite
 the cross-fragment evidence.
 \item Budget-tier models achieved broadly similar detection results at a
 small fraction of the flagship-tier cost.
+\item Detection varied by defect family: wrong-call arguments and
+incompatible override were the hardest to detect (72--80\,\% recall,
+dropping to 48\,\% strict at 64K), while SQL and command injection were
+detected at 98--100\,\%; false alarms were concentrated entirely in the
+taint families.
 \end{enumerate}
 
 \section{Deviations from the proposal}
@@ -340,7 +314,12 @@ evidence block's position in both designs.
 
 All requests, responses, journals, configs, and analysis code are committed
 (\texttt{experiment/results/}, \texttt{experiment/tools/}); every number above
-regenerates from committed artifacts without network access.
+regenerates from committed artifacts without network access. Complete
+per-family, per-position, per-model counts are tabulated in
+Appendix~\ref{app:fulltable}; the design targets $\sim$236 pairs for a
+10-point effect at 80\% power, and this study ran 27--49 pairs per
+comparison, so observed differences are directional rather than
+statistically confirmed.
 
 \appendix
 
