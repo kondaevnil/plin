@@ -206,6 +206,46 @@ percentages.}
 \label{fig:recall64k}
 \end{figure}
 
+\subsection{What the models get wrong}
+
+\textbf{Which families trigger false alarms.} Clean-context false alarms are
+strongly family-structured rather than uniform. Nearly all of them come from
+the three taint-style families (command, SQL, and path injection), where the
+repaired code still contains the suspicious-looking ingredients --- request
+input, string concatenation, shell execution --- without the vulnerability.
+For example, GLM-4.6 flagged 21 of 21 clean command-injection contexts while
+producing zero false alarms on wrong-call and override families. The
+accompanying explanations show the models \emph{recognize} the allowlist
+(``the target value is mapped through an allowlist'') but judge the residual
+pattern (concatenated command string passed to \texttt{shell=True}) as still
+reportable. In other words, the false alarms are mostly risk-averse readings
+of sanitized-but-suspicious code, not hallucinated defects, and they
+concentrate exactly where the repair is least visible.
+
+\textbf{Where the misses are.} At 64K, the observed misses concentrate in
+wrong-call arguments (GPT-6-Luna: 29 wrong-call misses vs.\ 4 file-leak
+misses; GPT-5.4-Nano: all 12 of its misses are wrong-call). The wrong-call
+defect is also the only family whose evidence is purely \emph{structural}
+(a callee's signature) rather than a dataflow pattern, and it requires
+resolving an import across the context --- the finding that degrades is the
+one needing cross-fragment symbol resolution rather than pattern recognition.
+
+\textbf{Output failures by tier.} Invalid outputs also split by cause and
+model tier. GLM-4.6's 54 invalid responses at 8K were almost all
+\texttt{length} truncations (verbose findings lists exhausting the 4{,}096
+output cap), while Nano's 24 invalid responses at 8K and GLM-4-32B's complete
+failure at 32K were format breakdowns (schema violations, degenerate
+repetition). At 64K, Nano reported on average 4.5 non-target findings per
+buggy response, so its answers bury the target among background accusations.
+
+\textbf{Reading.} Detection misses and false alarms are not random: misses
+cluster on the cross-fragment structural family at long distances, and false
+alarms cluster on taint families whose clean versions still look risky.
+Both are consistent with the same underlying behavior --- models rely on
+local pattern recognition, which is robust to evidence distance, and lose
+accuracy exactly where a specific cross-file fact must be retrieved and
+combined.
+
 \subsection{Detection vs.\ verification and false alarms across model tiers}
 
 Across the 8K ladder, ordinary detection is the \emph{last} capability to
