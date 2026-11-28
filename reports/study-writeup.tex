@@ -2,14 +2,14 @@
 \usepackage[margin=2.2cm]{geometry}
 \usepackage{lmodern}
 \usepackage{booktabs}
+\usepackage{longtable}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.3}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 
-\title{Evidence Distance and Bug Detection in Code Contexts:\\
-A Seven-Model Study across 8K, 32K, and 64K Tokens}
-\author{Evaluation of planted-defect detection under evidence relocation}
+\title{Evidence Distance and Single Shot Bug Detection in LLM Generated Code}
+\author{Dzhamilia Erkenova \and Danil Konev \and Roman Mishura}
 \date{November 2026}
 
 \begin{document}
@@ -220,7 +220,10 @@ Per-cell sample sizes are 6--78 responses. The observed differences are
 directional: the design targets $\sim$236 pairs for a 10-point effect at
 80\% power, and this study ran 49--27 pairs per comparison. Findings should
 be read as an exploratory map of where evidence-position differences can and
-cannot be observed, not as precise effect sizes.
+cannot be observed, not as precise effect sizes. Complete per-family,
+per-position, per-model counts --- including the clean-context false-alarm
+counts that the per-family view exposes --- are tabulated in
+Appendix~\ref{app:fulltable}.
 
 \section{Conclusions}
 
@@ -262,5 +265,37 @@ evidence block's position in both designs.
 All requests, responses, journals, configs, and analysis code are committed
 (\texttt{experiment/results/}, \texttt{experiment/tools/}); every number above
 regenerates from committed artifacts without network access.
+
+\appendix
+
+\section{Full results by context length, model, family, and position}
+\label{app:fulltable}
+
+Table~\ref{tab:full} lists every measured cell: ordinary detection
+(usable buggy responses with the target detected, with the percentage) and
+clean-context false alarms (clean responses alleging the target defect, with
+the percentage), for each context length, model, defect family, and evidence
+position. Cells marked ``--'' were not measured in that round (for example,
+8K rounds manipulated only near and far; the 32B model produced no parseable
+responses at 32K, which is stated in Section~3.2).
+
+\begin{longtable}{llllrrrrr}
+\caption{All measured cells. Det.\ = usable buggy responses with the target
+detected; $n$ = usable buggy responses; \% = detection percentage; FP = clean
+responses alleging the target; FP\,n = usable clean responses.}
+\label{tab:full}\\
+\toprule
+Ctx & Model & Family & Pos & Det. & $n$ & \% & FP & FP\,n \\
+\midrule
+\endfirsthead
+\caption[]{(continued)}\\
+\toprule
+Ctx & Model & Family & Pos & Det. & $n$ & \% & FP & FP\,n \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\input{appendix-table.tex}
+\end{longtable}
 
 \end{document}
