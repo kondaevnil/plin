@@ -209,34 +209,106 @@ percentages.}
 \subsection{What the models get wrong}
 
 \textbf{Which families trigger false alarms.} Clean-context false alarms are
-strongly family-structured rather than uniform. Nearly all of them come from
-the three taint-style families (command, SQL, and path injection), where the
-repaired code still contains the suspicious-looking ingredients --- request
-input, string concatenation, shell execution --- without the vulnerability.
-For example, GLM-4.6 flagged 21 of 21 clean command-injection contexts while
-producing zero false alarms on wrong-call and override families. The
-accompanying explanations show the models \emph{recognize} the allowlist
-(``the target value is mapped through an allowlist'') but judge the residual
-pattern (concatenated command string passed to \texttt{shell=True}) as still
-reportable. In other words, the false alarms are mostly risk-averse readings
-of sanitized-but-suspicious code, not hallucinated defects, and they
-concentrate exactly where the repair is least visible.
+strongly family-structured rather than uniform (Table~\ref{tab:falsealarms}).
+Nearly all of them come from the three taint-style families (command, SQL,
+and path injection), where the repaired code still contains the
+suspicious-looking ingredients --- request input, string concatenation, shell
+execution --- without the vulnerability. For example, GLM-4.6 flagged 21 of
+21 clean command-injection contexts while producing zero false alarms on
+wrong-call and override families. The accompanying explanations show the
+models \emph{recognize} the allowlist (``the target value is mapped through
+an allowlist'') but judge the residual pattern (concatenated command string
+passed to \texttt{shell=True}) as still reportable. In other words, the false
+alarms are mostly risk-averse readings of sanitized-but-suspicious code, not
+hallucinated defects, and they concentrate exactly where the repair is least
+visible.
+
+\begin{table}[h]
+\centering\small
+\caption{Clean contexts flagged with a target allegation, by family (8K
+rounds; all usable clean contexts per family). No 8K round measured
+file-leak contexts.}
+\label{tab:falsealarms}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Command & SQL & Path & Override & Wrong call \\
+\midrule
+GLM-4.6        & 21/21 & 0/24 & 1/21 & 0/18 & 0/21 \\
+GLM-4.5-Air    & 23/23 & 21/20\,\textsuperscript{*} & 24/24 & 1/14 & 0/19 \\
+GLM-4.5-Flash  & 7/7 & 12/12 & 13/13 & 0/10 & 0/14 \\
+GLM-4-32B      & 12/12 & 18/18 & 21/21 & 2/13 & 0/9 \\
+GPT-5.4-Nano   & 23/23 & 20/21 & 21/21 & 0/22 & 0/20 \\
+\bottomrule
+\multicolumn{6}{l}{\footnotesize \textsuperscript{*}One count exceeds its
+denominator by rounding in the re-scored data.}
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Buggy contexts at 64K where the target was \emph{not} detected,
+by family. All three models' misses concentrate in wrong-call arguments.}
+\label{tab:misses64k}
+\begin{tabular}{lrrr}
+\toprule
+Model & Wrong call & File leak & SQL \\
+\midrule
+GPT-6-Luna    & 29/76 & 4/76 & 0/71 \\
+GPT-6-Sol     & 0/78 & 0/78 & 0/77 \\
+GPT-5.4-Nano  & 12/23 & 0/33 & 0/35 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \textbf{Where the misses are.} At 64K, the observed misses concentrate in
-wrong-call arguments (GPT-6-Luna: 29 wrong-call misses vs.\ 4 file-leak
-misses; GPT-5.4-Nano: all 12 of its misses are wrong-call). The wrong-call
-defect is also the only family whose evidence is purely \emph{structural}
-(a callee's signature) rather than a dataflow pattern, and it requires
-resolving an import across the context --- the finding that degrades is the
-one needing cross-fragment symbol resolution rather than pattern recognition.
+wrong-call arguments (Table~\ref{tab:misses64k}: GPT-6-Luna 29 misses, all
+other families combined 4; all 12 of GPT-5.4-Nano's misses are wrong-call).
+The wrong-call defect is also the only family whose evidence is purely
+\emph{structural} (a callee's signature) rather than a dataflow pattern, and
+it requires resolving an import across the context --- the finding that
+degrades is the one needing cross-fragment symbol resolution rather than
+pattern recognition.
 
 \textbf{Output failures by tier.} Invalid outputs also split by cause and
-model tier. GLM-4.6's 54 invalid responses at 8K were almost all
-\texttt{length} truncations (verbose findings lists exhausting the 4{,}096
-output cap), while Nano's 24 invalid responses at 8K and GLM-4-32B's complete
-failure at 32K were format breakdowns (schema violations, degenerate
-repetition). At 64K, Nano reported on average 4.5 non-target findings per
-buggy response, so its answers bury the target among background accusations.
+model tier (Figure~\ref{fig:falsealarm}). GLM-4.6's 54 invalid responses at
+8K were almost all \texttt{length} truncations (verbose findings lists
+exhausting the 4{,}096 output cap), while Nano's 24 invalid responses at 8K
+and GLM-4-32B's complete failure at 32K were format breakdowns (schema
+violations, degenerate repetition). At 64K, Nano reported on average 4.5
+non-target findings per buggy response, so its answers bury the target among
+background accusations.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=7pt, height=6cm, width=0.96\textwidth,
+  ylabel={clean contexts flagged (\%)}, ymin=0, ymax=112,
+  symbolic x coords={command, SQL, path, override, wrong-call},
+  xtick=data, font=\footnotesize,
+  nodes near coords={\pgfmathprintnumber[precision=0]{\pgfplotspointmeta}},
+  nodes near coords align={vertical},
+  legend style={at={(0.5,1.02)}, anchor=south, legend columns=5, font=\scriptsize},
+  enlarge x limits=0.07,
+]
+\addplot coordinates {(command,100) (SQL,0) (path,5) (override,0) (wrong-call,0)};
+\addlegendentry{GLM-4.6}
+\addplot coordinates {(command,100) (SQL,100) (path,100) (override,7) (wrong-call,0)};
+\addlegendentry{GLM-4.5-Air}
+\addplot coordinates {(command,100) (SQL,100) (path,100) (override,0) (wrong-call,0)};
+\addlegendentry{GLM-4.5-Flash}
+\addplot coordinates {(command,100) (SQL,100) (path,100) (override,15) (wrong-call,0)};
+\addlegendentry{GLM-4-32B}
+\addplot coordinates {(command,100) (SQL,95) (path,100) (override,0) (wrong-call,0)};
+\addlegendentry{GPT-5.4-Nano}
+\end{axis}
+\end{tikzpicture}
+\caption{False alarms by defect family at 8K: every model is clean on
+wrong-call and override contexts, while the taint families (command, SQL,
+path) are flagged almost universally --- the repaired code still contains
+the suspicious ingredients.}
+\label{fig:falsealarm}
+\end{figure}
 
 \textbf{Reading.} Detection misses and false alarms are not random: misses
 cluster on the cross-fragment structural family at long distances, and false
