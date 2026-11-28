@@ -1,5 +1,6 @@
 ﻿\documentclass[10pt]{article}
 \usepackage[margin=2.2cm]{geometry}
+\usepackage{pdflscape}
 \usepackage{lmodern}
 \usepackage{booktabs}
 \usepackage{longtable}
@@ -8,7 +9,8 @@
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 
-\title{Evidence Distance and Single Shot Bug Detection in LLM Generated Code}
+\title{Evidence Distance and Single Shot Bug Detection in LLM Generated Code\thanks{Code, data,
+and full provenance: \url{https://github.com/kondaevnil/plin}.}}
 \author{Dzhamilia Erkenova \and Danil Konev \and Roman Mishura}
 \date{November 2026}
 
@@ -268,34 +270,40 @@ regenerates from committed artifacts without network access.
 
 \appendix
 
+\begin{landscape}
 \section{Full results by context length, model, family, and position}
 \label{app:fulltable}
 
-Table~\ref{tab:full} lists every measured cell: ordinary detection
-(usable buggy responses with the target detected, with the percentage) and
-clean-context false alarms (clean responses alleging the target defect, with
-the percentage), for each context length, model, defect family, and evidence
-position. Cells marked ``--'' were not measured in that round (for example,
-8K rounds manipulated only near and far; the 32B model produced no parseable
-responses at 32K, which is stated in Section~3.2).
+Table~\ref{tab:full} lists every measured cell as one row per context, model,
+and family, with the evidence positions as columns: detection percentage and
+clean-context false-alarm percentage (with raw counts) for each of near,
+middle, and far.
 
-\begin{longtable}{llllrrrrr}
-\caption{All measured cells. Det.\ = usable buggy responses with the target
-detected; $n$ = usable buggy responses; \% = detection percentage; FP = clean
-responses alleging the target; FP\,n = usable clean responses.}
+\begin{longtable}{lllrrrrrrr}
+\caption{All measured cells, grouped by context length, model, and family.
+For each evidence position: detection percentage (usable buggy responses with
+the target detected) and FP = clean responses alleging the target, with raw
+counts in parentheses. ``--'' marks unmeasured cells (8K rounds manipulated
+only near/far; GLM-4-32B produced no parseable responses at 32K, see
+Section~3.2).}
 \label{tab:full}\\
 \toprule
-Ctx & Model & Family & Pos & Det. & $n$ & \% & FP & FP\,n \\
+ & & & \multicolumn{2}{c}{Near} & \multicolumn{2}{c}{Middle} & \multicolumn{3}{c}{Far} \\
+\midrule
+Ctx & Model & Family & Det. & FP & Det. & FP & Det. & FP & \\
 \midrule
 \endfirsthead
 \caption[]{(continued)}\\
 \toprule
-Ctx & Model & Family & Pos & Det. & $n$ & \% & FP & FP\,n \\
+ & & & \multicolumn{2}{c}{Near} & \multicolumn{2}{c}{Middle} & \multicolumn{3}{c}{Far} \\
+\midrule
+Ctx & Model & Family & Det. & FP & Det. & FP & Det. & FP & \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
 \input{appendix-table.tex}
 \end{longtable}
+\end{landscape}
 
 \end{document}

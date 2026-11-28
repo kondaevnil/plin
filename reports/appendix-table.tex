@@ -1,137 +1,58 @@
-8K & GLM-4.6 & command injection & far & 24 & 24 & 100 & 21 & 100 \\
-8K & GLM-4.6 & command injection & near & 24 & 24 & 100 & 23 & 100 \\
-8K & GLM-4.6 & incompatible override & far & 18 & 18 & 100 & 0 & 0 \\
-8K & GLM-4.6 & incompatible override & near & 19 & 20 & 95 & 1 & 7 \\
-8K & GLM-4.6 & path injection & far & 23 & 23 & 100 & 13 & 59 \\
-8K & GLM-4.6 & path injection & near & 23 & 23 & 100 & 12 & 52 \\
-8K & GLM-4.6 & sql injection & far & 22 & 22 & 100 & 11 & 47 \\
-8K & GLM-4.6 & sql injection & near & 20 & 20 & 100 & 10 & 45 \\
-8K & GLM-4.6 & wrong call arguments & far & 17 & 17 & 100 & 0 & 0 \\
-8K & GLM-4.6 & wrong call arguments & near & 21 & 21 & 100 & 0 & 0 \\
-8K & GLM-4.5-Air & command injection & far & 24 & 24 & 100 & 21 & 100 \\
-8K & GLM-4.5-Air & command injection & near & 24 & 24 & 100 & 23 & 100 \\
-8K & GLM-4.5-Air & incompatible override & far & 18 & 18 & 100 & 0 & 0 \\
-8K & GLM-4.5-Air & incompatible override & near & 19 & 20 & 95 & 1 & 7 \\
-8K & GLM-4.5-Air & path injection & far & 23 & 23 & 100 & 13 & 59 \\
-8K & GLM-4.5-Air & path injection & near & 23 & 23 & 100 & 12 & 52 \\
-8K & GLM-4.5-Air & sql injection & far & 22 & 22 & 100 & 11 & 47 \\
-8K & GLM-4.5-Air & sql injection & near & 20 & 20 & 100 & 10 & 45 \\
-8K & GLM-4.5-Air & wrong call arguments & far & 17 & 17 & 100 & 0 & 0 \\
-8K & GLM-4.5-Air & wrong call arguments & near & 21 & 21 & 100 & 0 & 0 \\
-8K & GLM-4.5-Flash & command injection & far & 6 & 6 & 100 & 6 & 100 \\
-8K & GLM-4.5-Flash & command injection & near & 15 & 15 & 100 & 13 & 100 \\
-8K & GLM-4.5-Flash & incompatible override & far & 8 & 10 & 80 & 1 & 10 \\
-8K & GLM-4.5-Flash & incompatible override & near & 10 & 12 & 83 & 1 & 7 \\
-8K & GLM-4.5-Flash & path injection & far & 18 & 18 & 100 & 18 & 100 \\
-8K & GLM-4.5-Flash & path injection & near & 17 & 17 & 100 & 16 & 100 \\
-8K & GLM-4.5-Flash & sql injection & far & 3 & 3 & 100 & 13 & 100 \\
-8K & GLM-4.5-Flash & sql injection & near & 3 & 3 & 100 & 17 & 100 \\
-8K & GLM-4.5-Flash & wrong call arguments & far & 12 & 13 & 92 & 0 & 0 \\
-8K & GLM-4.5-Flash & wrong call arguments & near & 12 & 13 & 92 & 0 & 0 \\
-8K & GLM-4-32B & command injection & far & 6 & 6 & 100 & 6 & 100 \\
-8K & GLM-4-32B & command injection & near & 15 & 15 & 100 & 13 & 100 \\
-8K & GLM-4-32B & incompatible override & far & 8 & 10 & 80 & 1 & 10 \\
-8K & GLM-4-32B & incompatible override & near & 10 & 12 & 83 & 1 & 7 \\
-8K & GLM-4-32B & path injection & far & 18 & 18 & 100 & 18 & 100 \\
-8K & GLM-4-32B & path injection & near & 17 & 17 & 100 & 16 & 100 \\
-8K & GLM-4-32B & sql injection & far & 3 & 3 & 100 & 13 & 100 \\
-8K & GLM-4-32B & sql injection & near & 3 & 3 & 100 & 17 & 100 \\
-8K & GLM-4-32B & wrong call arguments & far & 12 & 13 & 92 & 0 & 0 \\
-8K & GLM-4-32B & wrong call arguments & near & 12 & 13 & 92 & 0 & 0 \\
-8K & GPT-5.4-Nano & command injection & far & 10 & 10 & 100 & 12 & 100 \\
-8K & GPT-5.4-Nano & command injection & near & 11 & 11 & 100 & 11 & 100 \\
-8K & GPT-5.4-Nano & incompatible override & far & 5 & 10 & 50 & 0 & 0 \\
-8K & GPT-5.4-Nano & incompatible override & near & 6 & 11 & 54 & 0 & 0 \\
-8K & GPT-5.4-Nano & path injection & far & 11 & 11 & 100 & 11 & 100 \\
-8K & GPT-5.4-Nano & path injection & near & 12 & 12 & 100 & 10 & 100 \\
-8K & GPT-5.4-Nano & sql injection & far & 12 & 12 & 100 & 9 & 100 \\
-8K & GPT-5.4-Nano & sql injection & near & 10 & 10 & 100 & 11 & 91 \\
-8K & GPT-5.4-Nano & wrong call arguments & far & 9 & 12 & 75 & 0 & 0 \\
-8K & GPT-5.4-Nano & wrong call arguments & near & 4 & 10 & 40 & 0 & 0 \\
-8K & GPT-6-Luna & command injection & far & 12 & 12 & 100 & 10 & 100 \\
-8K & GPT-6-Sol & command injection & far & 11 & 11 & 100 & 0 & 0 \\
-8K & GPT-6-Luna & command injection & near & 12 & 12 & 100 & 10 & 90 \\
-8K & GPT-6-Sol & command injection & near & 12 & 12 & 100 & 0 & 0 \\
-8K & GPT-6-Luna & file leak & far & 12 & 12 & 100 & 7 & 63 \\
-8K & GPT-6-Sol & file leak & far & 11 & 11 & 100 & 11 & 100 \\
-8K & GPT-6-Luna & file leak & near & 12 & 12 & 100 & 9 & 75 \\
-8K & GPT-6-Sol & file leak & near & 12 & 12 & 100 & 11 & 100 \\
-8K & GPT-6-Luna & incompatible override & far & 9 & 11 & 81 & 0 & 0 \\
-8K & GPT-6-Sol & incompatible override & far & 9 & 10 & 90 & 0 & 0 \\
-8K & GPT-6-Luna & incompatible override & near & 6 & 11 & 54 & 0 & 0 \\
-8K & GPT-6-Sol & incompatible override & near & 8 & 10 & 80 & 0 & 0 \\
-8K & GPT-6-Luna & path injection & far & 12 & 12 & 100 & 1 & 8 \\
-8K & GPT-6-Sol & path injection & far & 12 & 12 & 100 & 0 & 0 \\
-8K & GPT-6-Luna & path injection & near & 12 & 12 & 100 & 1 & 8 \\
-8K & GPT-6-Sol & path injection & near & 11 & 12 & 91 & 0 & 0 \\
-8K & GPT-6-Luna & sql injection & far & 11 & 12 & 91 & 0 & 0 \\
-8K & GPT-6-Sol & sql injection & far & 12 & 12 & 100 & 0 & 0 \\
-8K & GPT-6-Luna & sql injection & near & 12 & 12 & 100 & 0 & 0 \\
-8K & GPT-6-Sol & sql injection & near & 10 & 11 & 90 & 0 & 0 \\
-8K & GPT-6-Luna & wrong call arguments & far & 12 & 12 & 100 & 0 & 0 \\
-8K & GPT-6-Sol & wrong call arguments & far & 11 & 11 & 100 & 0 & 0 \\
-8K & GPT-6-Luna & wrong call arguments & near & 12 & 12 & 100 & 0 & 0 \\
-8K & GPT-6-Sol & wrong call arguments & near & 12 & 12 & 100 & 0 & 0 \\
-32K & GLM-4.5-Flash & file leak & far & 8 & 8 & 100 & 8 & 100 \\
-32K & GLM-4.5-Flash & file leak & middle & 8 & 8 & 100 & 9 & 100 \\
-32K & GLM-4.5-Flash & file leak & near & 8 & 8 & 100 & 7 & 100 \\
-32K & GLM-4.5-Flash & sql injection & far & 8 & 8 & 100 & 7 & 100 \\
-32K & GLM-4.5-Flash & sql injection & middle & 11 & 11 & 100 & 7 & 100 \\
-32K & GLM-4.5-Flash & sql injection & near & 8 & 8 & 100 & 8 & 100 \\
-32K & GLM-4.5-Flash & wrong call arguments & far & 1 & 1 & 100 & 2 & 50 \\
-32K & GLM-4.5-Flash & wrong call arguments & middle & 1 & 1 & 100 & 3 & 50 \\
-32K & GLM-4.5-Flash & wrong call arguments & near & 1 & 1 & 100 & 1 & 16 \\
-32K & GPT-5.4-Nano & file leak & far & 11 & 11 & 100 & 9 & 90 \\
-32K & GPT-5.4-Nano & file leak & middle & 12 & 12 & 100 & 10 & 90 \\
-32K & GPT-5.4-Nano & file leak & near & 10 & 11 & 90 & 9 & 81 \\
-32K & GPT-5.4-Nano & sql injection & far & 12 & 12 & 100 & 10 & 100 \\
-32K & GPT-5.4-Nano & sql injection & middle & 12 & 12 & 100 & 12 & 100 \\
-32K & GPT-5.4-Nano & sql injection & near & 12 & 12 & 100 & 12 & 100 \\
-32K & GPT-5.4-Nano & wrong call arguments & far & 7 & 10 & 70 & 2 & 18 \\
-32K & GPT-5.4-Nano & wrong call arguments & middle & 6 & 9 & 66 & 4 & 36 \\
-32K & GPT-5.4-Nano & wrong call arguments & near & 7 & 10 & 70 & 4 & 44 \\
-32K & GPT-6-Luna & file leak & far & 23 & 24 & 95 & 1 & 4 \\
-32K & GPT-6-Sol & file leak & far & 26 & 26 & 100 & 0 & 0 \\
-32K & GPT-6-Luna & file leak & middle & 18 & 22 & 81 & 0 & 0 \\
-32K & GPT-6-Sol & file leak & middle & 26 & 26 & 100 & 0 & 0 \\
-32K & GPT-6-Luna & file leak & near & 23 & 24 & 95 & 0 & 0 \\
-32K & GPT-6-Sol & file leak & near & 26 & 26 & 100 & 0 & 0 \\
-32K & GPT-6-Luna & sql injection & far & 25 & 25 & 100 & 0 & 0 \\
-32K & GPT-6-Sol & sql injection & far & 25 & 25 & 100 & 0 & 0 \\
-32K & GPT-6-Luna & sql injection & middle & 24 & 24 & 100 & 0 & 0 \\
-32K & GPT-6-Sol & sql injection & middle & 26 & 26 & 100 & 0 & 0 \\
-32K & GPT-6-Luna & sql injection & near & 26 & 26 & 100 & 0 & 0 \\
-32K & GPT-6-Sol & sql injection & near & 26 & 26 & 100 & 0 & 0 \\
-32K & GPT-6-Luna & wrong call arguments & far & 21 & 23 & 91 & 0 & 0 \\
-32K & GPT-6-Sol & wrong call arguments & far & 26 & 26 & 100 & 0 & 0 \\
-32K & GPT-6-Luna & wrong call arguments & middle & 14 & 22 & 63 & 0 & 0 \\
-32K & GPT-6-Sol & wrong call arguments & middle & 26 & 26 & 100 & 0 & 0 \\
-32K & GPT-6-Luna & wrong call arguments & near & 15 & 23 & 65 & 0 & 0 \\
-32K & GPT-6-Sol & wrong call arguments & near & 26 & 26 & 100 & 0 & 0 \\
-64K & GPT-5.4-Nano & file leak & far & 12 & 12 & 100 & 12 & 100 \\
-64K & GPT-5.4-Nano & file leak & middle & 9 & 9 & 100 & 9 & 81 \\
-64K & GPT-5.4-Nano & file leak & near & 12 & 12 & 100 & 10 & 100 \\
-64K & GPT-5.4-Nano & sql injection & far & 11 & 11 & 100 & 11 & 100 \\
-64K & GPT-5.4-Nano & sql injection & middle & 12 & 12 & 100 & 12 & 100 \\
-64K & GPT-5.4-Nano & sql injection & near & 12 & 12 & 100 & 12 & 100 \\
-64K & GPT-5.4-Nano & wrong call arguments & far & 1 & 6 & 16 & 3 & 33 \\
-64K & GPT-5.4-Nano & wrong call arguments & middle & 3 & 7 & 42 & 3 & 27 \\
-64K & GPT-5.4-Nano & wrong call arguments & near & 7 & 10 & 70 & 3 & 42 \\
-64K & GPT-6-Luna & file leak & far & 25 & 26 & 96 & 3 & 13 \\
-64K & GPT-6-Sol & file leak & far & 26 & 26 & 100 & 0 & 0 \\
-64K & GPT-6-Luna & file leak & middle & 24 & 25 & 96 & 1 & 4 \\
-64K & GPT-6-Sol & file leak & middle & 26 & 26 & 100 & 0 & 0 \\
-64K & GPT-6-Luna & file leak & near & 23 & 25 & 92 & 3 & 11 \\
-64K & GPT-6-Sol & file leak & near & 26 & 26 & 100 & 0 & 0 \\
-64K & GPT-6-Luna & sql injection & far & 24 & 24 & 100 & 0 & 0 \\
-64K & GPT-6-Sol & sql injection & far & 26 & 26 & 100 & 0 & 0 \\
-64K & GPT-6-Luna & sql injection & middle & 23 & 23 & 100 & 0 & 0 \\
-64K & GPT-6-Sol & sql injection & middle & 26 & 26 & 100 & 0 & 0 \\
-64K & GPT-6-Luna & sql injection & near & 24 & 24 & 100 & 0 & 0 \\
-64K & GPT-6-Sol & sql injection & near & 26 & 26 & 100 & 0 & 0 \\
-64K & GPT-6-Luna & wrong call arguments & far & 10 & 25 & 40 & 0 & 0 \\
-64K & GPT-6-Sol & wrong call arguments & far & 26 & 26 & 100 & 0 & 0 \\
-64K & GPT-6-Luna & wrong call arguments & middle & 18 & 26 & 69 & 0 & 0 \\
-64K & GPT-6-Sol & wrong call arguments & middle & 26 & 26 & 100 & 0 & 0 \\
-64K & GPT-6-Luna & wrong call arguments & near & 19 & 25 & 76 & 0 & 0 \\
-64K & GPT-6-Sol & wrong call arguments & near & 26 & 26 & 100 & 0 & 0 \\
+8K & GLM-4.6 & Command injection & 100\,\% (24/24) & FP 100\,\% (23/23) & 100\,\% (24/24) & FP 100\,\% (21/21) & -- \\
+8K & GLM-4.6 & Incompat.\ override & 95\,\% (19/20) & FP 7\,\% (1/14) & 100\,\% (18/18) & FP 0\,\% (0/18) & -- \\
+8K & GLM-4.6 & Path injection & 100\,\% (23/23) & FP 52\,\% (12/23) & 100\,\% (23/23) & FP 59\,\% (13/22) & -- \\
+8K & GLM-4.6 & SQL injection & 100\,\% (20/20) & FP 45\,\% (10/22) & 100\,\% (22/22) & FP 47\,\% (11/23) & -- \\
+8K & GLM-4.6 & Wrong call args & 100\,\% (21/21) & FP 0\,\% (0/19) & 100\,\% (17/17) & FP 0\,\% (0/21) & -- \\
+8K & GLM-4.5-Air & Command injection & 100\,\% (24/24) & FP 100\,\% (23/23) & 100\,\% (24/24) & FP 100\,\% (21/21) & -- \\
+8K & GLM-4.5-Air & Incompat.\ override & 95\,\% (19/20) & FP 7\,\% (1/14) & 100\,\% (18/18) & FP 0\,\% (0/18) & -- \\
+8K & GLM-4.5-Air & Path injection & 100\,\% (23/23) & FP 52\,\% (12/23) & 100\,\% (23/23) & FP 59\,\% (13/22) & -- \\
+8K & GLM-4.5-Air & SQL injection & 100\,\% (20/20) & FP 45\,\% (10/22) & 100\,\% (22/22) & FP 47\,\% (11/23) & -- \\
+8K & GLM-4.5-Air & Wrong call args & 100\,\% (21/21) & FP 0\,\% (0/19) & 100\,\% (17/17) & FP 0\,\% (0/21) & -- \\
+8K & GLM-4.5-Flash & Command injection & 100\,\% (15/15) & FP 100\,\% (13/13) & 100\,\% (6/6) & FP 100\,\% (6/6) & -- \\
+8K & GLM-4.5-Flash & Incompat.\ override & 83\,\% (10/12) & FP 7\,\% (1/13) & 80\,\% (8/10) & FP 10\,\% (1/10) & -- \\
+8K & GLM-4.5-Flash & Path injection & 100\,\% (17/17) & FP 100\,\% (16/16) & 100\,\% (18/18) & FP 100\,\% (18/18) & -- \\
+8K & GLM-4.5-Flash & SQL injection & 100\,\% (3/3) & FP 100\,\% (17/17) & 100\,\% (3/3) & FP 100\,\% (13/13) & -- \\
+8K & GLM-4.5-Flash & Wrong call args & 92\,\% (12/13) & FP 0\,\% (0/15) & 92\,\% (12/13) & FP 0\,\% (0/8) & -- \\
+8K & GLM-4-32B & Command injection & 100\,\% (15/15) & FP 100\,\% (13/13) & 100\,\% (6/6) & FP 100\,\% (6/6) & -- \\
+8K & GLM-4-32B & Incompat.\ override & 83\,\% (10/12) & FP 7\,\% (1/13) & 80\,\% (8/10) & FP 10\,\% (1/10) & -- \\
+8K & GLM-4-32B & Path injection & 100\,\% (17/17) & FP 100\,\% (16/16) & 100\,\% (18/18) & FP 100\,\% (18/18) & -- \\
+8K & GLM-4-32B & SQL injection & 100\,\% (3/3) & FP 100\,\% (17/17) & 100\,\% (3/3) & FP 100\,\% (13/13) & -- \\
+8K & GLM-4-32B & Wrong call args & 92\,\% (12/13) & FP 0\,\% (0/15) & 92\,\% (12/13) & FP 0\,\% (0/8) & -- \\
+8K & GPT-5.4-Nano & Command injection & 100\,\% (11/11) & FP 100\,\% (11/11) & 100\,\% (10/10) & FP 100\,\% (12/12) & -- \\
+8K & GPT-5.4-Nano & Incompat.\ override & 54\,\% (6/11) & FP 0\,\% (0/11) & 50\,\% (5/10) & FP 0\,\% (0/11) & -- \\
+8K & GPT-5.4-Nano & Path injection & 100\,\% (12/12) & FP 100\,\% (10/10) & 100\,\% (11/11) & FP 100\,\% (11/11) & -- \\
+8K & GPT-5.4-Nano & SQL injection & 100\,\% (10/10) & FP 91\,\% (11/12) & 100\,\% (12/12) & FP 100\,\% (9/9) & -- \\
+8K & GPT-5.4-Nano & Wrong call args & 40\,\% (4/10) & FP 0\,\% (0/11) & 75\,\% (9/12) & FP 0\,\% (0/9) & -- \\
+8K & GPT-6-Luna & Command injection & 100\,\% (12/12) & FP 90\,\% (10/11) & 100\,\% (12/12) & FP 100\,\% (10/10) & -- \\
+8K & GPT-6-Sol & Command injection & 100\,\% (12/12) & FP 0\,\% (0/12) & 100\,\% (11/11) & FP 0\,\% (0/12) & -- \\
+8K & GPT-6-Luna & File leak & 100\,\% (12/12) & FP 75\,\% (9/12) & 100\,\% (12/12) & FP 63\,\% (7/11) & -- \\
+8K & GPT-6-Sol & File leak & 100\,\% (12/12) & FP 100\,\% (11/11) & 100\,\% (11/11) & FP 100\,\% (11/11) & -- \\
+8K & GPT-6-Luna & Incompat.\ override & 54\,\% (6/11) & FP 0\,\% (0/12) & 81\,\% (9/11) & FP 0\,\% (0/12) & -- \\
+8K & GPT-6-Sol & Incompat.\ override & 80\,\% (8/10) & FP 0\,\% (0/10) & 90\,\% (9/10) & FP 0\,\% (0/12) & -- \\
+8K & GPT-6-Luna & Path injection & 100\,\% (12/12) & FP 8\,\% (1/12) & 100\,\% (12/12) & FP 8\,\% (1/12) & -- \\
+8K & GPT-6-Sol & Path injection & 91\,\% (11/12) & FP 0\,\% (0/11) & 100\,\% (12/12) & FP 0\,\% (0/11) & -- \\
+8K & GPT-6-Luna & SQL injection & 100\,\% (12/12) & FP 0\,\% (0/12) & 91\,\% (11/12) & FP 0\,\% (0/12) & -- \\
+8K & GPT-6-Sol & SQL injection & 90\,\% (10/11) & FP 0\,\% (0/12) & 100\,\% (12/12) & FP 0\,\% (0/12) & -- \\
+8K & GPT-6-Luna & Wrong call args & 100\,\% (12/12) & FP 0\,\% (0/12) & 100\,\% (12/12) & FP 0\,\% (0/12) & -- \\
+8K & GPT-6-Sol & Wrong call args & 100\,\% (12/12) & FP 0\,\% (0/12) & 100\,\% (11/11) & FP 0\,\% (0/12) & -- \\
+32K & GLM-4.5-Flash & File leak & 100\,\% (8/8) & FP 100\,\% (7/7) & 100\,\% (8/8) & FP 100\,\% (9/9) & 100\,\% (8/8) & FP 100\,\% (8/8) \\
+32K & GLM-4.5-Flash & SQL injection & 100\,\% (8/8) & FP 100\,\% (8/8) & 100\,\% (11/11) & FP 100\,\% (7/7) & 100\,\% (8/8) & FP 100\,\% (7/7) \\
+32K & GLM-4.5-Flash & Wrong call args & 100\,\% (1/1) & FP 16\,\% (1/6) & 100\,\% (1/1) & FP 50\,\% (3/6) & 100\,\% (1/1) & FP 50\,\% (2/4) \\
+32K & GPT-5.4-Nano & File leak & 90\,\% (10/11) & FP 81\,\% (9/11) & 100\,\% (12/12) & FP 90\,\% (10/11) & 100\,\% (11/11) & FP 90\,\% (9/10) \\
+32K & GPT-5.4-Nano & SQL injection & 100\,\% (12/12) & FP 100\,\% (12/12) & 100\,\% (12/12) & FP 100\,\% (12/12) & 100\,\% (12/12) & FP 100\,\% (10/10) \\
+32K & GPT-5.4-Nano & Wrong call args & 70\,\% (7/10) & FP 44\,\% (4/9) & 66\,\% (6/9) & FP 36\,\% (4/11) & 70\,\% (7/10) & FP 18\,\% (2/11) \\
+32K & GPT-6-Luna & File leak & 95\,\% (23/24) & FP 0\,\% (0/22) & 81\,\% (18/22) & FP 0\,\% (0/25) & 95\,\% (23/24) & FP 4\,\% (1/24) \\
+32K & GPT-6-Sol & File leak & 100\,\% (26/26) & FP 0\,\% (0/26) & 100\,\% (26/26) & FP 0\,\% (0/26) & 100\,\% (26/26) & FP 0\,\% (0/26) \\
+32K & GPT-6-Luna & SQL injection & 100\,\% (26/26) & FP 0\,\% (0/23) & 100\,\% (24/24) & FP 0\,\% (0/24) & 100\,\% (25/25) & FP 0\,\% (0/24) \\
+32K & GPT-6-Sol & SQL injection & 100\,\% (26/26) & FP 0\,\% (0/26) & 100\,\% (26/26) & FP 0\,\% (0/26) & 100\,\% (25/25) & FP 0\,\% (0/26) \\
+32K & GPT-6-Luna & Wrong call args & 65\,\% (15/23) & FP 0\,\% (0/26) & 63\,\% (14/22) & FP 0\,\% (0/23) & 91\,\% (21/23) & FP 0\,\% (0/26) \\
+32K & GPT-6-Sol & Wrong call args & 100\,\% (26/26) & FP 0\,\% (0/26) & 100\,\% (26/26) & FP 0\,\% (0/26) & 100\,\% (26/26) & FP 0\,\% (0/26) \\
+64K & GPT-5.4-Nano & File leak & 100\,\% (12/12) & FP 100\,\% (10/10) & 100\,\% (9/9) & FP 81\,\% (9/11) & 100\,\% (12/12) & FP 100\,\% (12/12) \\
+64K & GPT-5.4-Nano & SQL injection & 100\,\% (12/12) & FP 100\,\% (12/12) & 100\,\% (12/12) & FP 100\,\% (12/12) & 100\,\% (11/11) & FP 100\,\% (11/11) \\
+64K & GPT-5.4-Nano & Wrong call args & 70\,\% (7/10) & FP 42\,\% (3/7) & 42\,\% (3/7) & FP 27\,\% (3/11) & 16\,\% (1/6) & FP 33\,\% (3/9) \\
+64K & GPT-6-Luna & File leak & 92\,\% (23/25) & FP 11\,\% (3/26) & 96\,\% (24/25) & FP 4\,\% (1/23) & 96\,\% (25/26) & FP 13\,\% (3/23) \\
+64K & GPT-6-Sol & File leak & 100\,\% (26/26) & FP 0\,\% (0/25) & 100\,\% (26/26) & FP 0\,\% (0/25) & 100\,\% (26/26) & FP 0\,\% (0/26) \\
+64K & GPT-6-Luna & SQL injection & 100\,\% (24/24) & FP 0\,\% (0/26) & 100\,\% (23/23) & FP 0\,\% (0/26) & 100\,\% (24/24) & FP 0\,\% (0/24) \\
+64K & GPT-6-Sol & SQL injection & 100\,\% (26/26) & FP 0\,\% (0/26) & 100\,\% (26/26) & FP 0\,\% (0/25) & 100\,\% (26/26) & FP 0\,\% (0/26) \\
+64K & GPT-6-Luna & Wrong call args & 76\,\% (19/25) & FP 0\,\% (0/26) & 69\,\% (18/26) & FP 0\,\% (0/24) & 40\,\% (10/25) & FP 0\,\% (0/25) \\
+64K & GPT-6-Sol & Wrong call args & 100\,\% (26/26) & FP 0\,\% (0/26) & 100\,\% (26/26) & FP 0\,\% (0/26) & 100\,\% (26/26) & FP 0\,\% (0/26) \\
