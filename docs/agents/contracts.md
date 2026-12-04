@@ -30,3 +30,7 @@ For the independently reviewed pilot, each accepted record includes `checks.inde
 Scored/analysis artifacts join through IDs, not array order. Keep missing/invalid responses explicit; primary analysis uses complete matched pairs. Mock and live rows must never pool into research results. Preserve template/task clustering and quartet/model grouping for uncertainty. Reports label unsupported/unimplemented confirmatory methods and pending review plainly.
 
 Common functions owned by orchestrator: `read_jsonl(path)`, `write_jsonl(path, rows)`, `stable_hash(value)`, `read_json(path)`, `write_json(path, value)`; all use pathlib-compatible paths. No agent creates another JSONL/hash helper.
+
+## Repository snapshot pilot
+
+The separate `experiment.src.repository_pilot` entry point uses a Git-blob corpus manifest, a config- and prompt-bound whole-file request plan, per-attempt intent and outcome journals, and two review imports bound to exact response and corpus hashes. A mixed-validity response has status `partial`. Replay validates entries independently, preserves original array indices, and records rejected entries by index and reason. Existence review sees only source and eligible claims. Matching uses source-reviewed root IDs and the frozen accepted reference. Fixture and live ledgers use separate run directories. See the [runbook](../../experiment/repository-pilot/RUNBOOK.md) for the schemas and replay.

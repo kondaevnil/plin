@@ -1,0 +1,97 @@
+{
+  "bugs": [
+    {
+      "basis": "Synthetic expectation for the offline workflow.",
+      "cause": "handle passes two arguments to a one-argument function.",
+      "evidence": [
+        {
+          "file": "src/demo/d_worker.py",
+          "lines": [
+            4,
+            4
+          ],
+          "symbol": "submit"
+        }
+      ],
+      "evidence_complete": true,
+      "id": "FIX-CALL",
+      "site": {
+        "file": "src/demo/a_api.py",
+        "lines": [
+          6,
+          6
+        ],
+        "symbol": "handle"
+      },
+      "status": "accepted"
+    },
+    {
+      "basis": "Synthetic expectation for the offline workflow.",
+      "cause": "import_file acquires an owned file and omits deterministic closure.",
+      "evidence": [
+        {
+          "file": "src/demo/b_import.py",
+          "lines": [
+            6,
+            7
+          ],
+          "symbol": "import_file"
+        }
+      ],
+      "evidence_complete": true,
+      "id": "FIX-STREAM",
+      "site": {
+        "file": "src/demo/b_import.py",
+        "lines": [
+          6,
+          7
+        ],
+        "symbol": "import_file"
+      },
+      "status": "accepted"
+    },
+    {
+      "basis": "Synthetic expectation for the offline workflow.",
+      "cause": "A zero count leads to division by zero.",
+      "evidence": [
+        {
+          "file": "src/demo/c_math.py",
+          "lines": [
+            3,
+            3
+          ],
+          "symbol": "mean"
+        }
+      ],
+      "evidence_complete": true,
+      "id": "FIX-MEAN",
+      "site": {
+        "file": "src/demo/c_math.py",
+        "lines": [
+          3,
+          3
+        ],
+        "symbol": "mean"
+      },
+      "status": "accepted"
+    },
+    {
+      "basis": "Synthetic expectation for the offline workflow.",
+      "cause": "The result is unbound when items is empty.",
+      "evidence": [],
+      "evidence_complete": false,
+      "id": "FIX-STATE",
+      "site": {
+        "file": "src/demo/e_state.py",
+        "lines": [
+          5,
+          5
+        ],
+        "symbol": "combine"
+      },
+      "status": "accepted"
+    }
+  ],
+  "corpus_hash": "2ce86ef80c7e6147633be582c69cc2ed0da004eb34751e407ed998662becc008",
+  "kind": "fixture"
+}

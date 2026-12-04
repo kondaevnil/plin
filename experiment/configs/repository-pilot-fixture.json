@@ -1,0 +1,22 @@
+{
+  "order_seeds": [71, 93],
+  "dispatch_seed": 19,
+  "output_tokens": 1200,
+  "chunk_input_tokens": 455,
+  "input_headroom_tokens": 64,
+  "max_attempts": 2,
+  "external_reserves_usd": {"audit": 0, "judging": 0},
+  "model": {
+    "id": "offline-fixture",
+    "endpoint": "https://api.openai.com/v1/chat/completions",
+    "api_key_env": "OPENAI_API_KEY",
+    "context_window": 8192,
+    "max_input_tokens": 4096,
+    "max_output_tokens": 1200,
+    "requests_per_minute": 60,
+    "timeout_seconds": 180,
+    "input_usd_per_million": 2,
+    "output_usd_per_million": 8,
+    "settings": {}
+  }
+}

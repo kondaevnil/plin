@@ -1,0 +1,50 @@
+{
+  "files": [
+    {
+      "bytes": 335,
+      "lines": 13,
+      "path": "src/demo/a_api.py",
+      "sha256": "fc5f87b65cab0f5d4da3d29072c2424a7ccaa90fce829b772627127e7bc25cc1"
+    },
+    {
+      "bytes": 335,
+      "lines": 13,
+      "path": "src/demo/b_import.py",
+      "sha256": "d043edc86bc1525e5e66fa3dee3f1b9f0b09daee172ea5b50e17c5e106ed4770"
+    },
+    {
+      "bytes": 218,
+      "lines": 8,
+      "path": "src/demo/c_math.py",
+      "sha256": "acc56ac0dbde101e094643fc765a3cf2265eea5b958d03c0a9b0f940a5b5b8ab"
+    },
+    {
+      "bytes": 242,
+      "lines": 11,
+      "path": "src/demo/d_worker.py",
+      "sha256": "015f22e7f9d2166e0e125668b03f0de4f287fad93f092740fe53c9213a97c73a"
+    },
+    {
+      "bytes": 144,
+      "lines": 5,
+      "path": "src/demo/e_state.py",
+      "sha256": "acdb3929656e495e6d8ef6d8fcd95dd32a84ac3063b68c13c65b5b2c652dd835"
+    },
+    {
+      "bytes": 273,
+      "lines": 8,
+      "path": "src/demo/f_report.py",
+      "sha256": "23bab55cd68f0a287f32387eaf10f809dfb8f2fe0e85251b2e1527788a659412"
+    }
+  ],
+  "revision": 1,
+  "snapshot": {
+    "browse_url": "https://example.invalid/repository-pilot-fixture",
+    "commit": "e795c9ddf561357e549fe10f14cecf9f479a7128",
+    "exclude": [],
+    "roots": [
+      "src/demo"
+    ],
+    "url": "local fixture"
+  }
+}

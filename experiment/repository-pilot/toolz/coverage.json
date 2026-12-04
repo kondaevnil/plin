@@ -1,0 +1,86 @@
+{
+  "candidate_coverage": [],
+  "corpus_hash": "bf0e7ada8ced099b6742f7c9814f83a96d0f3692b7fb0d1b3e0f42224b5bb6b4",
+  "coverage": [
+    {
+      "group": "co_located",
+      "id": "TOOLZ-JOIN-NAME",
+      "positions": {
+        "A": {
+          "toolz/itertoolz.py": {
+            "chunk": 0,
+            "file_index": 8
+          }
+        },
+        "A2": {
+          "toolz/itertoolz.py": {
+            "chunk": 0,
+            "file_index": 8
+          }
+        },
+        "B1": {
+          "toolz/itertoolz.py": {
+            "chunk": 0,
+            "file_index": 9
+          }
+        },
+        "B2": {
+          "toolz/itertoolz.py": {
+            "chunk": 0,
+            "file_index": 6
+          }
+        },
+        "C": {
+          "toolz/itertoolz.py": {
+            "chunk": 2,
+            "file_index": 0
+          }
+        }
+      },
+      "status": "accepted"
+    },
+    {
+      "group": "co_located",
+      "id": "TOOLZ-GET-IN-NAME",
+      "positions": {
+        "A": {
+          "toolz/dicttoolz.py": {
+            "chunk": 0,
+            "file_index": 6
+          }
+        },
+        "A2": {
+          "toolz/dicttoolz.py": {
+            "chunk": 0,
+            "file_index": 6
+          }
+        },
+        "B1": {
+          "toolz/dicttoolz.py": {
+            "chunk": 0,
+            "file_index": 12
+          }
+        },
+        "B2": {
+          "toolz/dicttoolz.py": {
+            "chunk": 0,
+            "file_index": 1
+          }
+        },
+        "C": {
+          "toolz/dicttoolz.py": {
+            "chunk": 0,
+            "file_index": 6
+          }
+        }
+      },
+      "status": "accepted"
+    }
+  ],
+  "plan_hash": "42b975e6249a856efbc7e34859a287eb25e83a3c17ed840fbc7cc8c1c73f0d6d",
+  "reference_hash": "9c297381f557b4796656b123b65ec58848d7c0f3f3ae659e92df552423fc224f",
+  "review_scopes": {
+    "TOOLZ-GET-IN-NAME": "b4caa60848de331a6440cc40805bf982c87f50a41d9faaaf7ae401f332be2f18",
+    "TOOLZ-JOIN-NAME": "0c72215dd95b254f2804835c9749029bfaa6b4250a1655884821400104362566"
+  }
+}

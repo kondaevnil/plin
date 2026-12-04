@@ -1,0 +1,126 @@
+{
+  "candidate_coverage": [],
+  "corpus_hash": "ae57bbc8aeb59df242cef4271d74edb96962781ecf95cd6ddbcbd5648f1b187d",
+  "coverage": [
+    {
+      "group": "split",
+      "id": "LUIGI-BEAM-TASK-INIT",
+      "positions": {
+        "A": {
+          "luigi/__init__.py": {
+            "chunk": 0,
+            "file_index": 0
+          },
+          "luigi/contrib/beam_dataflow.py": {
+            "chunk": 0,
+            "file_index": 13
+          },
+          "luigi/task.py": {
+            "chunk": 0,
+            "file_index": 88
+          }
+        },
+        "A2": {
+          "luigi/__init__.py": {
+            "chunk": 0,
+            "file_index": 0
+          },
+          "luigi/contrib/beam_dataflow.py": {
+            "chunk": 0,
+            "file_index": 13
+          },
+          "luigi/task.py": {
+            "chunk": 0,
+            "file_index": 88
+          }
+        },
+        "B1": {
+          "luigi/__init__.py": {
+            "chunk": 0,
+            "file_index": 60
+          },
+          "luigi/contrib/beam_dataflow.py": {
+            "chunk": 0,
+            "file_index": 71
+          },
+          "luigi/task.py": {
+            "chunk": 0,
+            "file_index": 90
+          }
+        },
+        "B2": {
+          "luigi/__init__.py": {
+            "chunk": 0,
+            "file_index": 80
+          },
+          "luigi/contrib/beam_dataflow.py": {
+            "chunk": 0,
+            "file_index": 46
+          },
+          "luigi/task.py": {
+            "chunk": 0,
+            "file_index": 11
+          }
+        },
+        "C": {
+          "luigi/__init__.py": {
+            "chunk": 0,
+            "file_index": 0
+          },
+          "luigi/contrib/beam_dataflow.py": {
+            "chunk": 0,
+            "file_index": 13
+          },
+          "luigi/task.py": {
+            "chunk": 7,
+            "file_index": 4
+          }
+        }
+      },
+      "status": "accepted"
+    },
+    {
+      "group": "co_located",
+      "id": "LUIGI-SALESFORCE-UNICODE",
+      "positions": {
+        "A": {
+          "luigi/contrib/salesforce.py": {
+            "chunk": 0,
+            "file_index": 56
+          }
+        },
+        "A2": {
+          "luigi/contrib/salesforce.py": {
+            "chunk": 0,
+            "file_index": 56
+          }
+        },
+        "B1": {
+          "luigi/contrib/salesforce.py": {
+            "chunk": 0,
+            "file_index": 72
+          }
+        },
+        "B2": {
+          "luigi/contrib/salesforce.py": {
+            "chunk": 0,
+            "file_index": 98
+          }
+        },
+        "C": {
+          "luigi/contrib/salesforce.py": {
+            "chunk": 4,
+            "file_index": 0
+          }
+        }
+      },
+      "status": "accepted"
+    }
+  ],
+  "plan_hash": "d89e4c42b70aae8d35c07b86669d271eae14208ddd2562ab6adab3cd3a47f564",
+  "reference_hash": "12146587ca766d74e3b99ae986236a4ba5b43c6a347f1e3726e1dfa8e43ecc6b",
+  "review_scopes": {
+    "LUIGI-BEAM-TASK-INIT": "67ab8538e572ba9a805d9652253d9221872383e4eaa5ee0aafe0ee8b6e8d38c8",
+    "LUIGI-SALESFORCE-UNICODE": "630c6db9161a74373d922a85c308c2e3ef0fd1b43905d2a5f26f11e6465da9e5"
+  }
+}

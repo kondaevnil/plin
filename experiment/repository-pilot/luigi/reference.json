@@ -1,0 +1,152 @@
+{
+  "analyzer_evidence_hash": "673056c207bbf77f2fdf137da480564b5b2f71955b8ecbf514a4c2964575fa60",
+  "bugs": [
+    {
+      "basis": "The package re-exports Task from task.py, and the mixin does not initialize it. The repair adds the superclass call. BugsInPy records the same buggy and fixed commits as Luigi case 2.",
+      "cause": "A concrete BeamDataflowJobTask with valid Dataflow parameters returns from its initializer without calling Task.__init__. Its inherited Task state, including task_id and param_kwargs, is absent.",
+      "diagnostic": "__init__ method from base class 'Task' is not called",
+      "evidence": [
+        {
+          "file": "luigi/contrib/beam_dataflow.py",
+          "lines": [
+            25,
+            28
+          ]
+        },
+        {
+          "file": "luigi/contrib/beam_dataflow.py",
+          "lines": [
+            144,
+            145
+          ]
+        },
+        {
+          "file": "luigi/contrib/beam_dataflow.py",
+          "lines": [
+            216,
+            224
+          ]
+        },
+        {
+          "file": "luigi/__init__.py",
+          "lines": [
+            21,
+            22
+          ]
+        },
+        {
+          "file": "luigi/task.py",
+          "lines": [
+            150,
+            151
+          ]
+        },
+        {
+          "file": "luigi/task.py",
+          "lines": [
+            432,
+            449
+          ]
+        },
+        {
+          "file": "luigi/task.py",
+          "lines": [
+            456,
+            460
+          ]
+        },
+        {
+          "file": "luigi/task.py",
+          "lines": [
+            722,
+            733
+          ]
+        }
+      ],
+      "evidence_complete": true,
+      "fix_commit": "24e85945ae39e5975491527e00c3f0f64b42ea6e",
+      "fix_url": "https://github.com/spotify/luigi/commit/24e85945ae39e5975491527e00c3f0f64b42ea6e",
+      "id": "LUIGI-BEAM-TASK-INIT",
+      "review": {
+        "decision": "accepted",
+        "rationale": "The package re-export resolves luigi.Task to task.py. MixinNaiveBulkComplete has no initializer. After validating DataflowParamKeys, BeamDataflowJobTask skips the inherited initializer that sets task_id and param_kwargs. The upstream cooperative super call restores both fields in the offline witness. Pylint W0231 disappears with the repair.",
+        "reviewer": "Codex independent source review",
+        "reviewer_type": "automated",
+        "scope_hash": "67ab8538e572ba9a805d9652253d9221872383e4eaa5ee0aafe0ee8b6e8d38c8",
+        "source": "Codex subagent /root/source_review, user-authorized offline source review"
+      },
+      "rule_id": "W0231",
+      "site": {
+        "file": "luigi/contrib/beam_dataflow.py",
+        "lines": [
+          219,
+          221
+        ]
+      },
+      "status": "accepted"
+    },
+    {
+      "basis": "The module has no unicode binding on Python 3. The later upstream formatting and lint change replaces this specific check with str.",
+      "cause": "The Python 3 path evaluates the unbound Python 2 name unicode while checking a scalar field, raising NameError before conversion.",
+      "diagnostic": "Undefined variable 'unicode'",
+      "evidence": [
+        {
+          "file": "luigi/contrib/salesforce.py",
+          "lines": [
+            19,
+            40
+          ]
+        },
+        {
+          "file": "luigi/contrib/salesforce.py",
+          "lines": [
+            55,
+            56
+          ]
+        }
+      ],
+      "evidence_complete": true,
+      "fix_commit": "8f9030d4f4fdba263a19bf8143a4a8136bfd0f85",
+      "fix_url": "https://github.com/spotify/luigi/commit/8f9030d4f4fdba263a19bf8143a4a8136bfd0f85",
+      "id": "LUIGI-SALESFORCE-UNICODE",
+      "review": {
+        "decision": "accepted",
+        "rationale": "On Python 3, the module supplies no unicode binding and ensure_utf evaluates that name before testing the value type. The snapshot raises NameError and the upstream str replacement returns UTF-8 bytes for the local witness. The pinned E0602 finding disappears at the repair. This review covers the helper-level failure.",
+        "reviewer": "Codex independent source review",
+        "reviewer_type": "automated",
+        "scope_hash": "630c6db9161a74373d922a85c308c2e3ef0fd1b43905d2a5f26f11e6465da9e5",
+        "source": "Codex subagent /root/source_review, user-authorized offline source review"
+      },
+      "rule_id": "E0602",
+      "site": {
+        "file": "luigi/contrib/salesforce.py",
+        "lines": [
+          55,
+          56
+        ]
+      },
+      "status": "accepted"
+    }
+  ],
+  "corpus_hash": "ae57bbc8aeb59df242cef4271d74edb96962781ecf95cd6ddbcbd5648f1b187d",
+  "curator": "Codex pilot implementation",
+  "exclusions": [
+    {
+      "candidate": "BigQueryTarget parsing adjacent to the Beam initializer repair",
+      "reason": "No pinned analyzer diagnostic established the target-attribute access and missing return on the original BigQuery path."
+    },
+    {
+      "candidate": "MetricsHandler calls configure_http_handler on the generated metrics instead of the collector",
+      "reason": "Pinned Pylint did not diagnose the target call in the original snapshot."
+    },
+    {
+      "candidate": "RangeBase._missing_datetimes E1121",
+      "reason": "The second argument is a deliberate fallback for subclasses retaining an older method signature. A Pylint warning alone does not establish an accepted defect."
+    },
+    {
+      "candidate": "Sphinx intersphinx initialization and autodoc safe_getattr",
+      "reason": "The Pylint cycle diagnostic remained after the intersphinx repair, and the pinned arity rule did not diagnose the variadic autodoc call."
+    }
+  ],
+  "kind": "historical"
+}

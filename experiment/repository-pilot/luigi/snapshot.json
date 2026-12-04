@@ -1,0 +1,9 @@
+{
+  "url": "https://github.com/spotify/luigi.git",
+  "browse_url": "https://github.com/spotify/luigi",
+  "commit": "baa54c9f4f809692d62d4c3e4497161717c76550",
+  "roots": [
+    "luigi"
+  ],
+  "exclude": []
+}
